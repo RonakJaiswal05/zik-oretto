@@ -88,13 +88,21 @@
 const track = ref<HTMLElement | null>(null)
 const activeFilter = ref('All')
 
-const filters = ['All', 'Clothing', 'Furniture', 'Accessories', 'Lighting']
+const filters = ['All', 'Clothing', 'Furniture']
 
 const portfolioItems = [
   { id: 1, category: 'Accessories', title: 'Lawns Mini Tote — Blue',  image: '/Lawns mini tote-blue.jpg', tags: ['All', 'Accessories'] },
   { id: 2, category: 'Accessories', title: 'Pine Bag — Brown',         image: '/Pine bag BRWN.jpg',         tags: ['All', 'Accessories'] },
   { id: 3, category: 'Accessories', title: 'Pine Bag — Taupe',         image: '/Pine bag taupe.jpg',        tags: ['All', 'Accessories'] },
   { id: 4, category: 'Accessories', title: 'Pine Bag — White',         image: '/Pine bag WHT.jpg',          tags: ['All', 'Accessories'] },
+  { id: 5, category: 'Clothing',    title: 'Lace Ruffle Blouse',       image: '/Cloth 1.webp',              tags: ['All', 'Clothing'] },
+  { id: 6, category: 'Clothing',    title: 'Paisley Jacquard Jacket',  image: '/cloth 2.webp',              tags: ['All', 'Clothing'] },
+  { id: 7, category: 'Clothing',    title: 'Belted Wool Coat',         image: '/cloth 3.webp',              tags: ['All', 'Clothing'] },
+  { id: 8, category: 'Clothing',    title: 'Silk Drawstring Dress',    image: '/cloth 4.webp',              tags: ['All', 'Clothing'] },
+  { id: 9,  category: 'Furniture', title: 'Lounge Chair — Teal Velvet',  image: '/Image1.png',  tags: ['All', 'Furniture'] },
+  { id: 10, category: 'Furniture', title: 'Dining Table — Glass & Teal', image: '/Image10.jpg', tags: ['All', 'Furniture'] },
+  { id: 11, category: 'Furniture', title: 'Walnut Sideboard',            image: '/Image9.jpg',  tags: ['All', 'Furniture'] },
+  { id: 12, category: 'Furniture', title: 'Living & Dining Suite',       image: '/Image8.jpg',  tags: ['All', 'Furniture'] },
 ]
 
 const filteredItems = computed(() =>

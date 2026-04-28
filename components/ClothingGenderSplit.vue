@@ -8,7 +8,7 @@
       @mouseleave="hover = null"
     >
       <img
-        src="/Image2.jpg"
+        src="/Mens.jpg"
         alt="Men"
         class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out"
         :style="hover === 'men' ? 'transform:scale(1.05)' : 'transform:scale(1)'"
@@ -52,7 +52,7 @@
       @mouseleave="hover = null"
     >
       <img
-        src="/Image3.jpg"
+        src="/Women.jpg"
         alt="Women"
         class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out"
         :style="hover === 'women' ? 'transform:scale(1.05)' : 'transform:scale(1)'"

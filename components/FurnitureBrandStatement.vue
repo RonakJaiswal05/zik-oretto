@@ -26,12 +26,12 @@
         class="text-oretto-ink mb-6"
         style="font-size:52px;line-height:1.08;letter-spacing:-0.04em;font-weight:400;"
       >
-        <span style="font-family:'Instrument Sans',sans-serif;display:block;">Space is not filled.</span>
-        <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">It is composed.</em>
+        <span style="font-family:'Instrument Sans',sans-serif;display:block;">At Oretto, furniture</span>
+        <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">is refined to its essence.</em>
       </h2>
 
-      <p style="font-size:12px;color:#6B6B6B;line-height:1.8;letter-spacing:-0.01em;font-family:'Instrument Sans',sans-serif;">
-        Furniture is not decoration.<br/>It is the structure of how you live.
+      <p style="font-size:13px;color:#6B6B6B;line-height:1.85;letter-spacing:-0.01em;font-family:'Instrument Sans',sans-serif;max-width:340px;margin-left:auto;">
+        Shaped with restraint and intention, every piece settles into a space with quiet certainty — nothing added, nothing unnecessary, only what belongs.
       </p>
     </div>
 

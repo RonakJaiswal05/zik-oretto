@@ -57,10 +57,9 @@ const visible = ref(false)
 const active  = ref(0)
 
 const images = [
-  { src: '/Image3.jpg',  label: 'The Arc Sofa — full view' },
-  { src: '/Image1.png',  label: 'Bouclé texture close-up' },
-  { src: '/Image4.jpg',  label: 'Warm setting' },
-  { src: '/Image9.jpg',  label: 'Accent detail' },
+  { src: '/fn4.jpg', label: 'Full view' },
+  { src: '/fn3.jpg', label: 'Detail' },
+  { src: '/fb2.jpg', label: 'Setting' },
 ]
 
 onMounted(() => {

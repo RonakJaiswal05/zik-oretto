@@ -23,11 +23,11 @@
         The Oretto Experience
       </p>
       <h2 class="text-white" style="font-size:clamp(38px,5vw,68px);line-height:1.06;letter-spacing:-0.04em;margin-bottom:6px;">
-        <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;display:block;">The art of refined spaces</span>
-        <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">Crafted for stillness</span>
+        <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;display:block;">Where Space</span>
+        <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">Becomes Still</span>
       </h2>
-      <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.75;letter-spacing:-0.01em;max-width:340px;margin:20px 0 32px;">
-        Thoughtfully shaped pieces that create calm, warmth, and timeless presence within your space.
+      <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.75;letter-spacing:-0.01em;max-width:380px;margin:20px 0 32px;">
+        Furniture that quiets the room. Balanced forms, restrained design, and considered materials come together to create spaces that feel effortless, grounded, and deeply at ease.
       </p>
       <NuxtLink to="/furniture" class="cta-pill border border-white/40 text-white hover:bg-white hover:text-oretto-dark transition-all duration-200">
         Discover More
