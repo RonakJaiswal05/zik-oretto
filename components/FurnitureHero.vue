@@ -6,11 +6,10 @@
       class="absolute inset-x-0 will-change-transform"
       :style="{ top: '-15%', bottom: '-15%', height: '130%', transform: `translateY(${offset}px)` }"
     >
-      <video
-        src="/table.mp4"
-        autoplay muted loop playsinline
-        class="w-full h-full object-cover object-center"
-      />
+      <video autoplay muted loop playsinline class="w-full h-full object-cover object-center">
+        <source src="/table.webm" type="video/webm" />
+        <source src="/table.mp4" type="video/mp4" />
+      </video>
     </div>
 
     <!-- Gradients -->

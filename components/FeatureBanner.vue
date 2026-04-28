@@ -7,11 +7,10 @@
       style="top:-20%;height:140%;"
       :style="{ transform: `translateY(${offset}px)` }"
     >
-      <video
-        :src="`/${video}`"
-        autoplay muted loop playsinline preload="metadata"
-        class="w-full h-full object-cover"
-      />
+      <video autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover">
+        <source :src="`/${video.replace(/\.mp4$/i, '.webm')}`" type="video/webm" />
+        <source :src="`/${video}`" type="video/mp4" />
+      </video>
     </div>
 
     <!-- Gradient overlay -->
