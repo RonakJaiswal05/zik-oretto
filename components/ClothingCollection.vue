@@ -49,9 +49,10 @@
         >
           <!-- Portrait image -->
           <div class="relative w-full overflow-hidden mb-3" style="aspect-ratio:3/4;">
-            <img
+            <NuxtImg
               :src="item.image"
               :alt="item.name"
+              loading="lazy"
               class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
             />
             <!-- Hover overlay -->
@@ -99,10 +100,10 @@ const track     = ref<HTMLElement | null>(null)
 const visible   = ref(false)
 
 const pieces = [
-  { id: 1, type: 'Tops',        name: 'Tomboy Tee',        image: '/Image1.png'  },
-  { id: 2, type: 'Jacket',      name: 'Linen Drape',       image: '/Image8.jpg'  },
-  { id: 3, type: 'Knits',       name: 'Kobiwa Stripe Set', image: '/Image2.jpg'  },
-  { id: 4, type: 'Accessories', name: 'Pine Tote — Taupe', image: '/Pine bag taupe.jpg' },
+  { id: 1, type: 'Clothing', name: 'Lace Ruffle Blouse',      image: '/Cloth 1.webp' },
+  { id: 2, type: 'Clothing', name: 'Paisley Jacquard Jacket', image: '/cloth 2.webp' },
+  { id: 3, type: 'Clothing', name: 'Belted Wool Coat',        image: '/cloth 3.webp' },
+  { id: 4, type: 'Clothing', name: 'Silk Drawstring Dress',   image: '/cloth 4.webp' },
 ]
 
 const cardWidth = computed(() => {

@@ -10,9 +10,10 @@
       <!-- LEFT — image -->
       <div class="sec-img">
         <div style="position:relative;width:100%;height:100%;overflow:hidden;">
-          <img
-            src="/Image8.jpg"
+          <NuxtImg
+            src="/fb2.jpg"
             alt="The Hearth Schmitt"
+            loading="lazy"
             class="w-full h-full object-cover transition-all duration-700"
           />
         </div>

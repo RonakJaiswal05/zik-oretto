@@ -1,14 +1,14 @@
 <template>
   <section ref="sectionEl" class="relative w-full h-screen overflow-hidden">
 
-    <!-- Parallax image -->
+    <!-- Parallax video -->
     <div
       class="absolute inset-x-0 will-change-transform"
       :style="{ top: '-15%', bottom: '-15%', height: '130%', transform: `translateY(${offset}px)` }"
     >
-      <img
-        src="/Image8.jpg"
-        alt="Oretto Furniture"
+      <video
+        src="/table.mp4"
+        autoplay muted loop playsinline
         class="w-full h-full object-cover object-center"
       />
     </div>

@@ -1,5 +1,5 @@
 <template>
-  <footer ref="footerEl" class="w-full" style="background:#FFF4ED;">
+  <footer ref="footerEl" class="w-full" style="background:#ffffff;">
 
     <!-- Top rule -->
     <div

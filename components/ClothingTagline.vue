@@ -9,7 +9,7 @@
         class="absolute inset-x-0 will-change-transform"
         :style="{ top:'-12%', bottom:'-12%', height:'124%', transform:`translateY(${darkOffset}px)` }"
       >
-        <img src="/Image11.jpg" alt="Oretto fabric" class="w-full h-full object-cover" />
+        <NuxtImg src="/Image11.jpg" alt="Oretto fabric" loading="lazy" class="w-full h-full object-cover" />
       </div>
 
       <!-- Dark gradient overlay -->

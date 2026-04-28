@@ -42,15 +42,15 @@
       >
         <!-- Top-left: tall portrait -->
         <div class="row-span-2 overflow-hidden" style="min-height:300px;">
-          <img src="/Image2.jpg" alt="Oretto Clothing" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-700" />
+          <NuxtImg src="/Image2.jpg" alt="Oretto Clothing" loading="lazy" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-700" />
         </div>
         <!-- Top-right: short landscape -->
         <div class="overflow-hidden" style="aspect-ratio:1/1;">
-          <img src="/Image3.jpg" alt="Oretto texture" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-700" />
+          <NuxtImg src="/Image3.jpg" alt="Oretto texture" loading="lazy" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-700" />
         </div>
         <!-- Bottom-right: short landscape -->
         <div class="overflow-hidden" style="aspect-ratio:1/1;">
-          <img src="/Image9.jpg" alt="Oretto fabric" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-700" />
+          <NuxtImg src="/Image9.jpg" alt="Oretto fabric" loading="lazy" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-700" />
         </div>
       </div>
 

@@ -6,7 +6,7 @@
       class="absolute inset-x-0 will-change-transform"
       :style="{ top:'-10%', bottom:'-10%', height:'120%', transform:`translateY(${offset}px)` }"
     >
-      <img src="/Image10.jpg" alt="Oretto inspiration" class="w-full h-full object-cover" />
+      <NuxtImg src="/Image10.jpg" alt="Oretto inspiration" loading="lazy" class="w-full h-full object-cover" />
     </div>
 
     <!-- Gradient -->
@@ -78,7 +78,7 @@
         >
           <div class="card-inner">
             <div class="card-img">
-              <img :src="pin.image" :alt="pin.title" class="w-full h-full object-cover" />
+              <NuxtImg :src="pin.image" :alt="pin.title" loading="lazy" class="w-full h-full object-cover" />
             </div>
             <div class="card-body">
               <p class="card-cat">{{ pin.category }}</p>

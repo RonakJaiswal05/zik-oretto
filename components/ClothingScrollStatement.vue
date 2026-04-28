@@ -7,15 +7,25 @@
       class="relative"
     >
 
-      <!-- Background image (zoom animation) -->
+      <!-- Background images (zoom + crossfade per slide) -->
       <div class="absolute inset-0 flex items-center justify-center" style="pointer-events:none;z-index:0;">
         <div
-          style="will-change:transform;transform-origin:center center;"
+          style="position:relative;will-change:transform;transform-origin:center center;"
           :style="{ transform: `scale(${imgScale})`, opacity: imgOpacity }"
         >
           <img
-            src="/Image12.jpg" alt="Oretto Clothing"
-            :style="{ width: imgW + 'px', height: imgH + 'px', objectFit:'cover', objectPosition:'center top', display:'block' }"
+            v-for="(slide, i) in slides"
+            :key="'bg'+i"
+            :src="slide.image"
+            alt=""
+            :style="{
+              position: i === 0 ? 'relative' : 'absolute',
+              top: 0, left: 0,
+              width: imgW + 'px', height: imgH + 'px',
+              objectFit: 'cover', objectPosition: 'center top', display: 'block',
+              opacity: getBgOpacity(i),
+              transition: 'opacity 0.6s ease',
+            }"
           />
         </div>
       </div>
@@ -119,24 +129,35 @@ const IMG_PAD  = 40
 
 const slides = [
   {
-    content: 'We design for the body before the garment.',
-    body:    'Posture, movement, proportion.\nWe understand how a person inhabits clothing before we cut anything.',
+    content: 'Quietly Defined',
+    body:    'Because true style doesn\'t change loudly.\nIt settles quietly, and stays.',
+    image:   '/ImageCloth.jpg',
   },
   {
-    content: 'Every silhouette begins with a person, not a pattern.',
-    body:    'We listen to how the body moves\nbefore we shape what surrounds it.',
+    content: 'In Stillness, Style',
+    body:    'Because true style doesn\'t demand attention.\nIt lives softly, yet lasts.',
+    image:   '/ImageCloth2.jpg',
   },
   {
-    content: 'We choose materials that age with the wearer.',
-    body:    'Cotton, linen, wool —\nnothing chosen without intention.',
+    content: 'A Quiet Statement',
+    body:    'Because the best style isn\'t spoken.\nIt\'s felt, and remembered.',
+    image:   '/ImageCloth3.jpg',
   },
   {
-    content: 'Each piece considered for your specific context.',
-    body:    'Not a wardrobe.\nA vocabulary.',
+    content: 'Soft Presence',
+    body:    'Because style doesn\'t need noise.\nIt exists, effortlessly.',
+    image:   '/ImageCloth.jpg',
   },
 ]
 
 function smoothstep(t: number) { return t * t * (3 - 2 * t) }
+
+function getBgOpacity(i: number): number {
+  const delta = slideOverallP.value - i
+  if (delta >= 0 && delta <= 0.65) return 1
+  if (delta > 0.65) return Math.max(0, 1 - (delta - 0.65) / 0.35)
+  return Math.max(0, 1 + delta / 0.35)
+}
 
 function getProgress(): number {
   if (!wrapperEl.value) return 0

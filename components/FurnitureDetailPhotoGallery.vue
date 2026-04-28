@@ -3,11 +3,12 @@
 
     <!-- Main image -->
     <div class="absolute inset-0 w-full h-full">
-      <img
+      <NuxtImg
         v-for="(img, i) in images"
         :key="img.src"
         :src="img.src"
         :alt="img.label"
+        loading="lazy"
         class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700"
         :style="{ opacity: active === i ? 1 : 0 }"
       />
@@ -41,9 +42,10 @@
         :class="{ active: active === i }"
         @click="active = i"
       >
-        <img
+        <NuxtImg
           :src="img.src"
           :alt="img.label"
+          loading="lazy"
           class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.06]"
         />
       </button>
@@ -57,10 +59,9 @@ const visible = ref(false)
 const active  = ref(0)
 
 const images = [
-  { src: '/Image3.jpg',  label: 'The Arc Sofa — full view' },
-  { src: '/Image1.png',  label: 'Bouclé texture close-up' },
-  { src: '/Image4.jpg',  label: 'Warm setting' },
-  { src: '/Image9.jpg',  label: 'Accent detail' },
+  { src: '/fn4.jpg', label: 'Full view' },
+  { src: '/fn3.jpg', label: 'Detail' },
+  { src: '/fb2.jpg', label: 'Setting' },
 ]
 
 onMounted(() => {

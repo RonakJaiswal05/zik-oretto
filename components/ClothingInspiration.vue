@@ -6,7 +6,7 @@
       class="absolute inset-x-0 will-change-transform"
       :style="{ top:'-10%', bottom:'-10%', height:'120%', transform:`translateY(${offset}px)` }"
     >
-      <img src="/Image9.jpg" alt="Oretto tailored thinking" class="w-full h-full object-cover object-top" />
+      <NuxtImg src="/Image9.jpg" alt="Oretto tailored thinking" loading="lazy" class="w-full h-full object-cover object-top" />
     </div>
 
     <!-- Gradient overlays -->
