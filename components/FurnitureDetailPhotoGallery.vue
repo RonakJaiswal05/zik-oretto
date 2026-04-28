@@ -3,11 +3,12 @@
 
     <!-- Main image -->
     <div class="absolute inset-0 w-full h-full">
-      <img
+      <NuxtImg
         v-for="(img, i) in images"
         :key="img.src"
         :src="img.src"
         :alt="img.label"
+        loading="lazy"
         class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700"
         :style="{ opacity: active === i ? 1 : 0 }"
       />
@@ -41,9 +42,10 @@
         :class="{ active: active === i }"
         @click="active = i"
       >
-        <img
+        <NuxtImg
           :src="img.src"
           :alt="img.label"
+          loading="lazy"
           class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.06]"
         />
       </button>

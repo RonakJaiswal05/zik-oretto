@@ -7,9 +7,10 @@
       @mouseenter="hover = 'men'"
       @mouseleave="hover = null"
     >
-      <img
+      <NuxtImg
         src="/Mens.jpg"
         alt="Men"
+        loading="lazy"
         class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out"
         :style="hover === 'men' ? 'transform:scale(1.05)' : 'transform:scale(1)'"
       />
@@ -51,9 +52,10 @@
       @mouseenter="hover = 'women'"
       @mouseleave="hover = null"
     >
-      <img
+      <NuxtImg
         src="/Women.jpg"
         alt="Women"
+        loading="lazy"
         class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out"
         :style="hover === 'women' ? 'transform:scale(1.05)' : 'transform:scale(1)'"
       />

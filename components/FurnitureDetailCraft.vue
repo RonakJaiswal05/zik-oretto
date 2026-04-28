@@ -6,7 +6,7 @@
       class="absolute inset-x-0 will-change-transform"
       :style="{ top:'-12%', bottom:'-12%', height:'124%', transform:`translateY(${offset}px)` }"
     >
-      <img src="/Image11.jpg" alt="Built to endure" class="w-full h-full object-cover" />
+      <NuxtImg src="/Image11.jpg" alt="Built to endure" loading="lazy" class="w-full h-full object-cover" />
     </div>
 
     <!-- Dark overlay -->

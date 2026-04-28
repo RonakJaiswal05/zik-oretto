@@ -49,9 +49,10 @@
         >
           <!-- Portrait image -->
           <div class="relative w-full overflow-hidden mb-3" style="aspect-ratio:3/4;">
-            <img
+            <NuxtImg
               :src="item.image"
               :alt="item.name"
+              loading="lazy"
               class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
             />
             <!-- Hover overlay -->

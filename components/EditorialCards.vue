@@ -5,7 +5,7 @@
         class="relative overflow-hidden group cursor-pointer rounded-xl flex-1"
         style="min-height:280px;"
       >
-        <img :src="card.image" :alt="card.heading"
+        <NuxtImg :src="card.image" :alt="card.heading" loading="lazy"
           class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
         <div class="absolute inset-0 flex flex-col justify-end p-6 md:p-9">

@@ -3,7 +3,7 @@
 
     <!-- Background image -->
     <div class="final-bg">
-      <img src="/LastBananerABout.jpg" alt="" class="final-bg-img" />
+      <NuxtImg src="/LastBananerABout.jpg" alt="" loading="lazy" class="final-bg-img" />
       <div class="final-overlay" />
     </div>
 
