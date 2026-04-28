@@ -57,7 +57,7 @@ const visible   = ref(false)
 const cards = [
   {
     id: 1,
-    image: '/Image1.png',
+    image: '/option 1.jpg',
     heading: 'Observation',
     body: [
       'We observe posture, movement, presence. How a person enters a room.',
@@ -65,7 +65,7 @@ const cards = [
   },
   {
     id: 2,
-    image: '/Image8.jpg',
+    image: '/option 2.jpg',
     heading: 'Concept & Form',
     body: [
       'We remove what is unnecessary until only the essential remains. Silhouette, proportion, balance.',
@@ -73,7 +73,7 @@ const cards = [
   },
   {
     id: 3,
-    image: '/Image2.jpg',
+    image: '/option 3.jpg',
     heading: 'Craftsmanship',
     body: [
       'Every stitch, every cut, every material is chosen with intent. Not to impress, but to endure.',
@@ -81,7 +81,7 @@ const cards = [
   },
   {
     id: 4,
-    image: '/Pine bag taupe.jpg',
+    image: '/option 4.jpg',
     heading: 'Fit & Identity',
     body: [
       'Clothing should not change you. It should reveal you.',

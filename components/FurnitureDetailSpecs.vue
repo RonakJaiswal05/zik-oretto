@@ -80,7 +80,6 @@ onMounted(() => {
 
 .specs-left {
   width: 100%;
-  max-width: 600px;
 }
 
 /* Accordion list */
@@ -150,9 +149,9 @@ onMounted(() => {
 
 .spec-label {
   font-family: 'Instrument Sans', sans-serif;
-  font-size: 14px;
+  font-size: 28px;
   color: #111;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .spec-value {

@@ -49,7 +49,7 @@
       <div class="product-right">
         <div style="position:relative;width:100%;height:100%;overflow:hidden;">
           <img
-            src="/Image4.jpg"
+            src="/fn1.jpg"
             alt="The Axis Chair"
             class="w-full h-full object-cover transition-all duration-700"
           />

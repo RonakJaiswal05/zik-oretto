@@ -9,10 +9,10 @@
           class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
         <div class="absolute inset-0 flex flex-col justify-end p-6 md:p-9">
-          <h3 v-rise class="text-white mb-4 md:mb-5" style="font-size:52px;line-height:1.08;letter-spacing:-0.04em;">
-            <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;display:block;">{{ card.heading }}</span>
-            <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">{{ card.subheading }}</span>
+          <h3 v-rise class="text-white mb-3 md:mb-4" style="font-size:clamp(32px,3.2vw,48px);line-height:1.08;letter-spacing:-0.03em;">
+            <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;">{{ card.headingPlain }}</span>&nbsp;<span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;">{{ card.headingItalic }}</span>
           </h3>
+          <p class="text-white/75 mb-5 md:mb-6 max-w-sm" style="font-family:'Instrument Sans',sans-serif;font-size:14px;line-height:1.6;font-weight:400;">{{ card.body }}</p>
           <span class="cta-pill-dark self-start">
             {{ card.cta }}
             <svg width="11" height="11" viewBox="0 0 12 12" fill="none" style="flex-shrink:0;">
@@ -29,16 +29,18 @@
 const cards = [
   {
     id: 1,
-    heading: 'Experience effortless living',
-    subheading: 'Defined by quiet comfort',
-    cta: 'Explore Living',
+    headingPlain: 'Effortless',
+    headingItalic: 'Dressing',
+    body: 'Refined garments with precise tailoring and quiet presence. Designed to move naturally, eliminating excess, so every choice feels instinctive and complete.',
+    cta: 'Explore Clothing',
     image: '/Image3.jpg',
   },
   {
     id: 2,
-    heading: 'The art of refined spaces',
-    subheading: 'Crafted for stillness',
-    cta: 'Shop Furniture',
+    headingPlain: 'Effortless',
+    headingItalic: 'Spaces',
+    body: 'Furniture defined by balance and restraint. Each piece brings clarity and calm, creating spaces that feel resolved, intentional, and naturally complete.',
+    cta: 'Explore Furniture',
     image: '/Image4.jpg',
   },
 ]

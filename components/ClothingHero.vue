@@ -1,14 +1,14 @@
 <template>
   <section class="relative w-full h-screen overflow-hidden">
 
-    <!-- Full-width parallax image -->
+    <!-- Full-width parallax video -->
     <div
       class="absolute inset-x-0 will-change-transform"
       :style="{ top: '-15%', bottom: '-15%', height: '130%', transform: `translateY(${offset * 0.4}px)` }"
     >
-      <img
-        src="/Image5.jpg"
-        alt="Oretto Clothing"
+      <video
+        src="/video 3.mp4"
+        autoplay muted loop playsinline
         class="w-full h-full object-cover object-center"
       />
     </div>
@@ -21,14 +21,6 @@
     <div class="absolute inset-x-0 top-0 h-24 z-10"
          style="background:linear-gradient(to bottom,rgba(0,0,0,0.35) 0%,transparent 100%);" />
 
-    <!-- Season label — top right -->
-    <div
-      class="absolute z-10"
-      style="top:28px;right:27px;opacity:0;transform:translateY(-8px);transition:opacity 0.7s ease 0.3s,transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.3s;"
-      :style="ready ? { opacity:'1', transform:'translateY(0)' } : {}"
-    >
-      <p class="label-xs text-white/55">Clothing — Spring 2026</p>
-    </div>
 
     <!-- Copy — bottom left (on top of left image) -->
     <div class="absolute z-10 px-5 md:px-[27px]" style="bottom:72px;">
