@@ -49,7 +49,7 @@
       <div class="product-right">
         <div style="position:relative;width:100%;height:100%;overflow:hidden;">
           <NuxtImg
-            src="/fn1.jpg"
+            src="/fn1.webp"
             alt="The Axis Chair"
             loading="lazy"
             class="w-full h-full object-cover transition-all duration-700"

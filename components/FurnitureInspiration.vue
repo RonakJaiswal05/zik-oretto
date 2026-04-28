@@ -6,7 +6,7 @@
       class="absolute inset-x-0 will-change-transform"
       :style="{ top:'-10%', bottom:'-10%', height:'120%', transform:`translateY(${offset}px)` }"
     >
-      <NuxtImg src="/Image10.jpg" alt="Oretto inspiration" loading="lazy" class="w-full h-full object-cover" />
+      <NuxtImg src="/Image10.webp" alt="Oretto inspiration" loading="lazy" class="w-full h-full object-cover" />
     </div>
 
     <!-- Gradient -->
@@ -118,9 +118,9 @@ let leaveTimer: ReturnType<typeof setTimeout> | null = null
 let rafId: number
 
 const pins: Pin[] = [
-  { x: 38, y: 42, image: '/Image1.png', category: 'Living',  title: 'Drum Pedestal Table' },
-  { x: 58, y: 28, image: '/Image2.jpg', category: 'Dining',  title: 'Arc Dining Chair'    },
-  { x: 74, y: 55, image: '/Image3.jpg', category: 'Bedroom', title: 'Slab Side Table'     },
+  { x: 38, y: 42, image: '/Image1.webp', category: 'Living',  title: 'Drum Pedestal Table' },
+  { x: 58, y: 28, image: '/Image2.webp', category: 'Dining',  title: 'Arc Dining Chair'    },
+  { x: 74, y: 55, image: '/Image3.webp', category: 'Bedroom', title: 'Slab Side Table'     },
 ]
 
 function clearLeave() {

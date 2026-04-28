@@ -55,9 +55,9 @@ const sectionEl = ref<HTMLElement | null>(null)
 const visible   = ref(false)
 
 const images = [
-  { src: '/Image11.jpg', label: 'Considered Form'  },
-  { src: '/Image5.jpg',  label: 'Material Honesty' },
-  { src: '/Image12.jpg', label: 'Lasting Detail'   },
+  { src: '/Image11.webp', label: 'Considered Form'  },
+  { src: '/Image5.webp',  label: 'Material Honesty' },
+  { src: '/Image12.webp', label: 'Lasting Detail'   },
 ]
 
 onMounted(() => {

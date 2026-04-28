@@ -70,14 +70,14 @@ const gridWrap    = ref<HTMLElement | null>(null)
 const gridVisible = ref(false)
 
 const products = [
-  { id: 1, category: 'Seating',   name: 'Low Lounge Chair — Chalk',    image: '/Image1.png' },
-  { id: 2, category: 'Tables',    name: 'Round Dining Table — Walnut', image: '/Image8.jpg' },
-  { id: 3, category: 'Storage',   name: 'Open Shelf Unit — Ash',       image: '/Image5.jpg' },
-  { id: 4, category: 'Objects',   name: 'Drum Side Table — Sage',      image: '/Image1.png' },
-  { id: 5, category: 'Seating',   name: 'Swivel Armchair — Sand',      image: '/Image8.jpg' },
-  { id: 6, category: 'Lighting',  name: 'Arc Floor Lamp — Brass',      image: '/Image5.jpg' },
-  { id: 7, category: 'Tables',    name: 'Console Table — Bone',        image: '/Image1.png' },
-  { id: 8, category: 'Textiles',  name: 'Wool Throw — Stone',          image: '/Image8.jpg' },
+  { id: 1, category: 'Seating',   name: 'Low Lounge Chair — Chalk',    image: '/Image1.webp' },
+  { id: 2, category: 'Tables',    name: 'Round Dining Table — Walnut', image: '/Image8.webp' },
+  { id: 3, category: 'Storage',   name: 'Open Shelf Unit — Ash',       image: '/Image5.webp' },
+  { id: 4, category: 'Objects',   name: 'Drum Side Table — Sage',      image: '/Image1.webp' },
+  { id: 5, category: 'Seating',   name: 'Swivel Armchair — Sand',      image: '/Image8.webp' },
+  { id: 6, category: 'Lighting',  name: 'Arc Floor Lamp — Brass',      image: '/Image5.webp' },
+  { id: 7, category: 'Tables',    name: 'Console Table — Bone',        image: '/Image1.webp' },
+  { id: 8, category: 'Textiles',  name: 'Wool Throw — Stone',          image: '/Image8.webp' },
 ]
 
 onMounted(() => {

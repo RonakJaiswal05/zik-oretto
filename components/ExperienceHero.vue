@@ -66,12 +66,12 @@ const sectionEl = ref<HTMLElement | null>(null)
 const visible   = ref(false)
 
 const items = [
-  { id: 1, slug: 'the-showroom-tour',        image: '/Image1.png',  category: 'In-Store',         title: 'The Showroom Tour',        height: '340px' },
-  { id: 2, slug: 'private-design-session',   image: '/Image4.jpg',  category: 'Consultation',     title: 'Private Design Session',   height: '340px' },
-  { id: 3, slug: 'the-material-library',     image: '/Image9.jpg',  category: 'Materials',        title: 'The Material Library',     height: '340px' },
-  { id: 4, slug: 'commission-a-piece',       image: '/Image8.jpg',  category: 'Bespoke',          title: 'Commission a Piece',       height: '340px' },
-  { id: 5, slug: 'seasonal-preview-evening', image: '/Image11.jpg', category: 'Collections',      title: 'Seasonal Preview Evening', height: '340px' },
-  { id: 6, slug: 'the-makers-studio',        image: '/Image5.jpg',  category: 'Behind the Craft', title: "The Maker's Studio",       height: '340px' },
+  { id: 1, slug: 'the-showroom-tour',        image: '/Image1.webp',  category: 'In-Store',         title: 'The Showroom Tour',        height: '340px' },
+  { id: 2, slug: 'private-design-session',   image: '/Image4.webp',  category: 'Consultation',     title: 'Private Design Session',   height: '340px' },
+  { id: 3, slug: 'the-material-library',     image: '/Image9.webp',  category: 'Materials',        title: 'The Material Library',     height: '340px' },
+  { id: 4, slug: 'commission-a-piece',       image: '/Image8.webp',  category: 'Bespoke',          title: 'Commission a Piece',       height: '340px' },
+  { id: 5, slug: 'seasonal-preview-evening', image: '/Image11.webp', category: 'Collections',      title: 'Seasonal Preview Evening', height: '340px' },
+  { id: 6, slug: 'the-makers-studio',        image: '/Image5.webp',  category: 'Behind the Craft', title: "The Maker's Studio",       height: '340px' },
 ]
 
 onMounted(() => {

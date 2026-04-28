@@ -2,9 +2,10 @@
   <section class="w-full h-screen relative overflow-hidden flex items-center">
     <!-- Actual Figma background image -->
     <div class="absolute inset-0">
-      <img
-        src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/dc57869d-e4fe-4ac0-ab08-d9e0d7d46c5f"
+      <NuxtImg
+        src="/philosophy-bg.webp"
         alt="Philosophy"
+        loading="lazy"
         class="w-full h-full object-cover"
       />
       <div class="absolute inset-0 bg-oretto-dark/80" />

@@ -53,19 +53,19 @@ const visible   = ref(false)
 
 const pillars = [
   {
-    img:   '/Image11.jpg',
+    img:   '/Image11.webp',
     title: 'Creative Direction',
     sub:   'Identity without noise',
     body:  'A visual language that speaks with precision and restraint, clear, composed, and unmistakable.',
   },
   {
-    img:   '/Image5.jpg',
+    img:   '/Image5.webp',
     title: 'Design',
     sub:   'Form that feels inevitable',
     body:  'We shape objects and spaces that resolve function into clarity, nothing added, nothing forced.',
   },
   {
-    img:   '/Image12.jpg',
+    img:   '/Image12.webp',
     title: 'Communication',
     sub:   'Words that hold weight',
     body:  'Every word is chosen, not filled. Said simply, meant completely, confidence without excess.',

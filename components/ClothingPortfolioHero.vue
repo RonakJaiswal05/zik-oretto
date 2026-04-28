@@ -76,12 +76,12 @@ const sectionEl = ref<HTMLElement | null>(null)
 const visible   = ref(false)
 
 const items = [
-  { id: 1, image: '/Image1.png',          category: 'Tops',        name: 'Tomboy Tee'          },
-  { id: 2, image: '/Image2.jpg',          category: 'Knits',       name: 'Kobiwa Stripe Set'   },
-  { id: 3, image: '/Image3.jpg',          category: 'Outerwear',   name: 'Minimal Drape Coat'  },
-  { id: 4, image: '/Image8.jpg',          category: 'Jackets',     name: 'Linen Drape Jacket'  },
-  { id: 5, image: '/Pine bag taupe.jpg',  category: 'Accessories', name: 'Pine Tote — Taupe'   },
-  { id: 6, image: '/Image9.jpg',          category: 'Bottoms',     name: 'Studio Wide Trouser' },
+  { id: 1, image: '/Image1.webp',          category: 'Tops',        name: 'Tomboy Tee'          },
+  { id: 2, image: '/Image2.webp',          category: 'Knits',       name: 'Kobiwa Stripe Set'   },
+  { id: 3, image: '/Image3.webp',          category: 'Outerwear',   name: 'Minimal Drape Coat'  },
+  { id: 4, image: '/Image8.webp',          category: 'Jackets',     name: 'Linen Drape Jacket'  },
+  { id: 5, image: '/Pine bag taupe.webp',  category: 'Accessories', name: 'Pine Tote — Taupe'   },
+  { id: 6, image: '/Image9.webp',          category: 'Bottoms',     name: 'Studio Wide Trouser' },
 ]
 
 onMounted(() => {
