@@ -32,7 +32,7 @@
         <!-- Right — image -->
         <div class="contact-image overflow-hidden" style="border-radius:3px;">
           <img
-            src="/Image12.jpg"
+            src="/Image12.webp"
             alt="Oretto atelier"
             class="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]"
           />

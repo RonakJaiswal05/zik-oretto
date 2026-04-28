@@ -33,7 +33,7 @@ const cards = [
     headingItalic: 'Dressing',
     body: 'Refined garments with precise tailoring and quiet presence. Designed to move naturally, eliminating excess, so every choice feels instinctive and complete.',
     cta: 'Explore Clothing',
-    image: '/Image3.jpg',
+    image: '/Image3.webp',
   },
   {
     id: 2,
@@ -41,7 +41,7 @@ const cards = [
     headingItalic: 'Spaces',
     body: 'Furniture defined by balance and restraint. Each piece brings clarity and calm, creating spaces that feel resolved, intentional, and naturally complete.',
     cta: 'Explore Furniture',
-    image: '/Image4.jpg',
+    image: '/Image4.webp',
   },
 ]
 </script>

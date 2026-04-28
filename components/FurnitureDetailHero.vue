@@ -3,7 +3,7 @@
 
     <!-- Background image -->
     <img
-      src="/Image1.png"
+      src="/Image1.webp"
       alt="The Axis Chair"
       class="absolute inset-0 w-full h-full object-cover"
       style="object-position:center 30%;"

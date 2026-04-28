@@ -45,10 +45,10 @@ const sectionEl = ref<HTMLElement | null>(null)
 const visible   = ref(false)
 
 const images = [
-  { src: '/Image1.png', label: 'Bouclé texture' },
-  { src: '/Image4.jpg', label: 'The Axis Chair' },
-  { src: '/Image5.jpg', label: 'Warm Tones' },
-  { src: '/Image9.jpg', label: 'Maison Entry' },
+  { src: '/Image1.webp', label: 'Bouclé texture' },
+  { src: '/Image4.webp', label: 'The Axis Chair' },
+  { src: '/Image5.webp', label: 'Warm Tones' },
+  { src: '/Image9.webp', label: 'Maison Entry' },
 ]
 
 onMounted(() => {

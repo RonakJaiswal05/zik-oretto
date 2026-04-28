@@ -51,9 +51,9 @@ const sectionEl = ref<HTMLElement | null>(null)
 const visible   = ref(false)
 
 const steps = [
-  { src: '/Image10.jpg', tag: '01 — Pattern',   label: 'Every cut begins on paper.' },
-  { src: '/Image1.png',  tag: '02 — Material',  label: 'Selected for weight and fall.' },
-  { src: '/Image3.jpg',  tag: '03 — Finish',    label: 'Hand-pressed. Never rushed.' },
+  { src: '/Image10.webp', tag: '01 — Pattern',   label: 'Every cut begins on paper.' },
+  { src: '/Image1.webp',  tag: '02 — Material',  label: 'Selected for weight and fall.' },
+  { src: '/Image3.webp',  tag: '03 — Finish',    label: 'Hand-pressed. Never rushed.' },
 ]
 
 onMounted(() => {

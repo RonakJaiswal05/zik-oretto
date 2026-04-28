@@ -33,7 +33,7 @@
       <div class="mission-image">
         <div style="width:100%;height:100%;overflow:hidden;border-radius:3px;">
           <img
-            src="/Image8.jpg"
+            src="/Image8.webp"
             alt="Oretto interiors"
             class="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]"
           />

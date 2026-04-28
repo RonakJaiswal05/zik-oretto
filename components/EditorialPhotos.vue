@@ -2,7 +2,7 @@
   <section class="w-full grid grid-cols-1 md:grid-cols-2" style="min-height:100svh;">
 
     <div class="relative overflow-hidden group" style="min-height:50svh;">
-      <NuxtImg src="/Image1.png" alt="Sculpted Living, Quiet Luxury" loading="lazy"
+      <NuxtImg src="/Image1.webp" alt="Sculpted Living, Quiet Luxury" loading="lazy"
         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 absolute inset-0" />
       <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
       <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
@@ -17,7 +17,7 @@
     </div>
 
     <div class="relative overflow-hidden group" style="min-height:50svh;">
-      <NuxtImg src="/Image2.jpg" alt="Crafted For Everyday Grace" loading="lazy"
+      <NuxtImg src="/Image2.webp" alt="Crafted For Everyday Grace" loading="lazy"
         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 absolute inset-0" />
       <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
       <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-8">

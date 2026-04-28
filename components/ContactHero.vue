@@ -7,7 +7,7 @@
       :style="{ top:'-10%', bottom:'-10%', height:'120%', transform:`translateY(${offset * 0.3}px)` }"
     >
       <img
-        src="/Image9.jpg"
+        src="/Image9.webp"
         alt="Contact Oretto"
         class="w-full h-full object-cover object-center"
       />

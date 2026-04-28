@@ -59,9 +59,9 @@ const visible = ref(false)
 const active  = ref(0)
 
 const images = [
-  { src: '/fn4.jpg', label: 'Full view' },
-  { src: '/fn3.jpg', label: 'Detail' },
-  { src: '/fb2.jpg', label: 'Setting' },
+  { src: '/fn4.webp', label: 'Full view' },
+  { src: '/fn3.webp', label: 'Detail' },
+  { src: '/fb2.webp', label: 'Setting' },
 ]
 
 onMounted(() => {

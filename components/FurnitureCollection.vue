@@ -75,7 +75,7 @@ const categories = [
     label: 'Indoor',
     heading: 'Living & Dining',
     sub: 'Crafted for the spaces you return to',
-    image: '/Image8.jpg',
+    image: '/Image8.webp',
     aspect: '1/1',
   },
   {
@@ -83,7 +83,7 @@ const categories = [
     label: 'Outdoor',
     heading: 'Terrace & Garden',
     sub: 'Stillness that extends beyond walls',
-    image: '/Image5.jpg',
+    image: '/Image5.webp',
     aspect: '3/2',
   },
   {
@@ -91,7 +91,7 @@ const categories = [
     label: 'Others',
     heading: 'Accents & Form',
     sub: 'Details that hold the room together',
-    image: '/Image1.png',
+    image: '/Image1.webp',
     aspect: '4/3',
   },
 ]
