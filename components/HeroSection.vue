@@ -15,13 +15,15 @@
     >
       <video
         v-if="slide.type === 'video'"
-        :src="slide.src"
         autoplay
         muted
         loop
         playsinline
         class="slide-media"
-      />
+      >
+        <source :src="slide.webmSrc" type="video/webm" />
+        <source :src="slide.src" type="video/mp4" />
+      </video>
       <img
         v-else
         :src="slide.src"
@@ -91,7 +93,7 @@
 
 <script setup lang="ts">
 const slides = [
-  { type: 'video', src: '/Sofa.mp4' },
+  { type: 'video', src: '/Sofa.mp4', webmSrc: '/Sofa.webm' },
   { type: 'image', src: 'https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/44633f18-e8b2-4f7b-8940-37c0722e330a', alt: 'Oretto hero' },
 ]
 
