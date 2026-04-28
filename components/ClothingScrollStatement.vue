@@ -1,0 +1,252 @@
+<template>
+  <!-- 600vh: first 300vh = image zoom + text split, next 300vh = 4 content slides -->
+  <div ref="wrapperEl" style="height:600vh;position:relative;">
+
+    <section
+      style="position:sticky;top:0;height:100vh;overflow:hidden;background:#fff;"
+      class="relative"
+    >
+
+      <!-- Background image (zoom animation) -->
+      <div class="absolute inset-0 flex items-center justify-center" style="pointer-events:none;z-index:0;">
+        <div
+          style="will-change:transform;transform-origin:center center;"
+          :style="{ transform: `scale(${imgScale})`, opacity: imgOpacity }"
+        >
+          <img
+            src="/Image12.jpg" alt="Oretto Clothing"
+            :style="{ width: imgW + 'px', height: imgH + 'px', objectFit:'cover', objectPosition:'center top', display:'block' }"
+          />
+        </div>
+      </div>
+
+      <!-- "One form. / Across every body." — splits apart during zoom -->
+      <div ref="leftEl" class="absolute whitespace-nowrap select-none pointer-events-none z-10"
+           style="left:50%;top:50%;will-change:transform;"
+           :style="{ transform:`translate(${leftX}px,-50%)`, opacity: textOpacity }">
+        <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;color:#111;letter-spacing:-0.04em;line-height:1.2;"
+              :style="{ fontSize: fs + 'px' }">It ain't fashion.</span>
+      </div>
+      <div ref="rightEl" class="absolute whitespace-nowrap select-none pointer-events-none z-10"
+           style="left:50%;top:50%;will-change:transform;"
+           :style="{ transform:`translate(${rightX}px,-50%)`, opacity: textOpacity }">
+        <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;color:#111;letter-spacing:-0.04em;line-height:1.2;"
+            :style="{ fontSize: fs + 'px' }">This is clarity.</em>
+      </div>
+
+      <!-- ── Slides overlay ── -->
+      <div class="absolute inset-0 z-20 pointer-events-none"
+           :style="{ opacity: slidesOpacity }">
+
+        <!-- Gradient -->
+        <div class="absolute inset-0"
+             style="background:linear-gradient(to right,rgba(0,0,0,0.72) 0%,rgba(0,0,0,0.45) 50%,rgba(0,0,0,0.18) 100%);" />
+
+        <!-- LEFT — static heading -->
+        <div class="absolute" style="left:5%;top:50%;transform:translateY(-50%);">
+          <h2 style="font-weight:400;letter-spacing:-0.04em;line-height:1.05;color:#fff;font-size:52px;">
+            <span style="display:block;font-family:'Instrument Sans',sans-serif;">This is not fashion.</span>
+            <em style="display:block;font-family:'Playfair Display',serif;font-style:italic;">This is clarity.</em>
+          </h2>
+        </div>
+
+        <!-- RIGHT — vertical line + rolling circle + slide content -->
+        <div class="absolute" style="left:54%;top:0;bottom:0;display:flex;align-items:stretch;">
+
+          <!-- Full-height vertical line -->
+          <div class="relative flex-shrink-0" style="width:1px;background:rgba(255,255,255,0.3);">
+
+            <!-- Fixed-position circle slot — circles roll UP through here -->
+            <div style="position:absolute;top:50%;transform:translateY(-50%);left:-6px;width:13px;height:13px;">
+              <div
+                v-for="(_, i) in slides" :key="'circ'+i"
+                class="absolute inset-0 rounded-full"
+                style="background:#C8956A;"
+                :style="getCircleStyle(i)"
+              />
+            </div>
+
+          </div>
+
+          <!-- Slide text content -->
+          <div style="position:relative;width:clamp(200px,24vw,340px);margin-left:32px;">
+            <div style="position:absolute;top:50%;transform:translateY(-50%);width:100%;">
+              <div style="position:relative;min-height:120px;">
+                <div
+                  v-for="(slide, i) in slides"
+                  :key="'ct'+i"
+                  class="absolute top-0 left-0 w-full"
+                  :style="getSlideStyle(i)"
+                >
+                  <p style="font-family:'Instrument Sans',sans-serif;font-weight:400;color:#fff;letter-spacing:-0.02em;line-height:1.25;margin-bottom:12px;font-size:clamp(16px,1.5vw,24px);">
+                    {{ slide.content }}
+                  </p>
+                  <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:rgba(255,255,255,0.52);letter-spacing:-0.01em;line-height:1.8;white-space:pre-line;">
+                    {{ slide.body }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+  </div>
+</template>
+
+<script setup lang="ts">
+const wrapperEl = ref<HTMLElement | null>(null)
+const leftEl    = ref<HTMLElement | null>(null)
+const rightEl   = ref<HTMLElement | null>(null)
+
+const leftX         = ref(0)
+const rightX        = ref(0)
+const imgScale      = ref(0)
+const imgOpacity    = ref(0)
+const textOpacity   = ref(1)
+const fs            = ref(52)
+const imgW          = ref(320)
+const imgH          = ref(200)
+const slidesOpacity = ref(0)
+const slideOverallP = ref(0)
+
+let leftW = 0
+const INIT_GAP = 8
+const IMG_PAD  = 40
+
+const slides = [
+  {
+    content: 'We design for the body before the garment.',
+    body:    'Posture, movement, proportion.\nWe understand how a person inhabits clothing before we cut anything.',
+  },
+  {
+    content: 'Every silhouette begins with a person, not a pattern.',
+    body:    'We listen to how the body moves\nbefore we shape what surrounds it.',
+  },
+  {
+    content: 'We choose materials that age with the wearer.',
+    body:    'Cotton, linen, wool —\nnothing chosen without intention.',
+  },
+  {
+    content: 'Each piece considered for your specific context.',
+    body:    'Not a wardrobe.\nA vocabulary.',
+  },
+]
+
+function smoothstep(t: number) { return t * t * (3 - 2 * t) }
+
+function getProgress(): number {
+  if (!wrapperEl.value) return 0
+  const rect = wrapperEl.value.getBoundingClientRect()
+  const fullScrollable = wrapperEl.value.offsetHeight - window.innerHeight
+  const animScrollable = fullScrollable - window.innerHeight
+  return animScrollable > 0 ? Math.max(0, Math.min(1, -rect.top / animScrollable)) : 0
+}
+
+function getSlideStyle(i: number): Record<string, string> {
+  const delta = slideOverallP.value - i
+  const HOLD = 0.65, FADE = 0.35
+
+  if (delta > 1.05 || delta < -(FADE + 0.05)) {
+    return { opacity: '0', transform: `translateY(${delta > 0 ? -56 : 56}px)`, pointerEvents: 'none' }
+  }
+
+  let opacity: number, y: number
+  if (delta >= 0 && delta <= HOLD) {
+    opacity = 1; y = 0
+  } else if (delta > HOLD) {
+    const t = (delta - HOLD) / FADE
+    opacity = Math.max(0, 1 - t)
+    y = -t * 56
+  } else {
+    const t = Math.max(0, 1 + delta / FADE)
+    opacity = t
+    y = (1 - t) * 56
+  }
+
+  return {
+    opacity:       String(+opacity.toFixed(3)),
+    transform:     `translateY(${y.toFixed(1)}px)`,
+    pointerEvents: 'none',
+  }
+}
+
+function getCircleStyle(i: number): Record<string, string> {
+  const delta = slideOverallP.value - i
+  const HOLD = 0.65, FADE = 0.35
+
+  if (delta > 1.05 || delta < -(FADE + 0.05)) {
+    return { opacity: '0', transform: `translateY(${delta > 0 ? -16 : 16}px)` }
+  }
+
+  let opacity: number, y: number
+  if (delta >= 0 && delta <= HOLD) {
+    opacity = 1; y = 0
+  } else if (delta > HOLD) {
+    const t = (delta - HOLD) / FADE
+    opacity = Math.max(0, 1 - t)
+    y = -t * 16
+  } else {
+    const t = Math.max(0, 1 + delta / FADE)
+    opacity = t
+    y = (1 - t) * 16
+  }
+
+  return {
+    opacity:   String(+opacity.toFixed(3)),
+    transform: `translateY(${y.toFixed(1)}px)`,
+  }
+}
+
+function update() {
+  const p  = getProgress()
+  const vw = window.innerWidth
+  const vh = window.innerHeight
+
+  imgW.value = vw
+  imgH.value = vh
+
+  // ── Zoom phase (p: 0 → 0.5) ──
+  const p_zoom = Math.min(1, p / 0.5)
+  const scale  = smoothstep(smoothstep(p_zoom))
+  imgScale.value   = scale
+  imgOpacity.value = smoothstep(Math.min(1, p_zoom / 0.18))
+
+  const halfW   = (vw * scale) / 2
+  const imgOp   = imgOpacity.value
+  // Always at least INIT_GAP from centre; grows to clear the image edge + padding
+  const dynGap  = halfW + IMG_PAD
+  const gap     = INIT_GAP + Math.max(0, dynGap - INIT_GAP) * imgOp
+  leftX.value  = -(gap + leftW)
+  rightX.value =  gap
+
+  textOpacity.value = Math.max(0, 1 - Math.max(0, (p_zoom - 0.62) / 0.22))
+
+  // ── Slides phase (p: 0.5 → 1.0) ──
+  slidesOpacity.value = smoothstep(Math.min(1, Math.max(0, (p - 0.47) / 0.07)))
+  slideOverallP.value = Math.min((Math.max(0, Math.min(1, (p - 0.5) / 0.5))) * 4, slides.length - 1 + 0.32)
+}
+
+let raf = 0
+function onScroll() { cancelAnimationFrame(raf); raf = requestAnimationFrame(update) }
+
+onMounted(() => {
+  nextTick(() => {
+    const vw = window.innerWidth
+    fs.value = Math.round(Math.min(56, Math.max(28, vw * 0.038)))
+    nextTick(() => {
+      leftW = leftEl.value?.offsetWidth ?? 240
+      update()
+    })
+    window.addEventListener('scroll', onScroll, { passive: true })
+  })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
+  cancelAnimationFrame(raf)
+})
+</script>
