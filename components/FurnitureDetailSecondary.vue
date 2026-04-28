@@ -11,7 +11,7 @@
       <div class="sec-img">
         <div style="position:relative;width:100%;height:100%;overflow:hidden;">
           <NuxtImg
-            src="/fb2.jpg"
+            src="/fb2.webp"
             alt="The Hearth Schmitt"
             loading="lazy"
             class="w-full h-full object-cover transition-all duration-700"

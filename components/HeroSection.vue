@@ -94,7 +94,7 @@
 <script setup lang="ts">
 const slides = [
   { type: 'video', src: '/Sofa.mp4', webmSrc: '/Sofa.webm' },
-  { type: 'image', src: 'https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/44633f18-e8b2-4f7b-8940-37c0722e330a', alt: 'Oretto hero' },
+  { type: 'image', src: '/hero-slide-2.webp', alt: 'Oretto hero' },
 ]
 
 const sectionEl   = ref<HTMLElement | null>(null)

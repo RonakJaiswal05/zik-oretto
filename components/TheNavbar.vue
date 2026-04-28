@@ -147,7 +147,7 @@
 
             <!-- Feature image -->
             <NuxtLink to="/clothing-collections" class="m-feature group" @click="closeMenu">
-              <NuxtImg src="/Image1.png" alt="The Spring Edit" loading="lazy"
+              <NuxtImg src="/Image1.webp" alt="The Spring Edit" loading="lazy"
                 class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"/>
               <div class="m-feature-overlay">
                 <p class="m-feature-tag">New Season</p>
@@ -211,7 +211,7 @@
 
             <!-- Feature image -->
             <NuxtLink to="/furniture-detail" class="m-feature group" @click="closeMenu">
-              <NuxtImg src="/Image11.jpg" alt="The Arc Collection" loading="lazy"
+              <NuxtImg src="/Image11.webp" alt="The Arc Collection" loading="lazy"
                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"/>
               <div class="m-feature-overlay">
                 <p class="m-feature-tag">New Arrival</p>

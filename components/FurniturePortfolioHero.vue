@@ -69,12 +69,12 @@ const sectionEl = ref<HTMLElement | null>(null)
 const visible   = ref(false)
 
 const items = [
-  { id: 1, image: '/Image1.png',  category: 'Living Spaces',    title: 'The Arc Sofa',         height: '340px' },
-  { id: 2, image: '/Image9.jpg',  category: 'Accent Pieces',    title: 'Maison Entry',          height: '340px' },
-  { id: 3, image: '/Image4.jpg',  category: 'Dining & Seating', title: 'The Axis Collection',   height: '340px' },
-  { id: 4, image: '/Image8.jpg',  category: 'Interiors',        title: 'The Studio Suite',      height: '340px' },
-  { id: 5, image: '/Image11.jpg', category: 'Material & Craft', title: 'Textile Study No. 3',   height: '340px' },
-  { id: 6, image: '/Image5.jpg',  category: 'Lounge',           title: 'Warm Tones Suite',      height: '340px' },
+  { id: 1, image: '/Image1.webp',  category: 'Living Spaces',    title: 'The Arc Sofa',         height: '340px' },
+  { id: 2, image: '/Image9.webp',  category: 'Accent Pieces',    title: 'Maison Entry',          height: '340px' },
+  { id: 3, image: '/Image4.webp',  category: 'Dining & Seating', title: 'The Axis Collection',   height: '340px' },
+  { id: 4, image: '/Image8.webp',  category: 'Interiors',        title: 'The Studio Suite',      height: '340px' },
+  { id: 5, image: '/Image11.webp', category: 'Material & Craft', title: 'Textile Study No. 3',   height: '340px' },
+  { id: 6, image: '/Image5.webp',  category: 'Lounge',           title: 'Warm Tones Suite',      height: '340px' },
 ]
 
 onMounted(() => {

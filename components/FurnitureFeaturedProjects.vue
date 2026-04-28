@@ -136,11 +136,11 @@ function animateCursor() {
 onUnmounted(() => { cancelAnimationFrame(rafId) })
 
 const projects = [
-  { id: 1, category: 'Living',   title: 'We don\'t create, we discover', image: '/Image1.png' },
-  { id: 2, category: 'Dining',   title: 'Warmth in every grain',         image: '/Image8.jpg' },
-  { id: 3, category: 'Bedroom',  title: 'Rest as ritual',                image: '/Image5.jpg' },
-  { id: 4, category: 'Spaces',   title: 'Form that breathes',            image: '/Image1.png' },
-  { id: 5, category: 'Objects',  title: 'Details that last',             image: '/Image8.jpg' },
+  { id: 1, category: 'Living',   title: 'We don\'t create, we discover', image: '/Image1.webp' },
+  { id: 2, category: 'Dining',   title: 'Warmth in every grain',         image: '/Image8.webp' },
+  { id: 3, category: 'Bedroom',  title: 'Rest as ritual',                image: '/Image5.webp' },
+  { id: 4, category: 'Spaces',   title: 'Form that breathes',            image: '/Image1.webp' },
+  { id: 5, category: 'Objects',  title: 'Details that last',             image: '/Image8.webp' },
 ]
 
 // 2 full cards + ~30% of next card peeking

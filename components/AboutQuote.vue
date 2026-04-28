@@ -3,7 +3,7 @@
 
     <!-- Subtle background image -->
     <div class="absolute inset-0" style="opacity:0.08;">
-      <NuxtImg src="/Image9.jpg" alt="" loading="lazy" class="w-full h-full object-cover" />
+      <NuxtImg src="/Image9.webp" alt="" loading="lazy" class="w-full h-full object-cover" />
     </div>
 
     <div

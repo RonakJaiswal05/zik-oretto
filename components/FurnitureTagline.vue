@@ -14,7 +14,7 @@
           :style="{ transform: `scale(${imgScale})`, opacity: imgOpacity }"
         >
           <img
-            src="/Image9.jpg" alt="Oretto"
+            src="/Image9.webp" alt="Oretto"
             :style="{ width: imgW + 'px', height: imgH + 'px', objectFit:'cover', display:'block' }"
           />
         </div>

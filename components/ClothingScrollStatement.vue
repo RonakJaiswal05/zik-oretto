@@ -131,22 +131,22 @@ const slides = [
   {
     content: 'Quietly Defined',
     body:    'Because true style doesn\'t change loudly.\nIt settles quietly, and stays.',
-    image:   '/ImageCloth.jpg',
+    image:   '/ImageCloth.webp',
   },
   {
     content: 'In Stillness, Style',
     body:    'Because true style doesn\'t demand attention.\nIt lives softly, yet lasts.',
-    image:   '/ImageCloth2.jpg',
+    image:   '/ImageCloth2.webp',
   },
   {
     content: 'A Quiet Statement',
     body:    'Because the best style isn\'t spoken.\nIt\'s felt, and remembered.',
-    image:   '/ImageCloth3.jpg',
+    image:   '/ImageCloth3.webp',
   },
   {
     content: 'Soft Presence',
     body:    'Because style doesn\'t need noise.\nIt exists, effortlessly.',
-    image:   '/ImageCloth.jpg',
+    image:   '/ImageCloth.webp',
   },
 ]
 

@@ -59,21 +59,21 @@ const categories = [
     label: 'Indoor',
     heading: 'Living & Dining',
     sub: 'Crafted for the spaces you return to',
-    image: '/Image8.jpg',
+    image: '/Image8.webp',
   },
   {
     id: 2,
     label: 'Outdoor',
     heading: 'Terrace & Garden',
     sub: 'Stillness that extends beyond walls',
-    image: '/Image5.jpg',
+    image: '/Image5.webp',
   },
   {
     id: 3,
     label: 'Objects',
     heading: 'Accents & Form',
     sub: 'Details that hold the room together',
-    image: '/Image1.png',
+    image: '/Image1.webp',
   },
 ]
 

@@ -20,7 +20,7 @@
       <!-- Left image — full bleed left -->
       <div class="learn-img-wrap" ref="leftWrapEl">
         <img
-          src="/use1.jpg"
+          src="/use1.webp"
           alt=""
           class="learn-img"
           :style="{ transform: `translateY(${leftY}px)` }"
@@ -40,7 +40,7 @@
       <!-- Right image — full bleed right -->
       <div class="learn-img-wrap learn-img-wrap--right" ref="rightWrapEl">
         <img
-          src="/Use2.jpg"
+          src="/Use2.webp"
           alt=""
           class="learn-img"
           :style="{ transform: `translateY(${rightY}px)` }"

@@ -72,9 +72,9 @@ const sectionEl = ref<HTMLElement | null>(null)
 const visible   = ref(false)
 
 const related = [
-  { id: 1, image: '/Image9.jpg', category: 'Accent Pieces', title: 'Maison Entry' },
-  { id: 2, image: '/Image5.jpg', category: 'Lounge',        title: 'Warm Tones Suite' },
-  { id: 3, image: '/Image8.jpg', category: 'Dining',        title: 'Round Dining Table — Walnut' },
+  { id: 1, image: '/Image9.webp', category: 'Accent Pieces', title: 'Maison Entry' },
+  { id: 2, image: '/Image5.webp', category: 'Lounge',        title: 'Warm Tones Suite' },
+  { id: 3, image: '/Image8.webp', category: 'Dining',        title: 'Round Dining Table — Walnut' },
 ]
 
 onMounted(() => {

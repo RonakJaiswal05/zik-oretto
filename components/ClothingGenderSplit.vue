@@ -8,7 +8,7 @@
       @mouseleave="hover = null"
     >
       <NuxtImg
-        src="/Mens.jpg"
+        src="/Mens.webp"
         alt="Men"
         loading="lazy"
         class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out"
@@ -53,7 +53,7 @@
       @mouseleave="hover = null"
     >
       <NuxtImg
-        src="/Women.jpg"
+        src="/Women.webp"
         alt="Women"
         loading="lazy"
         class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out"

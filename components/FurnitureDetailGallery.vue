@@ -71,27 +71,27 @@ const sliding   = ref(false)
 
 const gallery = [
   {
-    src: '/Image4.jpg',
+    src: '/Image4.webp',
     title: 'Bouclé Comfort',
     desc: 'Soft, textured loops that feel warm to the touch.\nDesigned for cozy lounging with a refined, modern finish.',
   },
   {
-    src: '/Image1.png',
+    src: '/Image1.webp',
     title: 'Natural Texture',
     desc: 'Raw grain and organic weave — material that speaks\nbefore the piece is even touched.',
   },
   {
-    src: '/Image5.jpg',
+    src: '/Image5.webp',
     title: 'The Environment',
     desc: 'Furniture shaped by the space around it.\nEvery context considered, nothing left to chance.',
   },
   {
-    src: '/Image8.jpg',
+    src: '/Image8.webp',
     title: 'Walnut Grain',
     desc: 'Rich tones drawn from solid walnut — warm,\nstructured, and built to age beautifully.',
   },
   {
-    src: '/Image9.jpg',
+    src: '/Image9.webp',
     title: 'Accent Detail',
     desc: 'Precision in every edge. The small details\nthat define how a piece holds a room.',
   },
