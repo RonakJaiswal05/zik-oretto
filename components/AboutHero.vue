@@ -16,7 +16,7 @@
         class="hero-portrait"
         :style="{ transform: `translateX(-50%) translateY(calc(-50% + ${portraitY}px))` }"
       >
-        <img src="/Image2.jpg" alt="Oretto portrait" />
+        <NuxtImg src="/Image2.jpg" alt="Oretto portrait" loading="eager" />
       </div>
       <img src="/Orettobottom.svg" class="hero-svg" alt="Oretto" />
     </div>

@@ -9,7 +9,7 @@
     >
       <video
         :src="`/${video}`"
-        autoplay muted loop playsinline
+        autoplay muted loop playsinline preload="metadata"
         class="w-full h-full object-cover"
       />
     </div>

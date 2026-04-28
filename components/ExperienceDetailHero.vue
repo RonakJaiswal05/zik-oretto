@@ -21,9 +21,10 @@
       :style="visible ? { opacity:'1' } : {}"
       @click.self="activeSpot = null"
     >
-      <img
+      <NuxtImg
         :src="experience.image"
         :alt="experience.title"
+        loading="eager"
         class="w-full h-full object-cover"
       />
 
@@ -62,7 +63,7 @@
               </svg>
             </button>
             <div class="card-img-wrap">
-              <img :src="spot.product.image" :alt="spot.product.name" class="w-full h-full object-cover" />
+              <NuxtImg :src="spot.product.image" :alt="spot.product.name" loading="lazy" class="w-full h-full object-cover" />
             </div>
             <div class="card-body">
               <p class="card-name">{{ spot.product.name }}</p>

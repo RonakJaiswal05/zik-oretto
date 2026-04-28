@@ -28,9 +28,10 @@
       >
         <!-- Portrait image -->
         <div class="relative w-full overflow-hidden mb-4" style="aspect-ratio:3/4;">
-          <img
+          <NuxtImg
             :src="item.image"
             :alt="item.heading"
+            loading="lazy"
             class="w-full h-full object-cover object-top"
           />
         </div>
