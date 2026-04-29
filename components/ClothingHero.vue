@@ -6,7 +6,7 @@
       class="absolute inset-x-0 will-change-transform"
       :style="{ top: '-15%', bottom: '-15%', height: '130%', transform: `translateY(${offset * 0.4}px)` }"
     >
-      <video autoplay muted loop playsinline class="w-full h-full object-cover object-center">
+      <video autoplay muted loop playsinline poster="/video3-poster.webp" class="w-full h-full object-cover object-center">
         <source src="/video3.webm" type="video/webm" />
         <source src="/video3.mp4" type="video/mp4" />
       </video>

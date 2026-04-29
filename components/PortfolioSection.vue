@@ -49,6 +49,8 @@
                 :src="item.image"
                 :alt="item.title"
                 loading="lazy"
+                sizes="sm:70vw md:22vw"
+                width="400" height="533"
                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>
@@ -110,13 +112,22 @@ const filteredItems = computed(() =>
   portfolioItems.filter(p => p.tags.includes(activeFilter.value))
 )
 
-// Responsive card width
-const cardWidth = computed(() => {
-  if (typeof window === 'undefined') return 'width:calc((100% - 60px)/4)'
+// Responsive card width — set client-side only to avoid SSR mismatch
+const cardWidth = ref('width:calc((100% - 60px)/4)')
+
+function updateCardWidth() {
   const w = window.innerWidth
-  if (w < 640)  return 'width:calc((100% - 12px) / 1.6)'   // ~1.6 cards visible
-  if (w < 1024) return 'width:calc((100% - 24px) / 2.2)'   // ~2 cards visible
-  return 'width:calc((100% - 60px) / 4)'                    // 4 cards
+  if (w < 640)  cardWidth.value = 'width:calc((100% - 12px) / 1.6)'
+  else if (w < 1024) cardWidth.value = 'width:calc((100% - 24px) / 2.2)'
+  else cardWidth.value = 'width:calc((100% - 60px) / 4)'
+}
+
+onMounted(() => {
+  updateCardWidth()
+  window.addEventListener('resize', updateCardWidth, { passive: true })
+})
+onUnmounted(() => {
+  window.removeEventListener('resize', updateCardWidth)
 })
 
 function scroll(dir: number) {

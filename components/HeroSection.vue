@@ -19,6 +19,7 @@
         muted
         loop
         playsinline
+        :poster="slide.poster"
         class="slide-media"
       >
         <source :src="slide.webmSrc" type="video/webm" />
@@ -93,7 +94,7 @@
 
 <script setup lang="ts">
 const slides = [
-  { type: 'video', src: '/Sofa.mp4', webmSrc: '/Sofa.webm' },
+  { type: 'video', src: '/Sofa.mp4', webmSrc: '/Sofa.webm', poster: '/Sofa-poster.webp' },
   { type: 'image', src: '/hero-slide-2.webp', alt: 'Oretto hero' },
 ]
 

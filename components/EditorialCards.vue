@@ -6,6 +6,7 @@
         style="min-height:280px;"
       >
         <NuxtImg :src="card.image" :alt="card.heading" loading="lazy"
+          sizes="sm:100vw md:50vw" width="700" height="960"
           class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
         <div class="absolute inset-0 flex flex-col justify-end p-6 md:p-9">
