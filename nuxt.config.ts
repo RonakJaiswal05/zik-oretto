@@ -4,6 +4,16 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: false },
 
+  nitro: {
+    compressPublicAssets: { gzip: true, brotli: true },
+    routeRules: {
+      '/_nuxt/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/**.webp': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/**.webm': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/**.mp4': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+    }
+  },
+
   image: {
     quality: 80,
     format: ['webp', 'jpg'],
