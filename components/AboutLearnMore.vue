@@ -21,7 +21,7 @@
       <div class="learn-img-wrap" ref="leftWrapEl">
         <img
           src="/use1.webp"
-          alt=""
+          alt="Oretto interior detail"
           class="learn-img"
           :style="{ transform: `translateY(${leftY}px)` }"
         />
@@ -41,7 +41,7 @@
       <div class="learn-img-wrap learn-img-wrap--right" ref="rightWrapEl">
         <img
           src="/Use2.webp"
-          alt=""
+          alt="Oretto design process"
           class="learn-img"
           :style="{ transform: `translateY(${rightY}px)` }"
         />
