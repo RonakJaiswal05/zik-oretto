@@ -8,15 +8,17 @@ export default defineNuxtConfig({
     compressPublicAssets: { gzip: true, brotli: true },
     routeRules: {
       '/_nuxt/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
-      '/**.webp': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
-      '/**.webm': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
-      '/**.mp4': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/_ipx/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/*.webp': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/*.webm': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/*.mp4': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/*.svg': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
     }
   },
 
   image: {
     quality: 80,
-    format: ['webp', 'jpg'],
+    format: ['webp'],
     screens: {
       xs: 320,
       sm: 640,
