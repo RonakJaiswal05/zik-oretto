@@ -5,7 +5,7 @@
       <!-- Header row -->
       <div class="flex items-center justify-between mb-6 md:mb-8">
         <h2 v-rise style="font-family:'Instrument Sans',sans-serif;font-size:52px;font-weight:400;letter-spacing:-0.04em;line-height:1.08;color:#111111;">Portfolio</h2>
-        <a href="#" class="flex items-center gap-2 text-[10px] uppercase text-oretto-ink/50 hover:text-oretto-ink transition-colors duration-200" style="font-family:'Instrument Sans',sans-serif;letter-spacing:0.14em;">
+        <a href="#" class="flex items-center gap-2 text-[10px] uppercase text-oretto-ink/70 hover:text-oretto-ink transition-colors duration-200" style="font-family:'Instrument Sans',sans-serif;letter-spacing:0.14em;">
           View All
           <svg class="w-3.5 h-3.5" viewBox="0 0 12 12" fill="none">
             <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -21,7 +21,7 @@
           class="px-4 md:px-5 py-1.5 text-[10px] uppercase rounded-full transition-all duration-300 outline-none flex-none"
           :style="activeFilter === tab
             ? 'font-family:\'Instrument Sans\',sans-serif;letter-spacing:0.14em;color:#111111;border:1px solid #111111;font-weight:500;'
-            : 'font-family:\'Instrument Sans\',sans-serif;letter-spacing:0.14em;color:#9a9a9a;border:1px solid transparent;font-weight:400;'"
+            : 'font-family:\'Instrument Sans\',sans-serif;letter-spacing:0.14em;color:#666666;border:1px solid transparent;font-weight:400;'"
           @click="activeFilter = tab"
         >
           {{ tab }}

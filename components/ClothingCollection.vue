@@ -16,7 +16,7 @@
       </div>
       <a
         href="#"
-        class="flex items-center gap-2 text-[10px] uppercase text-oretto-ink/50 hover:text-oretto-ink transition-colors duration-200"
+        class="flex items-center gap-2 text-[10px] uppercase text-oretto-ink/70 hover:text-oretto-ink transition-colors duration-200"
         style="font-family:'Instrument Sans',sans-serif;letter-spacing:0.14em;"
       >
         Shop All

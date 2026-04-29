@@ -12,12 +12,12 @@
     </div>
 
     <div class="relative px-[27px] max-w-4xl">
-      <p class="text-[10px] uppercase tracking-widest2 text-white/50 mb-8" style="font-family:'Instrument Sans',sans-serif;">
+      <p class="text-[10px] uppercase tracking-widest2 text-white/70 mb-8" style="font-family:'Instrument Sans',sans-serif;">
         Our Philosophy
       </p>
       <blockquote style="font-family:'Instrument Sans',sans-serif;font-size:22px;line-height:1.55;letter-spacing:-0.02em;" class="text-white font-normal">
         Built on balance, driven by purpose.
-        <span class="text-white/60"> Defined by timeless design and quiet luxury. We create with intention, valuing quality and endurance over trends. Everything we make reflects clarity, refinement, and lasting elegance.</span>
+        <span class="text-white/80"> Defined by timeless design and quiet luxury. We create with intention, valuing quality and endurance over trends. Everything we make reflects clarity, refinement, and lasting elegance.</span>
       </blockquote>
     </div>
 
