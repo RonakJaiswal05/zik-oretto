@@ -9,7 +9,7 @@
       <!-- Left — image pair -->
       <div class="craft-images">
         <div class="craft-img-top overflow-hidden" style="border-radius:3px;">
-          <NuxtImg src="/Image4.webp" alt="Craft" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]" />
+          <NuxtImg src="/Image4.webp" alt="Craft" loading="lazy" sizes="sm:100vw md:50vw" width="700" height="1000" class="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]" />
         </div>
         <div class="craft-img-bottom overflow-hidden" style="border-radius:3px;">
           <NuxtImg src="/Image9.webp" alt="Detail" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]" />

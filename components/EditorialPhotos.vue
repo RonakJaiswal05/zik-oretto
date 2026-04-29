@@ -3,6 +3,7 @@
 
     <div class="relative overflow-hidden group" style="min-height:50svh;">
       <NuxtImg src="/Image1.webp" alt="Sculpted Living, Quiet Luxury" loading="lazy"
+        sizes="sm:100vw md:50vw" width="900" height="1100"
         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 absolute inset-0" />
       <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
       <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
@@ -18,6 +19,7 @@
 
     <div class="relative overflow-hidden group" style="min-height:50svh;">
       <NuxtImg src="/Image2.webp" alt="Crafted For Everyday Grace" loading="lazy"
+        sizes="sm:100vw md:50vw" width="900" height="1100"
         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 absolute inset-0" />
       <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
       <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-8">

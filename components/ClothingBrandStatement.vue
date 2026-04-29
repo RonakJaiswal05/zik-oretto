@@ -42,11 +42,11 @@
       >
         <!-- Top-left: tall portrait -->
         <div class="row-span-2 overflow-hidden" style="min-height:300px;">
-          <NuxtImg src="/Image2.webp" alt="Oretto Clothing" loading="lazy" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-700" />
+          <NuxtImg src="/Image2.webp" alt="Oretto Clothing" loading="lazy" sizes="sm:100vw md:30vw" width="700" height="1000" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-700" />
         </div>
         <!-- Top-right: short landscape -->
         <div class="overflow-hidden" style="aspect-ratio:1/1;">
-          <NuxtImg src="/Image3.webp" alt="Oretto texture" loading="lazy" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-700" />
+          <NuxtImg src="/Image3.webp" alt="Oretto texture" loading="lazy" sizes="sm:100vw md:30vw" width="700" height="700" class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-700" />
         </div>
         <!-- Bottom-right: short landscape -->
         <div class="overflow-hidden" style="aspect-ratio:1/1;">
