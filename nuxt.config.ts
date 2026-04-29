@@ -4,6 +4,10 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: false },
 
+  features: {
+    inlineStyles: true,
+  },
+
   nitro: {
     compressPublicAssets: { gzip: true, brotli: true },
     publicAssets: [
