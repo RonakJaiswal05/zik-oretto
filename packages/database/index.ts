@@ -2,9 +2,19 @@ import Database from 'better-sqlite3'
 import { drizzle } from 'drizzle-orm/better-sqlite3'
 import * as schema from './schema'
 
-const url = process.env.DATABASE_URL ?? '../../oretto.db'
-const sqlite = new Database(url)
-sqlite.pragma('journal_mode = WAL')
+export type DrizzleDB = ReturnType<typeof drizzle<typeof schema>>
 
-export const db = drizzle(sqlite, { schema })
+let _db: DrizzleDB | null = null
+
+export function getDb(): DrizzleDB {
+  if (!_db) {
+    const url = process.env.DATABASE_URL ?? '../../oretto.db'
+    const sqlite = new Database(url)
+    sqlite.pragma('journal_mode = WAL')
+    sqlite.pragma('foreign_keys = ON')
+    _db = drizzle(sqlite, { schema })
+  }
+  return _db
+}
+
 export * from './schema'

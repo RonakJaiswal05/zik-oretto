@@ -8,16 +8,20 @@
     "./schema": "./schema/index.ts"
   },
   "scripts": {
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
+    "db:generate":  "drizzle-kit generate",
+    "db:migrate":   "drizzle-kit migrate",
+    "db:studio":    "drizzle-kit studio",
+    "seed:admin":   "tsx scripts/seed-admin.ts"
   },
   "dependencies": {
+    "bcryptjs":       "^3.0.2",
     "better-sqlite3": "^11.10.0",
-    "drizzle-orm": "^0.44.1"
+    "drizzle-orm":    "^0.44.1"
   },
   "devDependencies": {
+    "@types/bcryptjs":       "^2.4.6",
     "@types/better-sqlite3": "^7.6.12",
-    "drizzle-kit": "^0.31.1"
+    "drizzle-kit":           "^0.31.1",
+    "tsx":                   "^4.19.4"
   }
 }

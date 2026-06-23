@@ -10,7 +10,9 @@
     "build:admin": "pnpm --filter @oretto/admin build",
     "build": "pnpm run build:store && pnpm run build:admin",
     "db:generate": "pnpm --filter @oretto/database db:generate",
-    "db:migrate": "pnpm --filter @oretto/database db:migrate"
+    "db:migrate":  "pnpm --filter @oretto/database db:migrate",
+    "db:studio":   "pnpm --filter @oretto/database db:studio",
+    "seed:admin":  "pnpm --filter @oretto/database seed:admin"
   },
   "devDependencies": {
     "turbo": "^2.5.4"

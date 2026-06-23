@@ -1,8 +1,19 @@
-export default defineEventHandler((event) => {
-  const token = getCookie(event, 'admin_token')
+import { jwtVerify } from 'jose'
+
+export default defineEventHandler(async (event) => {
+  const config = useRuntimeConfig()
+  const token  = getCookie(event, 'admin_token')
+
   if (!token) {
     throw createError({ statusCode: 401, message: 'Unauthorized' })
   }
-  // Full JWT verification added in M3
-  return { ok: true }
+
+  try {
+    const secret  = new TextEncoder().encode(config.jwtSecret)
+    const { payload } = await jwtVerify(token, secret)
+    return { id: payload.sub, email: payload.email as string }
+  } catch {
+    deleteCookie(event, 'admin_token', { path: '/' })
+    throw createError({ statusCode: 401, message: 'Session expired — please sign in again' })
+  }
 })

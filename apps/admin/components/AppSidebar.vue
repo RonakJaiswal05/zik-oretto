@@ -88,6 +88,20 @@
         </Transition>
       </div>
 
+      <!-- Logout -->
+      <button
+        type="button"
+        :class="[
+          'flex w-full items-center gap-2.5 px-3 py-2.5 text-xs text-muted hover:text-red-600 hover:bg-red-50 transition-colors border-t border-border',
+          collapsed ? 'justify-center' : '',
+        ]"
+        :title="collapsed ? 'Sign out' : undefined"
+        @click="logout"
+      >
+        <AdminIcon name="logout" :size="16" />
+        <span v-if="!collapsed" class="whitespace-nowrap">Sign out</span>
+      </button>
+
       <!-- Collapse toggle (desktop only) -->
       <button
         type="button"
@@ -110,6 +124,11 @@ const route = useRoute()
 
 function isActive(prefix: string) {
   return route.path.startsWith(prefix)
+}
+
+async function logout() {
+  await $fetch('/api/admin/auth/logout', { method: 'POST' })
+  await navigateTo('/admin/login')
 }
 </script>
 

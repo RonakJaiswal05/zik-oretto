@@ -26,6 +26,9 @@ export default defineNuxtConfig({
 
   nitro: {
     compressPublicAssets: { gzip: true, brotli: false },
+    rollupConfig: {
+      external: ['better-sqlite3'],
+    },
   },
 
   routeRules: {
