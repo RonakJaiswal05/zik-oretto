@@ -14,6 +14,7 @@
     "@oretto/database": "workspace:*",
     "@oretto/types": "workspace:*",
     "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^11.10.0",
     "jose": "^5.10.0",
     "nuxt": "^3.16.2",
     "vue": "^3.5.13",

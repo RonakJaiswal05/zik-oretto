@@ -1,4 +1,3 @@
-import { getDb, adminUsers } from '@oretto/database'
 import { eq } from 'drizzle-orm'
 import bcrypt from 'bcryptjs'
 import { SignJWT } from 'jose'
@@ -12,13 +11,13 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, message: 'Email and password required' })
   }
 
+  // getDb() and adminUsers are auto-imported from server/utils/db.ts
   const db   = getDb()
   const user = db.select().from(adminUsers).where(eq(adminUsers.email, email)).get()
 
-  // Constant-time-ish: always hash even on miss to avoid timing attacks
+  // Always bcrypt-compare even on email miss to prevent timing attacks
   const dummyHash = '$2b$12$invalidhashfortimingprotection0000000000000000000'
-  const hashToCheck = user?.passwordHash ?? dummyHash
-  const valid = await bcrypt.compare(password, hashToCheck)
+  const valid = await bcrypt.compare(password, user?.passwordHash ?? dummyHash)
 
   if (!user || !valid) {
     throw createError({ statusCode: 401, message: 'Invalid credentials' })
@@ -34,11 +33,11 @@ export default defineEventHandler(async (event) => {
     .sign(secret)
 
   setCookie(event, 'admin_token', token, {
-    httpOnly:  true,
-    secure:    process.env.NODE_ENV === 'production',
-    sameSite:  'lax',
-    maxAge:    60 * 60 * 24 * 7,
-    path:      '/',
+    httpOnly: true,
+    secure:   process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    maxAge:   60 * 60 * 24 * 7,
+    path:     '/',
   })
 
   return { ok: true }
