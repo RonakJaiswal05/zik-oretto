@@ -52,9 +52,8 @@ const openSpec  = ref<string | null>(null)
 
 const specs = [
   { label: 'Fabric',       value: '100% Silk Chiffon — lightweight, breathable, with a natural luminous sheen.' },
-  { label: 'Fit',          value: 'Relaxed through the body, true to size. Model is 175 cm and wears size S.' },
-  { label: 'Sizing',       value: 'Available in XS, S, M, L, XL. Measurements available in the size guide.' },
-  { label: 'Care',         value: 'Dry clean only. Store away from direct sunlight to preserve colour and drape.' },
+  { label: 'Fit',          value: 'Relaxed through the body with a fluid, effortless drape.' },
+{ label: 'Care',         value: 'Dry clean only. Store away from direct sunlight to preserve colour and drape.' },
   { label: 'Construction', value: 'Hand-finished ruffled trim. Interior seams are French-seamed for clean finishing.' },
   { label: 'Origin',       value: 'Handcrafted in Italy. Each piece made in limited runs.' },
 ]

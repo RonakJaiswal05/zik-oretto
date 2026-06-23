@@ -1,1 +1,23 @@
-{"name":"oretto","version":"1.0.0","private":true,"type":"module","scripts":{"build":"nuxt build","dev":"nuxt dev","generate":"nuxt generate","preview":"nuxt preview","postinstall":"nuxt prepare"},"dependencies":{"@nuxt/image":"^2.0.0","@nuxtjs/tailwindcss":"^6.12.2","lenis":"^1.3.23","nuxt":"^3.16.2","vue":"^3.5.13","vue-router":"^4.5.0"},"devDependencies":{"@tailwindcss/typography":"^0.5.16"}}
+{
+  "name": "oretto",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:store": "pnpm --filter @oretto/store dev",
+    "dev:admin": "pnpm --filter @oretto/admin dev",
+    "dev": "pnpm run dev:store",
+    "build:store": "pnpm --filter @oretto/store build",
+    "build:admin": "pnpm --filter @oretto/admin build",
+    "build": "pnpm run build:store && pnpm run build:admin",
+    "db:generate": "pnpm --filter @oretto/database db:generate",
+    "db:migrate": "pnpm --filter @oretto/database db:migrate"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.4"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@11.9.0"
+}

@@ -22,23 +22,6 @@
         <!-- Divider -->
         <div style="border-top:1px solid rgba(17,17,17,0.08);margin-bottom:28px;" />
 
-        <!-- Size selector -->
-        <div style="margin-bottom:28px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-            <p style="font-family:'Instrument Sans',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.13em;color:rgba(17,17,17,0.35);">Size</p>
-            <button style="font-family:'Instrument Sans',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(17,17,17,0.4);text-decoration:underline;background:none;border:none;cursor:pointer;padding:0;">Size guide</button>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <button
-              v-for="s in sizes"
-              :key="s"
-              class="size-btn"
-              :class="{ active: selectedSize === s }"
-              @click="selectedSize = s"
-            >{{ s }}</button>
-          </div>
-        </div>
-
         <!-- Colour swatches -->
         <div style="margin-bottom:32px;">
           <p style="font-family:'Instrument Sans',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.13em;color:rgba(17,17,17,0.35);margin-bottom:12px;">
@@ -100,10 +83,8 @@
 <script setup lang="ts">
 const sectionEl    = ref<HTMLElement | null>(null)
 const visible      = ref(false)
-const selectedSize   = ref('M')
 const selectedColour = ref('Ivory')
 
-const sizes   = ['XS', 'S', 'M', 'L', 'XL']
 const colours = [
   { name: 'Ivory',   hex: '#F5F0E8' },
   { name: 'Blush',   hex: '#E8C5B8' },
@@ -162,29 +143,6 @@ onMounted(() => {
     border-radius: 4px;
     overflow: hidden;
   }
-}
-
-.size-btn {
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: rgba(17,17,17,0.55);
-  border: 1px solid rgba(17,17,17,0.14);
-  background: transparent;
-  width: 44px;
-  height: 44px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
-}
-.size-btn:hover {
-  border-color: #111;
-  color: #111;
-}
-.size-btn.active {
-  background: #111;
-  color: #fff;
-  border-color: #111;
 }
 
 .swatch-btn {
