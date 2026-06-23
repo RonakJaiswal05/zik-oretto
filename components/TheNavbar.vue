@@ -57,7 +57,7 @@
 
       <!-- Right nav -->
       <div class="hidden md:flex items-center gap-6" @mouseenter="closeMenu">
-        <a href="#" class="nav-link" :style="navLinkStyle">Contact Us</a>
+        <NuxtLink to="/contact" class="nav-link" :style="navLinkStyle">Contact Us</NuxtLink>
         <button class="icon-btn hover:opacity-50 transition-opacity duration-150"
           :class="(scrolled || darkTop || activeMenu) ? 'text-oretto-dark' : 'text-white'"
           aria-label="Search">
@@ -232,7 +232,7 @@
       style="backdrop-filter:blur(12px);">
       <nav class="flex flex-col px-5 py-6 gap-5 border-t"
         :style="scrolled ? 'border-color:rgba(0,0,0,0.06)' : 'border-color:rgba(255,255,255,0.08)'">
-        <NuxtLink v-for="item in [...leftNav, { label:'Contact Us', href:'#', mega:null }]"
+        <NuxtLink v-for="item in [...leftNav, { label:'Contact Us', href:'/contact', mega:null }]"
           :key="item.label" :to="item.href"
           class="text-[11px] uppercase tracking-[0.14em]"
           :style="(scrolled || darkTop) ? 'color:#111111;' : 'color:rgba(255,255,255,0.85);'"
