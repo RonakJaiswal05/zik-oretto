@@ -1,7 +1,6 @@
 <template>
   <section class="w-full relative overflow-hidden" style="height:85vh;min-height:520px;">
 
-    <!-- Main image -->
     <div class="absolute inset-0 w-full h-full">
       <NuxtImg
         v-for="(img, i) in images"
@@ -14,10 +13,8 @@
       />
     </div>
 
-    <!-- Subtle dark gradient top-left for text legibility -->
     <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(135deg,rgba(0,0,0,0.52) 0%,rgba(0,0,0,0.12) 45%,transparent 70%);"/>
 
-    <!-- Text overlay — top left -->
     <div
       class="absolute left-5 md:left-[60px]"
       style="top:calc(var(--nav-h) + 20px);opacity:0;transform:translateY(12px);transition:opacity 0.9s ease 0.15s,transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.15s;"
@@ -29,7 +26,6 @@
       </h2>
     </div>
 
-    <!-- Thumbnails — bottom center -->
     <div
       class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2"
       style="opacity:0;transition:opacity 0.9s ease 0.3s;"
@@ -42,12 +38,7 @@
         :class="{ active: active === i }"
         @click="active = i"
       >
-        <NuxtImg
-          :src="img.src"
-          :alt="img.label"
-          loading="lazy"
-          class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.06]"
-        />
+        <NuxtImg :src="img.src" :alt="img.label" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.06]" />
       </button>
     </div>
 
@@ -55,14 +46,19 @@
 </template>
 
 <script setup lang="ts">
-const visible = ref(false)
-const active  = ref(0)
+const product = inject<any>('furnitureProduct', null)
 
-const images = [
+const defaultImages = [
   { src: '/fn4.webp', label: 'Full view' },
   { src: '/fn3.webp', label: 'Detail' },
   { src: '/fb2.webp', label: 'Setting' },
 ]
+const images = computed(() =>
+  product?.photoGallery?.length ? product.photoGallery : defaultImages
+)
+
+const visible = ref(false)
+const active  = ref(0)
 
 onMounted(() => {
   const obs = new IntersectionObserver(
@@ -77,22 +73,9 @@ onMounted(() => {
 
 <style scoped>
 .thumb-btn {
-  width: 88px;
-  height: 60px;
-  border: 2px solid transparent;
-  border-radius: 4px;
-  cursor: pointer;
-  padding: 0;
-  background: none;
-  transition: border-color 0.25s, transform 0.25s;
-  flex-shrink: 0;
+  width: 88px; height: 60px; border: 2px solid transparent; border-radius: 4px;
+  cursor: pointer; padding: 0; background: none; transition: border-color 0.25s, transform 0.25s; flex-shrink: 0;
 }
-
-.thumb-btn:hover {
-  transform: translateY(-3px);
-}
-
-.thumb-btn.active {
-  border-color: #fff;
-}
+.thumb-btn:hover { transform: translateY(-3px); }
+.thumb-btn.active { border-color: #fff; }
 </style>

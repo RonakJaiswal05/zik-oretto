@@ -1,9 +1,117 @@
 <template>
   <div class="w-full" style="overflow-x:clip;">
     <TheNavbar dark-top />
-    <ClothingPortfolioHero />
-    <FurniturePortfolioCTA />
-    <FurniturePortfolioBanner />
+
+    <!-- Hero -->
+    <section class="relative w-full flex items-end" style="height:52vh;min-height:380px;background:#111;">
+      <div
+        class="absolute inset-0"
+        style="opacity:0;transition:opacity 1.2s ease;"
+        :style="mounted ? {opacity:'1'} : {}"
+      >
+        <img src="/ImageCloth2.webp" alt="Clothing collection" class="w-full h-full object-cover" style="object-position:center 30%;opacity:0.55;" />
+      </div>
+      <div class="relative z-10 px-5 md:px-[60px] pb-12 w-full">
+        <p class="label-xs mb-3" style="color:rgba(255,255,255,0.45);">{ The Collection }</p>
+        <h1 style="font-family:'Instrument Sans',sans-serif;font-weight:400;font-size:clamp(32px,4vw,56px);letter-spacing:-0.04em;color:#fff;line-height:1.08;">
+          Clothing
+        </h1>
+      </div>
+    </section>
+
+    <!-- Filter tabs -->
+    <div class="sticky top-0 z-20 bg-white border-b border-black/[0.07]">
+      <div class="px-5 md:px-[60px] flex items-center gap-0 overflow-x-auto no-scrollbar">
+        <button
+          v-for="tab in filterTabs"
+          :key="String(tab.id)"
+          class="filter-tab"
+          :class="{ active: activeCategory === tab.id }"
+          @click="activeCategory = tab.id"
+        >{{ tab.label }}</button>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <section class="px-5 md:px-[60px]" style="padding-top:56px;padding-bottom:100px;">
+      <div v-if="pending" class="product-grid">
+        <div v-for="i in 8" :key="i" class="animate-pulse bg-neutral-100 rounded" style="aspect-ratio:3/4;" />
+      </div>
+
+      <div v-else-if="!(products as any[])?.length" class="py-24 text-center">
+        <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:rgba(17,17,17,0.4);">
+          No pieces in this category yet.
+        </p>
+      </div>
+
+      <div v-else class="product-grid">
+        <NuxtLink
+          v-for="p in (products as any[])"
+          :key="p.id"
+          :to="`/clothing-detail/${p.slug}`"
+          class="product-card group"
+        >
+          <div class="card-img overflow-hidden">
+            <img
+              :src="p.mainImage || '/Cloth 1.webp'"
+              :alt="p.name"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+            />
+          </div>
+          <div class="pt-4">
+            <p v-if="p.categoryName" class="label-xs text-oretto-ink/35 mb-1.5">{{ p.categoryName }}</p>
+            <h2 style="font-family:'Instrument Sans',sans-serif;font-size:14px;color:#111;letter-spacing:-0.02em;line-height:1.4;">{{ p.name }}</h2>
+            <p v-if="p.collectionLabel" style="font-family:'Instrument Sans',sans-serif;font-size:12px;color:rgba(17,17,17,0.4);margin-top:4px;">{{ p.collectionLabel }}</p>
+          </div>
+        </NuxtLink>
+      </div>
+    </section>
+
     <TheFooter />
   </div>
 </template>
+
+<script setup lang="ts">
+const mounted        = ref(false)
+const activeCategory = ref<number | null>(null)
+
+onMounted(() => { mounted.value = true })
+
+const { data: allCategories } = await useAsyncData(
+  'clothing-cats',
+  () => $fetch('/api/categories', { params: { type: 'clothing' } }),
+  { default: () => [] }
+)
+
+const filterTabs = computed(() => [
+  { id: null as number | null, label: 'All' },
+  ...((allCategories.value as any[]) ?? []).map((c: any) => ({ id: c.id as number, label: c.name as string })),
+])
+
+const params = computed(() => ({
+  category: activeCategory.value !== null ? activeCategory.value : undefined,
+}))
+
+const { data: products, pending } = await useAsyncData(
+  'clothing-collection',
+  () => $fetch('/api/clothing', { params: params.value }),
+  { default: () => [], watch: [params] }
+)
+</script>
+
+<style scoped>
+.filter-tab {
+  font-family: 'Instrument Sans', sans-serif; font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.1em; color: rgba(17,17,17,0.4); padding: 16px 20px; background: none;
+  border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+}
+.filter-tab:hover { color: #111; }
+.filter-tab.active { color: #111; border-bottom-color: #111; }
+.product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 16px; }
+@media (min-width: 768px) { .product-grid { grid-template-columns: repeat(3, 1fr); gap: 32px 24px; } }
+@media (min-width: 1280px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
+.product-card { display: block; text-decoration: none; cursor: pointer; }
+.card-img { aspect-ratio: 3/4; position: relative; overflow: hidden; background: #f5f4f2; }
+</style>

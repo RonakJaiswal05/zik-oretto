@@ -9,32 +9,29 @@
 
       <!-- LEFT — text -->
       <div class="product-left">
-        <p class="label-xs text-oretto-ink/35 mb-6">{ Living Spaces }</p>
+        <p class="label-xs text-oretto-ink/35 mb-6">{ {{ collectionLabel }} }</p>
 
         <h1 style="font-family:'Instrument Sans',sans-serif;font-weight:400;font-size:clamp(36px,4vw,58px);letter-spacing:-0.04em;line-height:1.06;color:#111;margin-bottom:28px;">
-          The Axis Chair
+          {{ productName }}
         </h1>
 
         <p style="font-family:'Instrument Sans',sans-serif;font-size:13.5px;color:rgba(17,17,17,0.5);line-height:1.85;letter-spacing:-0.01em;max-width:420px;margin-bottom:36px;">
-          A space is never filled. It is decided. Long before anything is placed, something defines it. The Axis Chair does not enter the room. It settles it. Everything else follows.
+          {{ description }}
         </p>
 
-        <!-- Divider -->
         <div style="border-top:1px solid rgba(17,17,17,0.08);margin-bottom:32px;" />
 
-        <!-- Dimensions quick spec -->
         <div style="display:flex;gap:32px;margin-bottom:40px;">
-          <div>
+          <div v-if="material">
             <p style="font-family:'Instrument Sans',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.13em;color:rgba(17,17,17,0.35);margin-bottom:6px;">Material</p>
-            <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:#111;letter-spacing:-0.01em;">Bouclé Upholstery</p>
+            <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:#111;letter-spacing:-0.01em;">{{ material }}</p>
           </div>
-          <div>
+          <div v-if="dimensions">
             <p style="font-family:'Instrument Sans',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.13em;color:rgba(17,17,17,0.35);margin-bottom:6px;">Dimensions</p>
-            <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:#111;letter-spacing:-0.01em;">W 82 × D 88 × H 74 cm</p>
+            <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:#111;letter-spacing:-0.01em;">{{ dimensions }}</p>
           </div>
         </div>
 
-        <!-- CTA buttons -->
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:48px;">
           <a href="/contact" class="cta-pill-dark">
             Request a Consultation
@@ -49,8 +46,8 @@
       <div class="product-right">
         <div style="position:relative;width:100%;height:100%;overflow:hidden;">
           <NuxtImg
-            src="/fn1.webp"
-            alt="The Axis Chair"
+            :src="mainImage"
+            :alt="productName"
             loading="lazy"
             class="w-full h-full object-cover transition-all duration-700"
           />
@@ -63,6 +60,14 @@
 </template>
 
 <script setup lang="ts">
+const product         = inject<any>('furnitureProduct', null)
+const collectionLabel = computed(() => product?.collectionLabel || 'Living Spaces')
+const productName     = computed(() => product?.name            || 'The Axis Chair')
+const description     = computed(() => product?.description     || 'A space is never filled. It is decided. Long before anything is placed, something defines it. The Axis Chair does not enter the room. It settles it. Everything else follows.')
+const mainImage       = computed(() => product?.mainImage       || '/fn1.webp')
+const material        = computed(() => product?.material        || 'Bouclé Upholstery')
+const dimensions      = computed(() => product?.dimensions      || 'W 82 × D 88 × H 74 cm')
+
 const sectionEl = ref<HTMLElement | null>(null)
 const visible   = ref(false)
 
@@ -77,47 +82,12 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.product-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
-  padding: 80px 20px 80px;
-}
-
+.product-grid { display: flex; flex-direction: column; gap: 48px; padding: 80px 20px 80px; }
+@media (min-width: 768px) { .product-grid { flex-direction: row; gap: 0; padding: 0 60px 0 0; height: 680px; } }
+.product-left { width: 100%; padding: 20px 0; }
+.product-right { width: 100%; min-height: 420px; }
 @media (min-width: 768px) {
-  .product-grid {
-    flex-direction: row;
-    gap: 0;
-    padding: 0 60px 0 0;
-    height: 680px;
-  }
+  .product-left { width: 46%; padding: 0 60px 0 60px; display: flex; flex-direction: column; justify-content: flex-start; overflow-y: auto; }
+  .product-right { width: 54%; height: 100%; border-radius: 4px; overflow: hidden; }
 }
-
-.product-left {
-  width: 100%;
-  padding: 20px 0;
-}
-
-.product-right {
-  width: 100%;
-  min-height: 420px;
-}
-
-@media (min-width: 768px) {
-  .product-left {
-    width: 46%;
-    padding: 0 60px 0 60px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    overflow-y: auto;
-  }
-  .product-right {
-    width: 54%;
-    height: 100%;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-}
-
 </style>

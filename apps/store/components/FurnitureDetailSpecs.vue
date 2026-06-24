@@ -7,7 +7,6 @@
       :style="visible ? {opacity:'1',transform:'translateY(0)'} : {}"
     >
 
-      <!-- Left — heading + accordion specs list -->
       <div class="specs-left">
         <h2 style="font-family:'Instrument Sans',sans-serif;font-weight:400;font-size:clamp(28px,3vw,42px);letter-spacing:-0.04em;color:#111;margin-bottom:40px;">
           Key <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;">details</em>
@@ -21,7 +20,6 @@
             :class="{ open: openSpec === spec.label }"
             @click="openSpec = openSpec === spec.label ? null : spec.label"
           >
-            <!-- Row header -->
             <div class="spec-header">
               <p class="spec-label">{{ spec.label }}</p>
               <button class="spec-toggle" :aria-label="openSpec === spec.label ? 'Collapse' : 'Expand'">
@@ -34,8 +32,6 @@
                 </svg>
               </button>
             </div>
-
-            <!-- Expanded value -->
             <div class="spec-body">
               <div class="spec-body-inner">
                 <p class="spec-value">{{ spec.value }}</p>
@@ -45,23 +41,27 @@
         </div>
       </div>
 
-
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+const product = inject<any>('furnitureProduct', null)
+
+const defaultSpecs = [
+  { label: 'Material',   value: 'Bouclé Upholstery, Solid Walnut Frame' },
+  { label: 'Finish',     value: 'Natural, Matte Lacquer' },
+  { label: 'Dimensions', value: 'W 82 cm × D 88 cm × H 74 cm' },
+  { label: 'Weight',     value: '32 kg' },
+  { label: 'Build',      value: 'Handcrafted in Italy' },
+]
+const specs = computed(() =>
+  product?.specs?.length ? product.specs : defaultSpecs
+)
+
 const sectionEl = ref<HTMLElement | null>(null)
 const visible   = ref(false)
 const openSpec  = ref<string | null>(null)
-
-const specs = [
-  { label: 'Material',    value: 'Bouclé Upholstery, Solid Walnut Frame' },
-  { label: 'Finish',      value: 'Natural, Matte Lacquer' },
-  { label: 'Dimensions',  value: 'W 82 cm × D 88 cm × H 74 cm' },
-  { label: 'Weight',      value: '32 kg' },
-  { label: 'Build',       value: 'Handcrafted in Italy' },
-]
 
 onMounted(() => {
   const obs = new IntersectionObserver(
@@ -74,91 +74,18 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.specs-grid {
-  display: block;
-}
-
-.specs-left {
-  width: 100%;
-}
-
-/* Accordion list */
-.specs-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.spec-row {
-  border-top: 1px solid rgba(17,17,17,0.08);
-  cursor: pointer;
-  user-select: none;
-}
-
-.spec-row:last-child {
-  border-bottom: 1px solid rgba(17,17,17,0.08);
-}
-
-/* Row header — label + plus icon */
-.spec-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px 0;
-  gap: 16px;
-}
-
-.spec-toggle {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  transition: background 0.2s;
-}
-
-.spec-row:hover .spec-toggle {
-  background: rgba(17,17,17,0.05);
-}
-
-/* Expanding body */
-.spec-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.4s cubic-bezier(0.16,1,0.3,1);
-}
-
-.spec-row.open .spec-body {
-  grid-template-rows: 1fr;
-}
-
-.spec-body-inner {
-  overflow: hidden;
-  padding-bottom: 0;
-  transition: padding-bottom 0.4s cubic-bezier(0.16,1,0.3,1);
-}
-
-.spec-row.open .spec-body-inner {
-  padding-bottom: 20px;
-}
-
-.spec-label {
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 28px;
-  color: #111;
-  letter-spacing: -0.02em;
-}
-
-.spec-value {
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 13px;
-  color: rgba(17,17,17,0.45);
-  letter-spacing: -0.01em;
-  line-height: 1.7;
-}
+.specs-grid { display: block; }
+.specs-left { width: 100%; }
+.specs-list { display: flex; flex-direction: column; }
+.spec-row { border-top: 1px solid rgba(17,17,17,0.08); cursor: pointer; user-select: none; }
+.spec-row:last-child { border-bottom: 1px solid rgba(17,17,17,0.08); }
+.spec-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; gap: 16px; }
+.spec-toggle { background: none; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; transition: background 0.2s; }
+.spec-row:hover .spec-toggle { background: rgba(17,17,17,0.05); }
+.spec-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s cubic-bezier(0.16,1,0.3,1); }
+.spec-row.open .spec-body { grid-template-rows: 1fr; }
+.spec-body-inner { overflow: hidden; padding-bottom: 0; transition: padding-bottom 0.4s cubic-bezier(0.16,1,0.3,1); }
+.spec-row.open .spec-body-inner { padding-bottom: 20px; }
+.spec-label { font-family: 'Instrument Sans', sans-serif; font-size: 28px; color: #111; letter-spacing: -0.02em; }
+.spec-value { font-family: 'Instrument Sans', sans-serif; font-size: 13px; color: rgba(17,17,17,0.45); letter-spacing: -0.01em; line-height: 1.7; }
 </style>

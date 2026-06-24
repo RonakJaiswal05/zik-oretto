@@ -11,8 +11,8 @@
       <div class="sec-img">
         <div style="position:relative;width:100%;height:100%;overflow:hidden;">
           <NuxtImg
-            src="/fb2.webp"
-            alt="The Hearth Schmitt"
+            :src="editorialImage"
+            :alt="editorialHeading"
             loading="lazy"
             class="w-full h-full object-cover transition-all duration-700"
           />
@@ -24,16 +24,15 @@
         <p class="label-xs text-oretto-ink/35 mb-6">{ Interiors }</p>
 
         <h2 style="font-family:'Instrument Sans',sans-serif;font-weight:400;font-size:clamp(28px,3vw,46px);letter-spacing:-0.04em;line-height:1.1;color:#111;margin-bottom:24px;">
-          The Hearth<br/>
-          <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;">Schmitt.</em>
+          {{ editorialHeading }}
         </h2>
 
         <p style="font-family:'Instrument Sans',sans-serif;font-size:13.5px;color:rgba(17,17,17,0.5);line-height:1.85;letter-spacing:-0.01em;max-width:380px;margin-bottom:40px;">
-          Conceived for rooms that refuse to be ordinary. The Hearth Schmitt carries its weight in silence — its silhouette a quiet statement, its construction a long conversation between craft and restraint.
+          {{ editorialBody }}
         </p>
 
         <a
-          href="#"
+          :href="editorialLink"
           class="inline-flex items-center gap-2"
           style="font-family:'Instrument Sans',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:#111;"
         >
@@ -49,6 +48,12 @@
 </template>
 
 <script setup lang="ts">
+const product          = inject<any>('furnitureProduct', null)
+const editorialImage   = computed(() => product?.editorialImage   || '/fb2.webp')
+const editorialHeading = computed(() => product?.editorialHeading || 'The Hearth Schmitt.')
+const editorialBody    = computed(() => product?.editorialBody    || 'Conceived for rooms that refuse to be ordinary. The Hearth Schmitt carries its weight in silence — its silhouette a quiet statement, its construction a long conversation between craft and restraint.')
+const editorialLink    = computed(() => product?.editorialLink    || '#')
+
 const sectionEl = ref<HTMLElement | null>(null)
 const visible   = ref(false)
 onMounted(() => {
@@ -62,48 +67,12 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.secondary-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
-  padding: 80px 20px;
-}
-
+.secondary-grid { display: flex; flex-direction: column; gap: 48px; padding: 80px 20px; }
+@media (min-width: 768px) { .secondary-grid { flex-direction: row; gap: 0; padding: 0 0 0 60px; height: 680px; } }
+.sec-img { width: 100%; height: 480px; }
+.sec-text { width: 100%; padding: 20px 0; display: flex; flex-direction: column; justify-content: center; }
 @media (min-width: 768px) {
-  .secondary-grid {
-    flex-direction: row;
-    gap: 0;
-    padding: 0 0 0 60px;
-    height: 680px;
-  }
-}
-
-.sec-img {
-  width: 100%;
-  height: 480px;
-}
-
-.sec-text {
-  width: 100%;
-  padding: 20px 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-@media (min-width: 768px) {
-  .sec-img {
-    width: 54%;
-    height: 100%;
-    border-radius: 4px;
-    flex-shrink: 0;
-  }
-  .sec-text {
-    width: 46%;
-    padding: 0 60px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-  }
+  .sec-img { width: 54%; height: 100%; border-radius: 4px; flex-shrink: 0; }
+  .sec-text { width: 46%; padding: 0 60px; display: flex; flex-direction: column; justify-content: flex-start; }
 }
 </style>

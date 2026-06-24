@@ -1,18 +1,15 @@
 <template>
   <section class="relative w-full overflow-hidden" style="height:100vh;min-height:640px;">
 
-    <!-- Background image -->
     <NuxtImg
-      src="/ImageCloth2.webp"
-      alt="Lace Ruffle Blouse"
+      :src="heroImage"
+      :alt="productName"
       class="absolute inset-0 w-full h-full object-cover"
       style="object-position:center 20%;"
     />
 
-    <!-- Dark overlay -->
     <div class="absolute inset-0" style="background:rgba(0,0,0,0.30);" />
 
-    <!-- Breadcrumb bottom-left -->
     <div
       class="absolute bottom-10 left-5 md:left-[60px] flex items-center gap-2"
       style="opacity:0;transform:translateY(10px);transition:opacity 0.8s ease 0.3s,transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.3s;"
@@ -23,11 +20,10 @@
       </NuxtLink>
       <span style="color:rgba(255,255,255,0.3);font-size:11px;">/</span>
       <span style="font-family:'Instrument Sans',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.9);">
-        Lace Ruffle Blouse
+        {{ productName }}
       </span>
     </div>
 
-    <!-- Centered play button -->
     <div
       class="absolute inset-0 flex items-center justify-center"
       style="opacity:0;transition:opacity 1s ease 0.5s;"
@@ -45,8 +41,10 @@
 </template>
 
 <script setup lang="ts">
+const product     = inject<any>('clothingProduct', null)
+const heroImage   = computed(() => product?.heroImage  || '/ImageCloth2.webp')
+const productName = computed(() => product?.name       || 'Lace Ruffle Blouse')
+
 const visible = ref(false)
-onMounted(() => {
-  setTimeout(() => { visible.value = true }, 200)
-})
+onMounted(() => { setTimeout(() => { visible.value = true }, 200) })
 </script>

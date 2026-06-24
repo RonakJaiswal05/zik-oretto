@@ -10,6 +10,9 @@ export default defineNuxtConfig({
 
   nitro: {
     compressPublicAssets: { gzip: true, brotli: true },
+    rollupConfig: {
+      external: ['better-sqlite3'],
+    },
     publicAssets: [
       {
         dir: 'public',

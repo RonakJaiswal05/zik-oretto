@@ -9,21 +9,20 @@
 
       <!-- LEFT — text -->
       <div class="product-left">
-        <p class="label-xs text-oretto-ink/35 mb-6">{ Ready to Wear }</p>
+        <p class="label-xs text-oretto-ink/35 mb-6">{ {{ collectionLabel }} }</p>
 
         <h1 style="font-family:'Instrument Sans',sans-serif;font-weight:400;font-size:clamp(36px,4vw,58px);letter-spacing:-0.04em;line-height:1.06;color:#111;margin-bottom:28px;">
-          Lace Ruffle Blouse
+          {{ productName }}
         </h1>
 
         <p style="font-family:'Instrument Sans',sans-serif;font-size:13.5px;color:rgba(17,17,17,0.5);line-height:1.85;letter-spacing:-0.01em;max-width:420px;margin-bottom:36px;">
-          Softness as a statement. The Lace Ruffle Blouse refuses quietness — its layered edges carry movement before the body does. Worn once, remembered always.
+          {{ description }}
         </p>
 
-        <!-- Divider -->
         <div style="border-top:1px solid rgba(17,17,17,0.08);margin-bottom:28px;" />
 
         <!-- Colour swatches -->
-        <div style="margin-bottom:32px;">
+        <div v-if="colours.length" style="margin-bottom:32px;">
           <p style="font-family:'Instrument Sans',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.13em;color:rgba(17,17,17,0.35);margin-bottom:12px;">
             Colour — <span style="color:#111;text-transform:none;letter-spacing:0;">{{ selectedColour }}</span>
           </p>
@@ -42,17 +41,16 @@
 
         <!-- Quick spec -->
         <div style="display:flex;gap:32px;margin-bottom:40px;">
-          <div>
+          <div v-if="fabric">
             <p style="font-family:'Instrument Sans',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.13em;color:rgba(17,17,17,0.35);margin-bottom:6px;">Fabric</p>
-            <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:#111;letter-spacing:-0.01em;">100% Silk Chiffon</p>
+            <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:#111;letter-spacing:-0.01em;">{{ fabric }}</p>
           </div>
-          <div>
+          <div v-if="origin">
             <p style="font-family:'Instrument Sans',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.13em;color:rgba(17,17,17,0.35);margin-bottom:6px;">Origin</p>
-            <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:#111;letter-spacing:-0.01em;">Handcrafted in Italy</p>
+            <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:#111;letter-spacing:-0.01em;">{{ origin }}</p>
           </div>
         </div>
 
-        <!-- CTA buttons -->
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:48px;">
           <a href="/contact" class="cta-pill-dark">
             Request a Consultation
@@ -67,8 +65,8 @@
       <div class="product-right">
         <div style="position:relative;width:100%;height:100%;overflow:hidden;">
           <NuxtImg
-            src="/Cloth 1.webp"
-            alt="Lace Ruffle Blouse"
+            :src="mainImage"
+            :alt="productName"
             loading="lazy"
             class="w-full h-full object-cover transition-all duration-700"
           />
@@ -81,15 +79,30 @@
 </template>
 
 <script setup lang="ts">
-const sectionEl    = ref<HTMLElement | null>(null)
-const visible      = ref(false)
-const selectedColour = ref('Ivory')
+const product         = inject<any>('clothingProduct', null)
+const collectionLabel = computed(() => product?.collectionLabel || 'Ready to Wear')
+const productName     = computed(() => product?.name            || 'Lace Ruffle Blouse')
+const description     = computed(() => product?.description     || 'Softness as a statement. The Lace Ruffle Blouse refuses quietness — its layered edges carry movement before the body does. Worn once, remembered always.')
+const mainImage       = computed(() => product?.mainImage       || '/Cloth 1.webp')
+const fabric          = computed(() => product?.fabric          || '100% Silk Chiffon')
+const origin          = computed(() => product?.origin          || 'Handcrafted in Italy')
 
-const colours = [
-  { name: 'Ivory',   hex: '#F5F0E8' },
-  { name: 'Blush',   hex: '#E8C5B8' },
+const defaultColours = [
+  { name: 'Ivory',    hex: '#F5F0E8' },
+  { name: 'Blush',    hex: '#E8C5B8' },
   { name: 'Midnight', hex: '#1C1C2E' },
 ]
+const colours = computed(() =>
+  product?.colours?.length ? product.colours : defaultColours
+)
+
+const sectionEl      = ref<HTMLElement | null>(null)
+const visible        = ref(false)
+const selectedColour = ref('')
+
+watch(colours, (c) => {
+  if (c.length && !selectedColour.value) selectedColour.value = c[0].name
+}, { immediate: true })
 
 onMounted(() => {
   const obs = new IntersectionObserver(
@@ -108,54 +121,18 @@ onMounted(() => {
   gap: 48px;
   padding: 80px 20px 80px;
 }
-
 @media (min-width: 768px) {
-  .product-grid {
-    flex-direction: row;
-    gap: 0;
-    padding: 0 60px 0 0;
-    height: 680px;
-  }
+  .product-grid { flex-direction: row; gap: 0; padding: 0 60px 0 0; height: 680px; }
 }
-
-.product-left {
-  width: 100%;
-  padding: 20px 0;
-}
-
-.product-right {
-  width: 100%;
-  min-height: 420px;
-}
-
+.product-left { width: 100%; padding: 20px 0; }
+.product-right { width: 100%; min-height: 420px; }
 @media (min-width: 768px) {
-  .product-left {
-    width: 46%;
-    padding: 0 60px 0 60px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    overflow-y: auto;
-  }
-  .product-right {
-    width: 54%;
-    height: 100%;
-    border-radius: 4px;
-    overflow: hidden;
-  }
+  .product-left { width: 46%; padding: 0 60px 0 60px; display: flex; flex-direction: column; justify-content: flex-start; overflow-y: auto; }
+  .product-right { width: 54%; height: 100%; border-radius: 4px; overflow: hidden; }
 }
-
 .swatch-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  cursor: pointer;
-  padding: 0;
-  outline-offset: 2px;
-  transition: outline 0.2s;
+  width: 28px; height: 28px; border-radius: 50%; border: 2px solid transparent;
+  cursor: pointer; padding: 0; outline-offset: 2px; transition: outline 0.2s;
 }
-.swatch-btn.active {
-  outline: 1.5px solid #111;
-}
+.swatch-btn.active { outline: 1.5px solid #111; }
 </style>

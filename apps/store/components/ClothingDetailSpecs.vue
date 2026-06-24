@@ -46,17 +46,22 @@
 </template>
 
 <script setup lang="ts">
-const sectionEl = ref<HTMLElement | null>(null)
-const visible   = ref(false)
-const openSpec  = ref<string | null>(null)
+const product = inject<any>('clothingProduct', null)
 
-const specs = [
+const defaultSpecs = [
   { label: 'Fabric',       value: '100% Silk Chiffon — lightweight, breathable, with a natural luminous sheen.' },
   { label: 'Fit',          value: 'Relaxed through the body with a fluid, effortless drape.' },
-{ label: 'Care',         value: 'Dry clean only. Store away from direct sunlight to preserve colour and drape.' },
+  { label: 'Care',         value: 'Dry clean only. Store away from direct sunlight to preserve colour and drape.' },
   { label: 'Construction', value: 'Hand-finished ruffled trim. Interior seams are French-seamed for clean finishing.' },
   { label: 'Origin',       value: 'Handcrafted in Italy. Each piece made in limited runs.' },
 ]
+const specs = computed(() =>
+  product?.specs?.length ? product.specs : defaultSpecs
+)
+
+const sectionEl = ref<HTMLElement | null>(null)
+const visible   = ref(false)
+const openSpec  = ref<string | null>(null)
 
 onMounted(() => {
   const obs = new IntersectionObserver(
@@ -71,65 +76,16 @@ onMounted(() => {
 <style scoped>
 .specs-grid { display: block; }
 .specs-left { width: 100%; }
-
 .specs-list { display: flex; flex-direction: column; }
-
-.spec-row {
-  border-top: 1px solid rgba(17,17,17,0.08);
-  cursor: pointer;
-  user-select: none;
-}
+.spec-row { border-top: 1px solid rgba(17,17,17,0.08); cursor: pointer; user-select: none; }
 .spec-row:last-child { border-bottom: 1px solid rgba(17,17,17,0.08); }
-
-.spec-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px 0;
-  gap: 16px;
-}
-
-.spec-toggle {
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  transition: background 0.2s;
-}
+.spec-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; gap: 16px; }
+.spec-toggle { background: none; border: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; transition: background 0.2s; }
 .spec-row:hover .spec-toggle { background: rgba(17,17,17,0.05); }
-
-.spec-body {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.4s cubic-bezier(0.16,1,0.3,1);
-}
+.spec-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s cubic-bezier(0.16,1,0.3,1); }
 .spec-row.open .spec-body { grid-template-rows: 1fr; }
-
-.spec-body-inner {
-  overflow: hidden;
-  padding-bottom: 0;
-  transition: padding-bottom 0.4s cubic-bezier(0.16,1,0.3,1);
-}
+.spec-body-inner { overflow: hidden; padding-bottom: 0; transition: padding-bottom 0.4s cubic-bezier(0.16,1,0.3,1); }
 .spec-row.open .spec-body-inner { padding-bottom: 20px; }
-
-.spec-label {
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 28px;
-  color: #111;
-  letter-spacing: -0.02em;
-}
-.spec-value {
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 13px;
-  color: rgba(17,17,17,0.45);
-  letter-spacing: -0.01em;
-  line-height: 1.7;
-}
+.spec-label { font-family: 'Instrument Sans', sans-serif; font-size: 28px; color: #111; letter-spacing: -0.02em; }
+.spec-value { font-family: 'Instrument Sans', sans-serif; font-size: 13px; color: rgba(17,17,17,0.45); letter-spacing: -0.01em; line-height: 1.7; }
 </style>

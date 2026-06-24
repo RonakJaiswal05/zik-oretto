@@ -13,11 +13,7 @@
             You may also like.
           </h3>
         </div>
-        <a
-          href="/clothing-collections"
-          class="inline-flex items-center gap-2"
-          style="font-family:'Instrument Sans',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:rgba(17,17,17,0.4);"
-        >
+        <a href="/clothing-collections" class="inline-flex items-center gap-2" style="font-family:'Instrument Sans',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:rgba(17,17,17,0.4);">
           View All
           <svg style="width:10px;height:10px;" viewBox="0 0 12 12" fill="none">
             <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -27,11 +23,11 @@
 
       <div style="border-top:1px solid rgba(17,17,17,0.08);margin-bottom:28px;" />
 
-      <div class="related-grid">
-        <a
+      <div v-if="related.length" class="related-grid">
+        <NuxtLink
           v-for="item in related"
           :key="item.id"
-          href="#"
+          :to="item.slug ? `/clothing-detail/${item.slug}` : '/clothing-collections'"
           class="portfolio-card group"
         >
           <div class="card-img overflow-hidden" style="height:380px;">
@@ -49,7 +45,7 @@
                 <p class="label-xs text-oretto-ink/32 mb-1.5">{{ item.category }}</p>
                 <h4 style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:#111;letter-spacing:-0.02em;line-height:1.4;">{{ item.title }}</h4>
               </div>
-              <span style="display:flex;align-items:center;gap:5px;font-family:'Instrument Sans',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(17,17,17,0.35);transition:color 0.2s;white-space:nowrap;flex-shrink:0;">
+              <span style="display:flex;align-items:center;gap:5px;font-family:'Instrument Sans',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(17,17,17,0.35);white-space:nowrap;flex-shrink:0;">
                 View
                 <svg style="width:10px;height:10px;flex-shrink:0;" viewBox="0 0 12 12" fill="none">
                   <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -57,7 +53,7 @@
               </span>
             </div>
           </div>
-        </a>
+        </NuxtLink>
       </div>
 
     </div>
@@ -65,14 +61,19 @@
 </template>
 
 <script setup lang="ts">
+const product = inject<any>('clothingProduct', null)
+
+const defaultRelated = [
+  { id: 1, slug: '', image: '/cloth 2.webp', category: 'Tailoring', title: 'Paisley Jacquard Jacket' },
+  { id: 2, slug: '', image: '/cloth 3.webp', category: 'Outerwear', title: 'Belted Wool Coat' },
+  { id: 3, slug: '', image: '/cloth 4.webp', category: 'Occasion',  title: 'Silk Drawstring Dress' },
+]
+const related = computed(() =>
+  product?.related?.length ? product.related : defaultRelated
+)
+
 const sectionEl = ref<HTMLElement | null>(null)
 const visible   = ref(false)
-
-const related = [
-  { id: 1, image: '/cloth 2.webp', category: 'Tailoring',  title: 'Paisley Jacquard Jacket' },
-  { id: 2, image: '/cloth 3.webp', category: 'Outerwear',  title: 'Belted Wool Coat' },
-  { id: 3, image: '/cloth 4.webp', category: 'Occasion',   title: 'Silk Drawstring Dress' },
-]
 
 onMounted(() => {
   const obs = new IntersectionObserver(
@@ -85,14 +86,8 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.related-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-@media (min-width: 640px) {
-  .related-grid { grid-template-columns: repeat(3, 1fr); }
-}
+.related-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 640px) { .related-grid { grid-template-columns: repeat(3, 1fr); } }
 .portfolio-card { display: block; text-decoration: none; cursor: pointer; }
 .card-img { position: relative; }
 .portfolio-card:hover span { color: #111; }
