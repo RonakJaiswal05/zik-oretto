@@ -31,8 +31,8 @@
 
     <!-- TAB: Images -->
     <div v-show="activeTab === 'images'" class="space-y-6">
-      <ImageField v-model="form.heroImage" label="Hero image" hint="Full-screen hero — tall landscape (recommended: 1440×900px)" />
-      <ImageField v-model="form.mainImage" label="Main product image" hint="Shown beside the product description (recommended: 800×1000px)" />
+      <AdminImageField v-model="form.heroImage" label="Hero image" hint="Full-screen hero — tall landscape (recommended: 1440×900px)" />
+      <AdminImageField v-model="form.mainImage" label="Main product image" hint="Shown beside the product description (recommended: 800×1000px)" />
     </div>
 
     <!-- TAB: Photo Gallery -->
@@ -40,7 +40,7 @@
       <p class="text-xs text-muted">Three images shown in the scrollable photo gallery section.</p>
       <div v-for="(img, i) in form.photoGallery" :key="i" class="p-4 border border-border rounded-xl space-y-3">
         <p class="text-xs font-semibold text-ink uppercase tracking-wider">Photo {{ i + 1 }}</p>
-        <ImageField v-model="img.src" label="Image URL" />
+        <AdminImageField v-model="img.src" label="Image URL" />
         <AdminInput v-model="img.label" label="Alt / label" :placeholder="`Photo ${i + 1} description`" />
       </div>
     </div>
@@ -50,7 +50,7 @@
       <p class="text-xs text-muted">Five cards shown in the horizontal material gallery carousel.</p>
       <div v-for="(card, i) in form.materialGallery" :key="i" class="p-4 border border-border rounded-xl space-y-3">
         <p class="text-xs font-semibold text-ink uppercase tracking-wider">Card {{ i + 1 }}</p>
-        <ImageField v-model="card.src" label="Image URL" />
+        <AdminImageField v-model="card.src" label="Image URL" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <AdminInput v-model="card.title" label="Title" placeholder="e.g. White Oak" />
           <AdminInput v-model="card.desc" label="Description" placeholder="e.g. Sustainably sourced from Bavaria" />
@@ -78,7 +78,7 @@
 
     <!-- TAB: Editorial -->
     <div v-show="activeTab === 'editorial'" class="space-y-5">
-      <ImageField v-model="form.editorialImage" label="Editorial image" hint="Full-bleed image on the left (recommended: 900×1200px)" />
+      <AdminImageField v-model="form.editorialImage" label="Editorial image" hint="Full-bleed image on the left (recommended: 900×1200px)" />
       <AdminInput v-model="form.editorialHeading" label="Heading" placeholder="e.g. The Arco Chair" />
       <AdminInput v-model="form.editorialBody" label="Body text" placeholder="Editorial copy…" multiline :rows="4" />
       <AdminInput v-model="form.editorialLink" label="Link URL" placeholder="e.g. /collections/seating" />
@@ -86,7 +86,7 @@
 
     <!-- TAB: Craft -->
     <div v-show="activeTab === 'craft'" class="space-y-5">
-      <ImageField v-model="form.craftImage" label="Craft background image" hint="Parallax full-screen background (recommended: 1920×1080px)" />
+      <AdminImageField v-model="form.craftImage" label="Craft background image" hint="Parallax full-screen background (recommended: 1920×1080px)" />
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <AdminInput v-model="form.craftLabel" label="Section label" placeholder="e.g. The Making" />
         <AdminInput v-model="form.craftHeading" label="Heading" placeholder="e.g. Every joint, considered." />
@@ -272,29 +272,4 @@ function getData() {
 
 defineExpose({ getData })
 
-// ─── ImageField sub-component ─────────────────────────────────────────────────
-const ImageField = defineComponent({
-  props: { modelValue: String, label: String, hint: String },
-  emits: ['update:modelValue'],
-  setup(props, { emit }) {
-    return () => h('div', { class: 'space-y-2' }, [
-      h(resolveComponent('AdminInput'), {
-        modelValue: props.modelValue,
-        label: props.label,
-        hint: props.hint,
-        placeholder: 'https://…',
-        iconLeft: 'image',
-        'onUpdate:modelValue': (v: string) => emit('update:modelValue', v),
-      }),
-      props.modelValue && h('div', { class: 'relative rounded-xl overflow-hidden bg-surface border border-border h-40 mt-1' },
-        h('img', {
-          src: props.modelValue,
-          alt: props.label,
-          class: 'w-full h-full object-cover',
-          onError: (e: Event) => { (e.target as HTMLImageElement).style.display = 'none' },
-        })
-      ),
-    ])
-  },
-})
 </script>
