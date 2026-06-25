@@ -9,10 +9,15 @@
     "build:store": "pnpm --filter @oretto/store build",
     "build:admin": "pnpm --filter @oretto/admin build",
     "build": "pnpm run build:store && pnpm run build:admin",
+    "start":   "pm2 start ecosystem.config.cjs",
+    "stop":    "pm2 stop ecosystem.config.cjs",
+    "restart": "pm2 restart ecosystem.config.cjs",
+    "logs":    "pm2 logs",
     "db:generate": "pnpm --filter @oretto/database db:generate",
     "db:migrate":  "pnpm --filter @oretto/database db:migrate",
     "db:studio":   "pnpm --filter @oretto/database db:studio",
-    "seed:admin":  "pnpm --filter @oretto/database seed:admin"
+    "seed:admin":  "pnpm --filter @oretto/database seed:admin",
+    "migrate:assets": "node scripts/migrate-assets-to-b2.mjs"
   },
   "devDependencies": {
     "turbo": "^2.5.4"
