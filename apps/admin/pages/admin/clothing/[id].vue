@@ -9,13 +9,13 @@
         {{ product.status }}
       </AdminBadge>
       <AdminButton
-        v-if="product?.status === 'published'"
+        v-if="product?.status === 'published' && product?.slug"
         variant="secondary"
         size="sm"
         icon-left="external"
-        :href="`https://oretto.testingmcs.com/clothing-detail`"
+        :href="`https://oretto.testingmcs.com/clothing-detail/${product.slug}`"
         target="_blank"
-      >View</AdminButton>
+      >Preview</AdminButton>
       <AdminButton icon-left="check" :loading="saving" @click="save">Save changes</AdminButton>
     </template>
 

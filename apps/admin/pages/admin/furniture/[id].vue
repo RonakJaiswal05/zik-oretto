@@ -8,6 +8,14 @@
       <AdminBadge v-if="product" :variant="product.status === 'published' ? 'published' : 'draft'">
         {{ product.status }}
       </AdminBadge>
+      <AdminButton
+        v-if="product?.status === 'published' && product?.slug"
+        variant="secondary"
+        size="sm"
+        icon-left="external"
+        :href="`https://oretto.testingmcs.com/furniture-detail/${product.slug}`"
+        target="_blank"
+      >Preview</AdminButton>
       <AdminButton icon-left="check" :loading="saving" @click="save">Save changes</AdminButton>
     </template>
 
