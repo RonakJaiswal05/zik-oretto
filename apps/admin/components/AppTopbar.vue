@@ -1,5 +1,5 @@
 <template>
-  <header class="sticky top-0 z-20 flex items-center gap-4 h-14 px-4 lg:px-6 bg-white border-b border-border shrink-0">
+  <header class="sticky top-0 z-20 flex items-center gap-4 h-[60px] px-6 lg:px-8 bg-white border-b border-border shrink-0">
     <!-- Mobile hamburger -->
     <button
       type="button"
@@ -9,14 +9,14 @@
       <AdminIcon name="menu" :size="20" />
     </button>
 
-    <!-- Title -->
+    <!-- Title + breadcrumbs -->
     <div class="flex-1 min-w-0">
-      <h1 v-if="title" class="text-sm font-semibold text-ink truncate">{{ title }}</h1>
-      <div v-if="breadcrumbs?.length" class="flex items-center gap-1.5 text-xs text-muted">
+      <h1 v-if="title" class="text-sm font-semibold text-ink truncate leading-tight">{{ title }}</h1>
+      <div v-if="breadcrumbs?.length" class="flex items-center gap-1 text-xs text-muted mt-0.5">
         <template v-for="(crumb, i) in breadcrumbs" :key="i">
           <NuxtLink v-if="crumb.to" :to="crumb.to" class="hover:text-ink transition-colors">{{ crumb.label }}</NuxtLink>
-          <span v-else>{{ crumb.label }}</span>
-          <AdminIcon v-if="i < breadcrumbs.length - 1" name="chevron-right" :size="12" class="text-muted/50" />
+          <span v-else class="text-ink/60">{{ crumb.label }}</span>
+          <AdminIcon v-if="i < breadcrumbs.length - 1" name="chevron-right" :size="11" class="text-muted/40 shrink-0" />
         </template>
       </div>
     </div>

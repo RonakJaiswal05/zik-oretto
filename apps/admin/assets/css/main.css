@@ -1,19 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
 
 * {
   box-sizing: border-box;
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'DM Sans', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  background-color: #f6f7fb;
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #d4d4d0; border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 2px; }
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl border border-border shadow-card;
+  }
+
+  .card-body {
+    @apply p-5;
+  }
+
+  .section-label {
+    @apply flex items-center gap-3 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted/60 select-none;
+  }
+
+  .section-label::after {
+    content: '';
+    @apply flex-1 h-px bg-border;
+  }
+}

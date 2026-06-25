@@ -10,31 +10,29 @@
   <aside
     :class="[
       'fixed top-0 left-0 bottom-0 z-40 flex flex-col bg-white border-r border-border transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]',
-      collapsed ? 'w-[68px]' : 'w-[232px]',
+      collapsed ? 'w-[68px]' : 'w-[265px]',
       mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
     ]"
   >
     <!-- Logo -->
-    <div :class="['flex items-center border-b border-border shrink-0 overflow-hidden', collapsed ? 'h-14 justify-center px-0' : 'h-14 px-5 gap-3']">
+    <div :class="['flex items-center border-b border-border shrink-0 overflow-hidden', collapsed ? 'h-[60px] justify-center px-0' : 'h-[60px] px-5 gap-3']">
       <div class="w-7 h-7 bg-ink rounded-lg flex items-center justify-center shrink-0">
-        <span class="text-white text-xs font-semibold tracking-tight">O</span>
+        <span class="text-white text-xs font-bold tracking-tight">O</span>
       </div>
       <Transition name="fade-label">
         <div v-if="!collapsed" class="overflow-hidden">
           <p class="text-sm font-semibold text-ink leading-tight whitespace-nowrap">Oretto</p>
-          <p class="text-[10px] text-muted uppercase tracking-wider whitespace-nowrap">Admin</p>
+          <p class="text-[10px] text-muted uppercase tracking-widest whitespace-nowrap">Admin</p>
         </div>
       </Transition>
     </div>
 
     <!-- Nav -->
-    <nav class="flex-1 overflow-y-auto overflow-x-hidden py-3">
+    <nav class="flex-1 overflow-y-auto overflow-x-hidden py-3 scrollbar-none">
 
-      <!-- Section: Overview -->
       <NavItem name="Dashboard" icon="home" to="/admin" :collapsed="collapsed" exact />
 
-      <!-- Section: Products -->
-      <NavSection v-if="!collapsed" label="Products" />
+      <NavSection v-if="!collapsed" label="Products" :collapsed="collapsed" />
       <div v-else class="my-2 border-t border-border/60 mx-3" />
 
       <NavGroup
@@ -58,15 +56,13 @@
         ]"
       />
 
-      <!-- Section: Library -->
-      <NavSection v-if="!collapsed" label="Library" />
+      <NavSection v-if="!collapsed" label="Library" :collapsed="collapsed" />
       <div v-else class="my-2 border-t border-border/60 mx-3" />
 
       <NavItem name="Categories" icon="tag"   to="/admin/categories" :collapsed="collapsed" />
       <NavItem name="Media"      icon="image"  to="/admin/media"      :collapsed="collapsed" />
 
-      <!-- Section: System -->
-      <NavSection v-if="!collapsed" label="System" />
+      <NavSection v-if="!collapsed" label="System" :collapsed="collapsed" />
       <div v-else class="my-2 border-t border-border/60 mx-3" />
 
       <NavItem name="Settings" icon="settings" to="/admin/settings" :collapsed="collapsed" />
@@ -77,7 +73,7 @@
     <div class="shrink-0 border-t border-border">
       <!-- User row -->
       <div :class="['flex items-center gap-3 px-3 py-3 overflow-hidden', collapsed && 'justify-center']">
-        <div class="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center shrink-0">
+        <div class="w-8 h-8 rounded-full bg-surface flex items-center justify-center shrink-0 border border-border">
           <AdminIcon name="user" :size="15" class="text-muted" />
         </div>
         <Transition name="fade-label">
@@ -134,17 +130,17 @@ async function logout() {
 
 <!-- Sub-components -->
 <script lang="ts">
-// NavSection label
+import AdminIconCmp from '~/components/ui/AdminIcon.vue'
+
 const NavSection = defineComponent({
-  props: { label: String },
+  props: { label: String, collapsed: Boolean },
   setup(props) {
-    return () => h('p', {
-      class: 'px-4 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted/70 select-none whitespace-nowrap overflow-hidden',
+    return () => h('div', {
+      class: 'section-label mx-1 mt-2',
     }, props.label)
   },
 })
 
-// NavItem: single link
 const NavItem = defineComponent({
   props: { name: String, icon: String, to: String, collapsed: Boolean, exact: Boolean },
   setup(props) {
@@ -155,17 +151,16 @@ const NavItem = defineComponent({
     return () => h(resolveComponent('NuxtLink'), {
       to: props.to,
       class: [
-        'group relative flex items-center gap-3 mx-2 px-2.5 py-2 rounded-lg text-sm transition-colors',
+        'group relative flex items-center gap-2.5 mx-2 px-3 py-2 rounded-lg text-sm transition-colors',
         isActive.value
-          ? 'bg-ink text-white'
-          : 'text-muted hover:text-ink hover:bg-surface',
+          ? 'bg-ink/[0.07] text-ink font-medium'
+          : 'text-muted hover:text-ink hover:bg-ink/[0.04]',
         props.collapsed && 'justify-center',
       ],
       title: props.collapsed ? props.name : undefined,
     }, () => [
-      h(resolveComponent('AdminIcon'), { name: props.icon, size: 18 }),
+      h(AdminIconCmp, { name: props.icon, size: 18 }),
       !props.collapsed && h('span', { class: 'whitespace-nowrap overflow-hidden' }, props.name),
-      // Tooltip when collapsed
       props.collapsed && h('div', {
         class: 'absolute left-full ml-2.5 px-2 py-1 bg-ink text-white text-xs rounded-md whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50',
       }, props.name),
@@ -173,7 +168,6 @@ const NavItem = defineComponent({
   },
 })
 
-// NavGroup: expandable group with sub-items
 const NavGroup = defineComponent({
   props: {
     name: String,
@@ -191,12 +185,12 @@ const NavGroup = defineComponent({
         return h(resolveComponent('NuxtLink'), {
           to: props.items![0].to,
           class: [
-            'group relative flex items-center justify-center mx-2 px-2.5 py-2 rounded-lg text-sm transition-colors',
-            props.active ? 'bg-ink text-white' : 'text-muted hover:text-ink hover:bg-surface',
+            'group relative flex items-center justify-center mx-2 px-3 py-2 rounded-lg text-sm transition-colors',
+            props.active ? 'bg-ink/[0.07] text-ink font-medium' : 'text-muted hover:text-ink hover:bg-ink/[0.04]',
           ],
           title: props.name,
         }, () => [
-          h(resolveComponent('AdminIcon'), { name: props.icon, size: 18 }),
+          h(AdminIconCmp, { name: props.icon, size: 18 }),
           h('div', {
             class: 'absolute left-full ml-2.5 px-2 py-1 bg-ink text-white text-xs rounded-md whitespace-nowrap opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50',
           }, props.name),
@@ -204,35 +198,32 @@ const NavGroup = defineComponent({
       }
 
       return h('div', {}, [
-        // Toggle button
         h('button', {
           type: 'button',
           class: [
-            'flex items-center gap-3 w-full mx-2 px-2.5 py-2 rounded-lg text-sm transition-colors',
-            props.active ? 'text-ink' : 'text-muted hover:text-ink hover:bg-surface',
+            'flex items-center gap-2.5 w-[calc(100%-16px)] mx-2 px-3 py-2 rounded-lg text-sm transition-colors',
+            props.active ? 'text-ink' : 'text-muted hover:text-ink hover:bg-ink/[0.04]',
           ].join(' '),
-          style: 'width: calc(100% - 16px)',
           onClick: () => { open.value = !open.value },
         }, [
-          h(resolveComponent('AdminIcon'), { name: props.icon, size: 18 }),
+          h(AdminIconCmp, { name: props.icon, size: 18 }),
           h('span', { class: 'flex-1 text-left whitespace-nowrap overflow-hidden' }, props.name),
-          h(resolveComponent('AdminIcon'), {
+          h(AdminIconCmp, {
             name: 'chevron-down',
             size: 14,
             class: ['transition-transform duration-200', open.value ? 'rotate-180' : ''].join(' '),
           }),
         ]),
-        // Sub-items
-        open.value && h('div', { class: 'ml-7 mt-0.5 mb-1 flex flex-col gap-0.5' },
+        open.value && h('div', { class: 'ml-9 mt-0.5 mb-1 flex flex-col gap-0.5' },
           props.items!.map(item =>
             h(resolveComponent('NuxtLink'), {
               key: item.to,
               to: item.to,
               class: ({ isActive }: { isActive: boolean }) => [
                 'block px-3 py-1.5 text-sm rounded-lg transition-colors',
-                isActive ? 'text-ink font-medium bg-surface' : 'text-muted hover:text-ink hover:bg-surface',
+                isActive ? 'text-ink font-medium bg-ink/[0.06]' : 'text-muted hover:text-ink hover:bg-ink/[0.04]',
               ],
-              activeClass: 'text-ink font-medium bg-surface',
+              activeClass: 'text-ink font-medium bg-ink/[0.06]',
             }, () => item.label)
           )
         ),

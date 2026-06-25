@@ -8,8 +8,7 @@
     <div
       :class="[
         'flex flex-col flex-1 min-w-0 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]',
-        'lg:ml-[232px]',
-        collapsed ? 'lg:ml-[68px]' : 'lg:ml-[232px]',
+        collapsed ? 'lg:ml-[68px]' : 'lg:ml-[265px]',
       ]"
     >
       <!-- Topbar -->
@@ -19,7 +18,7 @@
 
       <!-- Page content -->
       <main class="flex-1 overflow-y-auto">
-        <div :class="['px-4 lg:px-6 py-6', fullWidth ? '' : 'max-w-5xl']">
+        <div class="px-6 lg:px-8 py-6">
           <slot />
         </div>
       </main>

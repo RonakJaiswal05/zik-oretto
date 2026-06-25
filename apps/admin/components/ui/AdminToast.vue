@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <div class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none">
+    <div class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none">
       <TransitionGroup
         enter-active-class="transition duration-300 ease-out"
         enter-from-class="opacity-0 translate-y-2 scale-95"
@@ -13,7 +13,7 @@
           v-for="toast in toasts"
           :key="toast.id"
           :class="[
-            'pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl shadow-lg text-sm font-medium min-w-[260px] max-w-sm border',
+            'pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl shadow-panel text-sm font-medium min-w-[280px] max-w-sm border',
             typeClass[toast.type],
           ]"
         >
@@ -21,7 +21,7 @@
           <span class="flex-1 leading-5">{{ toast.message }}</span>
           <button
             type="button"
-            class="shrink-0 opacity-60 hover:opacity-100 transition-opacity p-0.5"
+            class="shrink-0 opacity-50 hover:opacity-100 transition-opacity p-0.5"
             @click="remove(toast.id)"
           >
             <AdminIcon name="x" :size="14" />
@@ -40,7 +40,7 @@ const { toasts, remove } = useToast()
 const typeClass = {
   success: 'bg-emerald-50 text-emerald-800 border-emerald-200',
   error:   'bg-red-50 text-red-800 border-red-200',
-  info:    'bg-white text-ink border-border',
+  info:    'bg-white text-ink border-border shadow-card',
 }
 
 const iconMap: Record<string, IconName> = {

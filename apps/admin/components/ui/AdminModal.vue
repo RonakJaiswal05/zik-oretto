@@ -24,14 +24,14 @@
           <div
             v-if="modelValue"
             :class="[
-              'relative z-10 bg-white rounded-2xl shadow-2xl flex flex-col max-h-[90vh] w-full',
+              'relative z-10 bg-white rounded-2xl shadow-panel flex flex-col max-h-[90vh] w-full',
               sizeClass,
             ]"
           >
             <!-- Header -->
-            <div class="flex items-start justify-between px-6 pt-6 pb-4 border-b border-border shrink-0">
+            <div class="flex items-start justify-between px-6 pt-5 pb-4 border-b border-border shrink-0">
               <div>
-                <h2 class="text-base font-medium text-ink">{{ title }}</h2>
+                <h2 class="text-base font-semibold text-ink">{{ title }}</h2>
                 <p v-if="description" class="text-sm text-muted mt-0.5">{{ description }}</p>
               </div>
               <button

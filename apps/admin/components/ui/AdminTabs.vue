@@ -1,7 +1,7 @@
 <template>
   <div>
     <!-- Tab bar -->
-    <div class="flex items-center gap-1 border-b border-border overflow-x-auto pb-0 scrollbar-none">
+    <div class="flex items-center gap-0.5 border-b border-border overflow-x-auto scrollbar-none">
       <button
         v-for="tab in tabs"
         :key="tab.key"
@@ -10,7 +10,7 @@
           'flex items-center gap-2 px-4 py-2.5 text-sm font-medium whitespace-nowrap border-b-2 transition-colors -mb-px',
           modelValue === tab.key
             ? 'border-ink text-ink'
-            : 'border-transparent text-muted hover:text-ink hover:border-neutral-300',
+            : 'border-transparent text-muted hover:text-ink hover:border-border',
         ]"
         @click="$emit('update:modelValue', tab.key)"
       >
