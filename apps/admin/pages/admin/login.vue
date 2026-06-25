@@ -3,9 +3,9 @@
     <div class="w-full max-w-sm">
 
       <!-- Logo -->
-      <div class="text-center mb-10">
-        <p class="text-xs uppercase tracking-[0.3em] text-muted mb-1">Oretto</p>
-        <h1 class="text-2xl font-medium text-ink tracking-tight">Admin</h1>
+      <div class="flex flex-col items-center mb-10 gap-3">
+        <OrettoLogo :width="110" :height="57" svg-class="text-ink" />
+        <span class="text-[10px] uppercase tracking-[0.25em] text-muted">Admin</span>
       </div>
 
       <!-- Form -->

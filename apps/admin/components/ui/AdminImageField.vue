@@ -36,7 +36,7 @@
       </button>
     </div>
 
-    <AdminMediaPicker v-model="pickerOpen" @pick="onPick" />
+    <MediaPicker v-model="pickerOpen" @pick="onPick" />
   </div>
 </template>
 

@@ -150,13 +150,13 @@ const tabs: Tab[] = [
 ]
 
 // ─── Supporting data ──────────────────────────────────────────────────────────
-const { data: furnitureCategories } = await useAsyncData<Category[]>(
+const { data: furnitureCategories } = useAsyncData<Category[]>(
   'furniture-categories',
   () => $fetch('/api/admin/categories', { params: { type: 'furniture' } }),
   { default: () => [] }
 )
 
-const { data: allFurniture } = await useAsyncData<ProductStub[]>(
+const { data: allFurniture } = useAsyncData<ProductStub[]>(
   'other-furniture',
   () => $fetch('/api/admin/furniture'),
   { default: () => [] }

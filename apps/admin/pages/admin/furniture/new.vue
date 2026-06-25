@@ -14,6 +14,7 @@
 </template>
 
 <script setup lang="ts">
+import FurnitureForm from '~/components/admin/FurnitureForm.vue'
 definePageMeta({ middleware: 'auth' })
 
 const { success, error: toastError } = useToast()

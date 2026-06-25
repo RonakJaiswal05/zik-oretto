@@ -174,20 +174,20 @@ const tabs: Tab[] = [
 ]
 
 // ─── Supporting data ──────────────────────────────────────────────────────────
-const { data: clothingCategories } = await useAsyncData<Category[]>(
+const { data: clothingCategories } = useAsyncData<Category[]>(
   'clothing-categories',
   () => $fetch('/api/admin/categories', { params: { type: 'clothing' } }),
   { default: () => [] }
 )
 
-const { data: otherProducts } = await useAsyncData<ProductStub[]>(
+const { data: allOtherProducts } = useAsyncData<ProductStub[]>(
   'other-clothing',
   () => $fetch('/api/admin/clothing'),
   { default: () => [] }
 )
 
-const filteredOtherProducts = computed(() =>
-  (otherProducts.value ?? []).filter(p => p.id !== props.productId)
+const otherProducts = computed(() =>
+  (allOtherProducts.value ?? []).filter(p => p.id !== props.productId)
 )
 
 // ─── Form state ───────────────────────────────────────────────────────────────
@@ -299,6 +299,4 @@ function getData() {
 }
 
 defineExpose({ getData })
-
-const otherProducts = filteredOtherProducts
 </script>

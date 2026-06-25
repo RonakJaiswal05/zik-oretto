@@ -31,6 +31,7 @@
 </template>
 
 <script setup lang="ts">
+import ClothingForm from '~/components/admin/ClothingForm.vue'
 definePageMeta({ middleware: 'auth' })
 
 const route  = useRoute()

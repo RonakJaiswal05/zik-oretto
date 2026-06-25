@@ -15,16 +15,19 @@
     ]"
   >
     <!-- Logo -->
-    <div :class="['flex items-center border-b border-border shrink-0 overflow-hidden', collapsed ? 'h-[60px] justify-center px-0' : 'h-[60px] px-5 gap-3']">
-      <div class="w-7 h-7 bg-ink rounded-lg flex items-center justify-center shrink-0">
-        <span class="text-white text-xs font-bold tracking-tight">O</span>
-      </div>
-      <Transition name="fade-label">
-        <div v-if="!collapsed" class="overflow-hidden">
-          <p class="text-sm font-semibold text-ink leading-tight whitespace-nowrap">Oretto</p>
-          <p class="text-[10px] text-muted uppercase tracking-widest whitespace-nowrap">Admin</p>
-        </div>
-      </Transition>
+    <div :class="['flex items-center border-b border-border shrink-0 overflow-hidden transition-all duration-300', collapsed ? 'h-[60px] justify-center px-0' : 'h-[60px] px-5']">
+      <NuxtLink to="/admin" class="flex items-center gap-3 min-w-0">
+        <!-- Collapsed: small "O" monogram -->
+        <Transition name="fade-label">
+          <div v-if="collapsed" class="w-7 h-7 bg-ink rounded-lg flex items-center justify-center shrink-0">
+            <span class="text-white text-xs font-bold tracking-tight">O</span>
+          </div>
+        </Transition>
+        <!-- Expanded: full logo -->
+        <Transition name="fade-label">
+          <OrettoLogo v-if="!collapsed" :width="88" :height="46" svg-class="text-ink shrink-0" />
+        </Transition>
+      </NuxtLink>
     </div>
 
     <!-- Nav -->
@@ -178,6 +181,7 @@ const NavGroup = defineComponent({
   },
   setup(props) {
     const open = ref(props.active)
+    const route = useRoute()
     watch(() => props.active, v => { if (v) open.value = true })
 
     return () => {
@@ -185,7 +189,7 @@ const NavGroup = defineComponent({
         return h(resolveComponent('NuxtLink'), {
           to: props.items![0].to,
           class: [
-            'group relative flex items-center justify-center mx-2 px-3 py-2 rounded-lg text-sm transition-colors',
+            'group relative flex items-center justify-center mx-2 px-3 py-2 rounded-lg text-sm transition-colors no-underline',
             props.active ? 'bg-ink/[0.07] text-ink font-medium' : 'text-muted hover:text-ink hover:bg-ink/[0.04]',
           ],
           title: props.name,
@@ -215,17 +219,19 @@ const NavGroup = defineComponent({
           }),
         ]),
         open.value && h('div', { class: 'ml-9 mt-0.5 mb-1 flex flex-col gap-0.5' },
-          props.items!.map(item =>
-            h(resolveComponent('NuxtLink'), {
+          props.items!.map(item => {
+            const isItemActive = route.path === item.to
+            return h(resolveComponent('NuxtLink'), {
               key: item.to,
               to: item.to,
-              class: ({ isActive }: { isActive: boolean }) => [
-                'block px-3 py-1.5 text-sm rounded-lg transition-colors',
-                isActive ? 'text-ink font-medium bg-ink/[0.06]' : 'text-muted hover:text-ink hover:bg-ink/[0.04]',
+              class: [
+                'block px-3 py-1.5 text-sm rounded-lg transition-colors no-underline',
+                isItemActive
+                  ? 'text-ink font-medium bg-ink/[0.06]'
+                  : 'text-muted hover:text-ink hover:bg-ink/[0.04]',
               ],
-              activeClass: 'text-ink font-medium bg-ink/[0.06]',
             }, () => item.label)
-          )
+          })
         ),
       ])
     }

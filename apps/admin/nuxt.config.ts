@@ -4,6 +4,10 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: false },
 
+  components: {
+    dirs: [{ path: '~/components', pathPrefix: false }],
+  },
+
   runtimeConfig: {
     jwtSecret: process.env.JWT_SECRET ?? 'dev-secret-change-in-production',
     databaseUrl: process.env.DATABASE_URL ?? '../../oretto.db',
