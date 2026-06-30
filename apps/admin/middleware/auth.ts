@@ -2,7 +2,8 @@ export default defineNuxtRouteMiddleware(async (to) => {
   if (to.path === '/admin/login') return
 
   try {
-    await $fetch('/api/admin/auth/me')
+    const headers = import.meta.server ? useRequestHeaders(['cookie']) : {}
+    await $fetch('/api/admin/auth/me', { headers })
   } catch {
     return navigateTo('/admin/login')
   }

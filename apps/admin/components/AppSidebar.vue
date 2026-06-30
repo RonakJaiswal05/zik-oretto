@@ -58,12 +58,28 @@
           { label: 'Add new', to: '/admin/furniture/new' },
         ]"
       />
+      <NavGroup
+        name="Experience"
+        icon="experience"
+        :collapsed="collapsed"
+        :active="isActive('/admin/experience')"
+        :items="[
+          { label: 'All experiences', to: '/admin/experience' },
+          { label: 'Add new', to: '/admin/experience/new' },
+        ]"
+      />
+
+      <NavSection v-if="!collapsed" label="Pages" :collapsed="collapsed" />
+      <div v-else class="my-2 border-t border-border/60 mx-3" />
+
+      <NavItem name="Homepage" icon="home" to="/admin/pages/homepage" :collapsed="collapsed" />
 
       <NavSection v-if="!collapsed" label="Library" :collapsed="collapsed" />
       <div v-else class="my-2 border-t border-border/60 mx-3" />
 
-      <NavItem name="Categories" icon="tag"   to="/admin/categories" :collapsed="collapsed" />
-      <NavItem name="Media"      icon="image"  to="/admin/media"      :collapsed="collapsed" />
+      <NavItem name="Categories"  icon="tag"        to="/admin/categories"  :collapsed="collapsed" />
+      <NavItem name="Navigation"  icon="menu"       to="/admin/navigation"  :collapsed="collapsed" />
+      <NavItem name="Media"       icon="image"      to="/admin/media"       :collapsed="collapsed" />
 
       <NavSection v-if="!collapsed" label="System" :collapsed="collapsed" />
       <div v-else class="my-2 border-t border-border/60 mx-3" />

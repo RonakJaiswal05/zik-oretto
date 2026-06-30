@@ -59,8 +59,8 @@
     </div>
 
     <!-- Grid -->
-    <div v-if="pending" class="columns-2 sm:columns-3 lg:columns-4 gap-3 space-y-3">
-      <div v-for="i in 12" :key="i" class="break-inside-avoid rounded-xl bg-neutral-100 animate-pulse aspect-square" />
+    <div v-if="pending" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+      <div v-for="i in 12" :key="i" class="rounded-xl bg-neutral-100 animate-pulse aspect-square" />
     </div>
 
     <div v-else-if="filtered.length === 0" class="flex flex-col items-center justify-center py-20 text-center">
@@ -71,39 +71,101 @@
       <p class="text-xs text-muted">Drop files above to get started.</p>
     </div>
 
-    <div v-else class="columns-2 sm:columns-3 lg:columns-4 gap-3">
+    <div v-else class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
       <div
         v-for="f in filtered"
         :key="f.id"
-        class="break-inside-avoid mb-3 group relative rounded-xl overflow-hidden bg-surface border border-border cursor-pointer hover:border-ink/40 transition-colors"
+        class="group relative rounded-xl overflow-hidden bg-surface border border-border cursor-pointer hover:border-ink/40 transition-colors aspect-square"
         :class="selected?.id === f.id ? 'ring-2 ring-ink' : ''"
         @click="$emit('pick', f)"
       >
+        <!-- Image -->
         <img
           v-if="isImage(f.mimeType)"
           :src="f.b2Url"
           :alt="f.filename"
-          class="w-full object-cover block"
+          class="w-full h-full object-cover block"
           loading="lazy"
         />
-        <div v-else class="aspect-video flex items-center justify-center bg-surface">
-          <AdminIcon name="image" :size="32" class="text-muted" />
+
+        <!-- Video placeholder -->
+        <div v-else class="w-full h-full flex flex-col items-center justify-center gap-2 bg-neutral-900">
+          <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M5 3.5l8 4.5-8 4.5V3.5z" fill="white"/>
+            </svg>
+          </div>
+          <p class="text-white/50 text-[10px] uppercase tracking-wider">Video</p>
         </div>
 
         <!-- Hover overlay -->
         <div class="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-2.5">
           <p class="text-white text-xs font-medium truncate leading-tight">{{ f.filename }}</p>
           <p class="text-white/60 text-xs">{{ formatSize(f.size) }}</p>
-          <button
-            type="button"
-            class="absolute top-2 right-2 w-7 h-7 rounded-lg bg-red-500 text-white flex items-center justify-center hover:bg-red-600 transition-colors"
-            @click.stop="confirmDelete(f)"
-          >
-            <AdminIcon name="trash" :size="13" />
-          </button>
+          <div class="absolute top-2 right-2 flex gap-1">
+            <button
+              type="button"
+              class="w-7 h-7 rounded-lg bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition-colors"
+              title="Preview"
+              @click.stop="openPreview(f)"
+            >
+              <AdminIcon name="eye" :size="13" />
+            </button>
+            <button
+              type="button"
+              class="w-7 h-7 rounded-lg bg-red-500 hover:bg-red-600 text-white flex items-center justify-center transition-colors"
+              title="Delete"
+              @click.stop="confirmDelete(f)"
+            >
+              <AdminIcon name="trash" :size="13" />
+            </button>
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- Lightbox -->
+    <Teleport to="body">
+      <Transition name="lightbox">
+        <div
+          v-if="previewFile"
+          class="fixed inset-0 z-[200] flex items-center justify-center bg-black/90"
+          @click.self="closePreview"
+        >
+          <!-- Close -->
+          <button
+            type="button"
+            class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+            @click="closePreview"
+          >
+            <AdminIcon name="x" :size="18" />
+          </button>
+
+          <!-- Content -->
+          <div class="max-w-5xl max-h-[88vh] w-full mx-6 flex flex-col items-center gap-4">
+            <img
+              v-if="isImage(previewFile.mimeType)"
+              :src="previewFile.b2Url"
+              :alt="previewFile.filename"
+              class="max-h-[80vh] max-w-full object-contain rounded-xl shadow-2xl"
+            />
+            <video
+              v-else
+              :src="previewFile.b2Url"
+              controls
+              autoplay
+              class="max-h-[80vh] max-w-full rounded-xl shadow-2xl bg-black"
+            />
+            <!-- Info bar -->
+            <div class="flex items-center gap-4 text-white/60 text-xs">
+              <span class="text-white font-medium">{{ previewFile.filename }}</span>
+              <span>{{ formatSize(previewFile.size) }}</span>
+              <a :href="previewFile.b2Url" target="_blank" class="hover:text-white transition-colors underline underline-offset-2">Open original</a>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
 
     <!-- Delete modal -->
     <AdminModal v-model="deleteModalOpen" title="Delete file" size="sm">
@@ -249,6 +311,11 @@ function uploadWithProgress(url: string, item: QueueItem): Promise<void> {
   })
 }
 
+// Preview
+const previewFile = ref<MediaFile | null>(null)
+function openPreview(f: MediaFile) { previewFile.value = f }
+function closePreview() { previewFile.value = null }
+
 // Delete
 const deleteModalOpen = ref(false)
 const deleteTarget    = ref<MediaFile | null>(null)
@@ -272,3 +339,9 @@ async function doDelete() {
   }
 }
 </script>
+
+<style scoped>
+.lightbox-enter-active { transition: opacity 0.2s ease; }
+.lightbox-leave-active { transition: opacity 0.15s ease; }
+.lightbox-enter-from, .lightbox-leave-to { opacity: 0; }
+</style>

@@ -21,6 +21,7 @@ export default defineEventHandler(async (event) => {
       material:        furnitureProducts.material,
       categoryId:      furnitureProducts.categoryId,
       categoryName:    categories.name,
+      mainImage:       furnitureProducts.mainImage,
     })
     .from(furnitureProducts)
     .leftJoin(categories, eq(furnitureProducts.categoryId, categories.id))

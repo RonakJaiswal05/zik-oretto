@@ -1,13 +1,21 @@
 <template>
   <section class="w-full bg-white py-5 px-4 md:px-[27px] flex flex-col" style="min-height:100svh;">
     <div class="flex flex-col md:flex-row gap-4 flex-1 min-h-0">
-      <NuxtLink v-for="card in cards" :key="card.id" to="/furniture-collections"
+      <NuxtLink
+        v-for="card in cards"
+        :key="card.type"
+        :to="card.href || `/${card.type}-collections`"
         class="relative overflow-hidden group cursor-pointer rounded-xl flex-1"
         style="min-height:280px;"
       >
-        <NuxtImg :src="card.image" :alt="card.heading" loading="lazy"
-          sizes="sm:100vw md:50vw" width="700" height="960"
-          class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <NuxtImg
+          :src="card.image"
+          :alt="(card.headingPlain ?? '') + ' ' + (card.headingItalic ?? '')"
+          loading="lazy"
+          sizes="sm:100vw md:50vw"
+          width="700" height="960"
+          class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
         <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
         <div class="absolute inset-0 flex flex-col justify-end p-6 md:p-9">
           <h3 v-rise class="text-white mb-3 md:mb-4" style="font-size:clamp(32px,3.2vw,48px);line-height:1.08;letter-spacing:-0.03em;">
@@ -27,22 +35,23 @@
 </template>
 
 <script setup lang="ts">
-const cards = [
-  {
-    id: 1,
-    headingPlain: 'Effortless',
-    headingItalic: 'Dressing',
-    body: 'Refined garments with precise tailoring and quiet presence. Designed to move naturally, eliminating excess, so every choice feels instinctive and complete.',
-    cta: 'Explore Clothing',
-    image: '/Image3.webp',
-  },
-  {
-    id: 2,
-    headingPlain: 'Effortless',
-    headingItalic: 'Spaces',
-    body: 'Furniture defined by balance and restraint. Each piece brings clarity and calm, creating spaces that feel resolved, intentional, and naturally complete.',
-    cta: 'Explore Furniture',
-    image: '/Image4.webp',
-  },
-]
+interface Card {
+  type:          string
+  image:         string | null
+  headingPlain:  string | null
+  headingItalic: string | null
+  body:          string | null
+  cta:           string | null
+  href:          string | null
+}
+
+const { data } = await useAsyncData<{ clothing: Card; furniture: Card }>(
+  'homepage-editorial-cards',
+  () => $fetch('/api/pages/editorial-cards'),
+)
+
+const cards = computed<Card[]>(() => {
+  if (!data.value) return []
+  return [data.value.clothing, data.value.furniture].filter(Boolean)
+})
 </script>

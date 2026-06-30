@@ -187,9 +187,10 @@ interface Category {
   createdAt: string
 }
 
+const headers = useRequestHeaders(['cookie'])
 const { data: allCategories, pending, refresh } = await useAsyncData<Category[]>(
   'categories',
-  () => $fetch('/api/admin/categories'),
+  () => $fetch('/api/admin/categories', { headers }),
   { default: () => [] }
 )
 

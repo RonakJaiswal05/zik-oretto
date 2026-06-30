@@ -13,13 +13,13 @@
         variant="secondary"
         size="sm"
         icon-left="external"
-        :href="`https://oretto.testingmcs.com/furniture-detail/${product.slug}`"
+        :href="`${useRuntimeConfig().public.storeUrl}/furniture-detail/${product.slug}`"
         target="_blank"
       >Preview</AdminButton>
       <AdminButton icon-left="check" :loading="saving" @click="save">Save changes</AdminButton>
     </template>
 
-    <div v-if="pending" class="space-y-4">
+    <div v-if="pending && !product" class="space-y-4">
       <div v-for="i in 3" :key="i" class="h-16 bg-neutral-100 rounded-xl animate-pulse" />
     </div>
     <div v-else-if="!product" class="py-20 text-center">
@@ -37,9 +37,10 @@ definePageMeta({ middleware: 'auth' })
 const route  = useRoute()
 const { success, error: toastError } = useToast()
 
+const headers = useRequestHeaders(['cookie'])
 const { data: product, pending } = await useAsyncData(
   `furniture-${route.params.id}`,
-  () => $fetch(`/api/admin/furniture/${route.params.id}`)
+  () => $fetch(`/api/admin/furniture/${route.params.id}`, { headers })
 )
 
 const formRef = ref<{ getData: () => Record<string, any> } | null>(null)

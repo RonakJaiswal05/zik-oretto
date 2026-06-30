@@ -37,20 +37,25 @@
     <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-transparent pointer-events-none" />
     <div class="absolute bottom-0 left-0 right-0 h-2/3 bg-gradient-to-t from-black/55 to-transparent pointer-events-none" />
 
-    <!-- Copy — bottom left -->
-    <div class="absolute bottom-20 md:bottom-16 left-5 md:left-[27px] right-5 md:right-auto max-w-lg">
-      <p class="label-xs text-white/60 mb-4 md:mb-5">New Collection — Spring 2026</p>
-      <h1 v-rise class="text-white mb-6 md:mb-7" style="font-size:52px;line-height:1.08;letter-spacing:-0.04em;">
-        <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;display:block;">Quiet luxury,</span>
-        <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">enduring form.</span>
-      </h1>
-      <NuxtLink to="/furniture-collections" class="cta-pill-dark">
-        Explore Collection
-        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" style="flex-shrink:0;">
-          <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </NuxtLink>
-    </div>
+    <!-- Copy — bottom left (per-slide, keyed transition) -->
+    <Transition name="copy-fade" mode="out-in">
+      <div
+        :key="current"
+        class="absolute bottom-20 md:bottom-16 left-5 md:left-[27px] right-5 md:right-auto max-w-lg"
+      >
+        <p v-if="currentSlide.label" class="label-xs text-white/60 mb-4 md:mb-5">{{ currentSlide.label }}</p>
+        <h1 class="text-white mb-6 md:mb-7" style="font-size:52px;line-height:1.08;letter-spacing:-0.04em;">
+          <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;display:block;">{{ currentSlide.headingMain || 'Quiet luxury,' }}</span>
+          <span v-if="currentSlide.headingItalic" style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">{{ currentSlide.headingItalic }}</span>
+        </h1>
+        <NuxtLink v-if="currentSlide.ctaMenu" :to="slideHref(currentSlide)" class="cta-pill-dark">
+          {{ currentSlide.ctaText || 'Explore Collection' }}
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" style="flex-shrink:0;">
+            <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </NuxtLink>
+      </div>
+    </Transition>
 
     <!-- Slide counter — bottom right -->
     <div class="absolute bottom-10 right-8 text-white/40 select-none" style="font-family:'Instrument Sans',sans-serif;font-size:11px;letter-spacing:0.12em;">
@@ -93,10 +98,35 @@
 </template>
 
 <script setup lang="ts">
-const slides = [
-  { type: 'video', src: '/Sofa.mp4', webmSrc: '/Sofa.webm', poster: '/Sofa-poster.webp' },
-  { type: 'image', src: '/hero-slide-2.webp', alt: 'Oretto hero' },
-]
+interface Slide {
+  type:           string
+  src:            string
+  webmSrc?:       string
+  poster?:        string
+  alt?:           string
+  label?:         string
+  headingMain?:   string
+  headingItalic?: string
+  ctaText?:       string
+  ctaMenu?:       string
+  ctaCategory?:   string
+}
+
+const { data: hero } = await useAsyncData<{ slides: Slide[] }>('homepage-hero', () => $fetch('/api/pages/hero'))
+
+const slides = computed<Slide[]>(() => hero.value?.slides?.length ? hero.value.slides : [
+  { type: 'video', src: '/Sofa.mp4', webmSrc: '/Sofa.webm', poster: '/Sofa-poster.webp',
+    label: 'New Collection — Spring 2026', headingMain: 'Quiet luxury,', headingItalic: 'enduring form.',
+    ctaText: 'Explore Collection', ctaMenu: 'furniture', ctaCategory: '' },
+  { type: 'image', src: '/hero-slide-2.webp', alt: 'Oretto hero',
+    headingMain: 'Worn with', headingItalic: 'intention.', ctaText: 'Shop Clothing', ctaMenu: 'clothing', ctaCategory: '' },
+])
+
+function slideHref(slide: Slide) {
+  if (!slide.ctaMenu) return '/'
+  const base = `/${slide.ctaMenu}-collections`
+  return slide.ctaCategory ? `${base}?category=${slide.ctaCategory}` : base
+}
 
 const sectionEl   = ref<HTMLElement | null>(null)
 const current     = ref(0)
@@ -105,10 +135,12 @@ const cursorY     = ref(0)
 const cursorSide  = ref<'left' | 'right'>('right')
 const cursorVisible = ref(false)
 
+const currentSlide = computed(() => slides.value[current.value] ?? slides.value[0])
+
 function pad(n: number) { return String(n).padStart(2, '0') }
 
-function next() { current.value = (current.value + 1) % slides.length }
-function prev() { current.value = (current.value - 1 + slides.length) % slides.length }
+function next() { current.value = (current.value + 1) % slides.value.length }
+function prev() { current.value = (current.value - 1 + slides.value.length) % slides.value.length }
 
 function onMouseMove(e: MouseEvent) {
   cursorX.value = e.clientX
@@ -196,6 +228,10 @@ function onClick() {
   0%, 100% { opacity: 0.2; transform: translateY(0); }
   50%       { opacity: 1;   transform: translateY(3px); }
 }
+.copy-fade-enter-active,
+.copy-fade-leave-active { transition: opacity 0.6s ease, transform 0.6s ease; }
+.copy-fade-enter-from   { opacity: 0; transform: translateY(10px); }
+.copy-fade-leave-to     { opacity: 0; transform: translateY(-6px); }
 </style>
 
 <!-- Global: cursor lives outside scoped component -->

@@ -51,6 +51,7 @@
         <thead>
           <tr class="border-b border-border">
             <th class="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted">Product</th>
+            <th class="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted">Status</th>
             <th class="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted hidden md:table-cell">Category</th>
             <th class="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted hidden lg:table-cell">Updated</th>
             <th class="w-24" />
@@ -59,15 +60,15 @@
         <tbody class="divide-y divide-border">
           <tr v-for="p in rows" :key="p.id" class="group hover:bg-surface transition-colors">
             <td class="px-4 py-3.5">
-              <div class="flex items-center gap-3">
-                <AdminBadge :variant="p.status === 'published' ? 'published' : 'draft'">
-                  {{ p.status }}
-                </AdminBadge>
-                <div class="min-w-0">
-                  <p class="font-medium text-ink truncate">{{ p.name }}</p>
-                  <p v-if="p.collectionLabel" class="text-xs text-muted truncate">{{ p.collectionLabel }}</p>
-                </div>
+              <div class="min-w-0">
+                <p class="font-medium text-ink truncate">{{ p.name }}</p>
+                <p v-if="p.collectionLabel" class="text-xs text-muted truncate">{{ p.collectionLabel }}</p>
               </div>
+            </td>
+            <td class="px-4 py-3.5">
+              <AdminBadge :variant="p.status === 'published' ? 'published' : 'draft'">
+                {{ p.status }}
+              </AdminBadge>
             </td>
             <td class="px-4 py-3.5 text-muted hidden md:table-cell">
               {{ p.categoryName ?? '—' }}
@@ -124,9 +125,10 @@ const params = computed(() => ({
   status:  statusFilter.value === 'all' ? undefined : statusFilter.value,
 }))
 
+const headers = useRequestHeaders(['cookie'])
 const { data, pending, refresh } = await useAsyncData<Row[]>(
   'clothing-list',
-  () => $fetch('/api/admin/clothing', { params: params.value }),
+  () => $fetch('/api/admin/clothing', { params: params.value, headers }),
   { default: () => [], watch: [params] }
 )
 

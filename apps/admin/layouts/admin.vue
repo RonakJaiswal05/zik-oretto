@@ -27,6 +27,9 @@
     <!-- Toast notifications -->
     <AdminToast />
 
+    <!-- Confirm modal -->
+    <AdminConfirmModal />
+
   </div>
 </template>
 

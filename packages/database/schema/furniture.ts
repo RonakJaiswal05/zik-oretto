@@ -15,6 +15,7 @@ export const furnitureProducts = sqliteTable('furniture_products', {
   weight:           text('weight').notNull().default(''),
   finish:           text('finish').notNull().default(''),
   heroImage:        text('hero_image'),
+  heroVideo:        text('hero_video'),
   mainImage:        text('main_image'),
   photoGallery:     text('photo_gallery').notNull().default('[]'),
   materialGallery:  text('material_gallery').notNull().default('[]'),

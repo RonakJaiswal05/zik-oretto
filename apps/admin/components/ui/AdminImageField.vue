@@ -4,7 +4,6 @@
       <AdminInput
         :model-value="modelValue"
         :label="label"
-        :hint="hint"
         placeholder="https://…"
         icon-left="image"
         class="flex-1"
@@ -19,6 +18,7 @@
         Library
       </button>
     </div>
+    <p v-if="hint" class="text-xs text-muted">{{ hint }}</p>
 
     <div v-if="modelValue" class="relative rounded-xl overflow-hidden bg-surface border border-border h-40">
       <img

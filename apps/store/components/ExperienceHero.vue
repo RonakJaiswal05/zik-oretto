@@ -9,11 +9,11 @@
     >
       <p class="label-xs text-oretto-ink/35 mb-5">{ Experience }</p>
       <h1 style="font-weight:400;letter-spacing:-0.045em;line-height:1.06;color:#111;font-size:clamp(38px,4.5vw,62px);margin-bottom:18px;">
-        <span style="font-family:'Instrument Sans',sans-serif;">Design felt, </span>
-        <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;">not just seen.</em>
+        <span style="font-family:'Instrument Sans',sans-serif;">{{ page?.headingMain ?? 'Design felt, ' }}</span>
+        <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;">{{ page?.headingItalic ?? 'not just seen.' }}</em>
       </h1>
       <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:rgba(17,17,17,0.42);letter-spacing:-0.01em;line-height:1.75;max-width:440px;">
-        Step inside the world of Oretto. Every space, session, and material is an invitation to feel what good design actually means.
+        {{ page?.description ?? 'Step inside the world of Oretto. Every space, session, and material is an invitation to feel what good design actually means.' }}
       </p>
     </div>
 
@@ -65,14 +65,15 @@
 const sectionEl = ref<HTMLElement | null>(null)
 const visible   = ref(false)
 
-const items = [
-  { id: 1, slug: 'the-showroom-tour',        image: '/Image1.webp',  category: 'In-Store',         title: 'The Showroom Tour',        height: '340px' },
-  { id: 2, slug: 'private-design-session',   image: '/Image4.webp',  category: 'Consultation',     title: 'Private Design Session',   height: '340px' },
-  { id: 3, slug: 'the-material-library',     image: '/Image9.webp',  category: 'Materials',        title: 'The Material Library',     height: '340px' },
-  { id: 4, slug: 'commission-a-piece',       image: '/Image8.webp',  category: 'Bespoke',          title: 'Commission a Piece',       height: '340px' },
-  { id: 5, slug: 'seasonal-preview-evening', image: '/Image11.webp', category: 'Collections',      title: 'Seasonal Preview Evening', height: '340px' },
-  { id: 6, slug: 'the-makers-studio',        image: '/Image5.webp',  category: 'Behind the Craft', title: "The Maker's Studio",       height: '340px' },
-]
+interface PageData   { headingMain: string | null; headingItalic: string | null; description: string | null }
+interface ExpItem    { id: number; slug: string; image: string; category: string; title: string }
+
+const [{ data: page }, { data: list }] = await Promise.all([
+  useAsyncData<PageData>('experience-page', () => $fetch('/api/pages/experience')),
+  useAsyncData<ExpItem[]>('experiences-list', () => $fetch('/api/experiences')),
+])
+
+const items = computed(() => list.value ?? [])
 
 onMounted(() => {
   const obs = new IntersectionObserver(

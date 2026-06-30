@@ -37,6 +37,8 @@ import {
   InformationCircleIcon,
   Layers01Icon,
   Link01Icon,
+  Video01Icon,
+  Compass01Icon,
 } from 'hugeicons-vue'
 
 export type IconName =
@@ -45,7 +47,7 @@ export type IconName =
   | 'plus' | 'edit' | 'trash' | 'eye' | 'search' | 'x' | 'check'
   | 'upload' | 'grid' | 'list' | 'filter' | 'user' | 'package'
   | 'arrow-right' | 'image-upload' | 'drag' | 'spinner' | 'external'
-  | 'copy' | 'alert' | 'info' | 'layers' | 'link'
+  | 'copy' | 'alert' | 'info' | 'layers' | 'link' | 'video' | 'experience'
 
 withDefaults(defineProps<{ name: IconName; size?: number }>(), { size: 20 })
 
@@ -84,5 +86,7 @@ const iconMap: Record<IconName, unknown> = {
   'info':          InformationCircleIcon,
   'layers':        Layers01Icon,
   'link':          Link01Icon,
+  'video':         Video01Icon,
+  'experience':    Compass01Icon,
 }
 </script>

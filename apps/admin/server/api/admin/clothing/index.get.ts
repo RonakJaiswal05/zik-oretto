@@ -20,6 +20,7 @@ export default defineEventHandler(async (event) => {
       updatedAt:       clothingProducts.updatedAt,
       categoryId:      clothingProducts.categoryId,
       categoryName:    categories.name,
+      mainImage:       clothingProducts.mainImage,
     })
     .from(clothingProducts)
     .leftJoin(categories, eq(clothingProducts.categoryId, categories.id))

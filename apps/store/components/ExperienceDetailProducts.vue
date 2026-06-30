@@ -56,12 +56,10 @@
 </template>
 
 <script setup lang="ts">
-import { useExperienceData } from '~/composables/useExperienceData'
-
 const props = defineProps<{ currentSlug: string }>()
 
-const { getOthers } = useExperienceData()
-const others = computed(() => getOthers(props.currentSlug))
+const { data: allExperiences } = await useAsyncData<any[]>('experiences-list', () => $fetch('/api/experiences'))
+const others = computed(() => (allExperiences.value ?? []).filter((e: any) => e.slug !== props.currentSlug))
 
 const sectionEl = ref<HTMLElement | null>(null)
 const trackEl   = ref<HTMLElement | null>(null)

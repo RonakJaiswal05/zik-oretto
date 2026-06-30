@@ -31,6 +31,7 @@ export default defineEventHandler(async (event) => {
       weight:           str(b.weight),
       finish:           str(b.finish),
       heroImage:        nullable(b.heroImage),
+      heroVideo:        nullable(b.heroVideo),
       mainImage:        nullable(b.mainImage),
       photoGallery:     json(b.photoGallery),
       materialGallery:  json(b.materialGallery),

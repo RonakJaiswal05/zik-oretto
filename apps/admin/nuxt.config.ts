@@ -16,6 +16,9 @@ export default defineNuxtConfig({
     b2Bucket: process.env.B2_BUCKET ?? 'oretto-media',
     b2Endpoint: process.env.B2_ENDPOINT ?? '',
     b2Cdn: process.env.B2_CDN ?? '',
+    public: {
+      storeUrl: process.env.STORE_URL ?? 'https://oretto.testingmcs.com',
+    },
   },
 
   app: {

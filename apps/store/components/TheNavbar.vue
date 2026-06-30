@@ -119,39 +119,23 @@
 
             <!-- Columns -->
             <div class="m-cols">
-              <div class="m-col">
-                <p class="m-col-head">Men</p>
+              <div v-for="section in clothingNav?.sections" :key="section.label" class="m-col">
+                <p class="m-col-head">{{ section.label }}</p>
                 <ul class="m-links">
-                  <li v-for="l in ['New Arrivals','Jackets','Knitwear','Trousers','Accessories']" :key="l">
-                    <a href="#" @click="closeMenu">{{ l }}</a>
-                  </li>
-                </ul>
-              </div>
-              <div class="m-col">
-                <p class="m-col-head">Women</p>
-                <ul class="m-links">
-                  <li v-for="l in ['New Arrivals','Dresses','Knitwear','Outerwear','Accessories']" :key="l">
-                    <a href="#" @click="closeMenu">{{ l }}</a>
-                  </li>
-                </ul>
-              </div>
-              <div class="m-col">
-                <p class="m-col-head">Collections</p>
-                <ul class="m-links">
-                  <li v-for="l in ['Spring / Summer','Resort','Capsule Edit','Archive']" :key="l">
-                    <a href="#" @click="closeMenu">{{ l }}</a>
+                  <li v-for="item in section.items" :key="item.label">
+                    <NuxtLink :to="item.href || '#'" @click="closeMenu">{{ item.label }}</NuxtLink>
                   </li>
                 </ul>
               </div>
             </div>
 
             <!-- Feature image -->
-            <NuxtLink to="/clothing-collections" class="m-feature group" @click="closeMenu">
-              <NuxtImg src="/Image1.webp" alt="The Spring Edit" loading="lazy"
+            <NuxtLink v-if="clothingNav?.featuredImage" :to="clothingNav.featuredHref || '/clothing-collections'" class="m-feature group" @click="closeMenu">
+              <NuxtImg :src="clothingNav.featuredImage" :alt="clothingNav.featuredTitle || ''" loading="lazy"
                 class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"/>
               <div class="m-feature-overlay">
-                <p class="m-feature-tag">New Season</p>
-                <p class="m-feature-title">The Spring Edit</p>
+                <p v-if="clothingNav.featuredTag" class="m-feature-tag">{{ clothingNav.featuredTag }}</p>
+                <p v-if="clothingNav.featuredTitle" class="m-feature-title">{{ clothingNav.featuredTitle }}</p>
               </div>
             </NuxtLink>
 
@@ -183,39 +167,23 @@
 
             <!-- Columns -->
             <div class="m-cols">
-              <div class="m-col">
-                <p class="m-col-head">Indoor</p>
+              <div v-for="section in furnitureNav?.sections" :key="section.label" class="m-col">
+                <p class="m-col-head">{{ section.label }}</p>
                 <ul class="m-links">
-                  <li v-for="l in ['Sofas','Dining Tables','Lounge Chairs','Shelving','Beds']" :key="l">
-                    <a href="#" @click="closeMenu">{{ l }}</a>
-                  </li>
-                </ul>
-              </div>
-              <div class="m-col">
-                <p class="m-col-head">Outdoor</p>
-                <ul class="m-links">
-                  <li v-for="l in ['Garden Chairs','Terrace Tables','Daybeds','Planters']" :key="l">
-                    <a href="#" @click="closeMenu">{{ l }}</a>
-                  </li>
-                </ul>
-              </div>
-              <div class="m-col">
-                <p class="m-col-head">Objects</p>
-                <ul class="m-links">
-                  <li v-for="l in ['Vases','Lighting','Textiles','Wall Art']" :key="l">
-                    <a href="#" @click="closeMenu">{{ l }}</a>
+                  <li v-for="item in section.items" :key="item.label">
+                    <NuxtLink :to="item.href || '#'" @click="closeMenu">{{ item.label }}</NuxtLink>
                   </li>
                 </ul>
               </div>
             </div>
 
             <!-- Feature image -->
-            <NuxtLink to="/furniture-detail" class="m-feature group" @click="closeMenu">
-              <NuxtImg src="/Image11.webp" alt="The Arc Collection" loading="lazy"
+            <NuxtLink v-if="furnitureNav?.featuredImage" :to="furnitureNav.featuredHref || '/furniture-collections'" class="m-feature group" @click="closeMenu">
+              <NuxtImg :src="furnitureNav.featuredImage" :alt="furnitureNav.featuredTitle || ''" loading="lazy"
                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"/>
               <div class="m-feature-overlay">
-                <p class="m-feature-tag">New Arrival</p>
-                <p class="m-feature-title">The Arc Collection</p>
+                <p v-if="furnitureNav.featuredTag" class="m-feature-tag">{{ furnitureNav.featuredTag }}</p>
+                <p v-if="furnitureNav.featuredTitle" class="m-feature-title">{{ furnitureNav.featuredTitle }}</p>
               </div>
             </NuxtLink>
 
@@ -253,6 +221,21 @@ const leftNav = [
   { label: 'Experience', href: '/experience', mega: null        },
   { label: 'About',      href: '/about',      mega: null        },
 ]
+
+interface NavItem    { label: string; href: string }
+interface NavSection { label: string; items: NavItem[] }
+interface NavMenu {
+  sections:      NavSection[]
+  featuredImage: string | null
+  featuredTag:   string | null
+  featuredTitle: string | null
+  featuredHref:  string | null
+}
+
+const [{ data: clothingNav }, { data: furnitureNav }] = await Promise.all([
+  useAsyncData<NavMenu>('nav-clothing',  () => $fetch('/api/nav/clothing')),
+  useAsyncData<NavMenu>('nav-furniture', () => $fetch('/api/nav/furniture')),
+])
 
 const scrolled    = ref(false)
 const mobileOpen  = ref(false)

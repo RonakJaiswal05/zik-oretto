@@ -37,17 +37,18 @@
         :key="i"
         class="hotspot-anchor"
         :style="{ left: spot.x, top: spot.y }"
+        @mouseenter="activeSpot = i"
+        @mouseleave="activeSpot = null"
       >
-        <!-- Dot button -->
-        <button
+        <!-- Dot -->
+        <div
           class="hotspot-btn"
           :class="{ active: activeSpot === i }"
-          :aria-label="`View ${spot.product.name}`"
-          @click.stop="activeSpot = activeSpot === i ? null : i"
+          :aria-label="`View ${spot.product?.name}`"
         >
           <span class="pulse" />
           <span class="dot" />
-        </button>
+        </div>
 
         <!-- Floating product card -->
         <Transition name="card">
@@ -55,18 +56,12 @@
             v-if="activeSpot === i"
             class="hotspot-card"
             :class="parseFloat(spot.x) > 58 ? 'card-left' : 'card-right'"
-            @click.stop
           >
-            <button class="card-close" aria-label="Close" @click.stop="activeSpot = null">
-              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                <path d="M1 1l8 8M9 1l-8 8" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>
-              </svg>
-            </button>
             <div class="card-img-wrap">
-              <NuxtImg :src="spot.product.image" :alt="spot.product.name" loading="lazy" class="w-full h-full object-cover" />
+              <NuxtImg :src="spot.product?.image" :alt="spot.product?.name" loading="lazy" class="w-full h-full object-cover" />
             </div>
             <div class="card-body">
-              <p class="card-name">{{ spot.product.name }}</p>
+              <p class="card-name">{{ spot.product?.name }}</p>
               <a href="/contact" class="card-enquire">Enquire about this product →</a>
             </div>
           </div>

@@ -128,7 +128,8 @@
 <script setup lang="ts">
 definePageMeta({ middleware: 'auth' })
 
-const { data: stats, pending } = await useAsyncData('admin-stats', () => $fetch<any>('/api/admin/stats'))
+const headers = useRequestHeaders(['cookie'])
+const { data: stats, pending } = await useAsyncData('admin-stats', () => $fetch<any>('/api/admin/stats', { headers }))
 
 function timeAgo(dateStr: string | null) {
   if (!dateStr) return ''

@@ -55,6 +55,12 @@
     <!-- TAB: Images -->
     <div v-show="activeTab === 'images'" class="space-y-6">
       <AdminImageField v-model="form.heroImage" label="Hero image" hint="Full-screen hero — use a tall portrait image (recommended: 1440×900px)" />
+      <AdminVideoField
+        v-model="form.heroVideo"
+        label="Hero video URL"
+        hint="Autoplays muted as background on the detail page. Hero image is used as poster while video loads."
+        :poster="form.heroImage || undefined"
+      />
       <AdminImageField v-model="form.mainImage" label="Main product image" hint="Shown beside the product description (recommended: 800×1000px)" />
     </div>
 
@@ -204,6 +210,7 @@ const form = reactive({
   origin:           '',
   colours:          [] as { name: string; hex: string }[],
   heroImage:        '',
+  heroVideo:        '',
   mainImage:        '',
   photoGallery:     [{ src: '', label: '' }, { src: '', label: '' }, { src: '', label: '' }] as { src: string; label: string }[],
   materialGallery:  Array.from({ length: 5 }, () => ({ src: '', title: '', desc: '' })) as { src: string; title: string; desc: string }[],
@@ -235,6 +242,7 @@ watch(() => props.initialData, (d) => {
     origin:           d.origin          ?? '',
     colours:          Array.isArray(d.colours) ? d.colours : [],
     heroImage:        d.heroImage        ?? '',
+    heroVideo:        d.heroVideo        ?? '',
     mainImage:        d.mainImage        ?? '',
     photoGallery:     d.photoGallery?.length
       ? d.photoGallery
@@ -281,6 +289,7 @@ function getData() {
     origin:           form.origin.trim(),
     colours:          form.colours.filter(c => c.name || c.hex),
     heroImage:        form.heroImage.trim() || null,
+    heroVideo:        form.heroVideo.trim() || null,
     mainImage:        form.mainImage.trim() || null,
     photoGallery:     form.photoGallery,
     materialGallery:  form.materialGallery,

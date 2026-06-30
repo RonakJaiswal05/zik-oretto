@@ -39,8 +39,8 @@ const props = withDefaults(defineProps<{
 })
 
 const sizeClass = computed(() => ({
-  xs: 'h-7 px-2.5 text-xs rounded-md',
-  sm: 'h-8 px-3 text-sm rounded-lg',
+  xs: 'h-7 px-2.5 text-xs rounded-lg',
+  sm: 'h-8 px-3 text-xs rounded-lg',
   md: 'h-9 px-4 text-sm rounded-lg',
   lg: 'h-10 px-5 text-sm rounded-lg',
 })[props.size])

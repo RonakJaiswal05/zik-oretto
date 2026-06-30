@@ -14,6 +14,7 @@ export const clothingProducts = sqliteTable('clothing_products', {
   origin:           text('origin').notNull().default(''),
   colours:          text('colours').notNull().default('[]'),         // JSON: ColourSwatch[]
   heroImage:        text('hero_image'),
+  heroVideo:        text('hero_video'),
   mainImage:        text('main_image'),
   photoGallery:     text('photo_gallery').notNull().default('[]'),   // JSON: GalleryImage[]
   materialGallery:  text('material_gallery').notNull().default('[]'),// JSON: MaterialCard[]
