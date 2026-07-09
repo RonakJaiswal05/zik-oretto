@@ -64,7 +64,7 @@ async function login() {
       method: 'POST',
       body: { email: email.value, password: password.value },
     })
-    await navigateTo('/admin')
+    window.location.href = '/admin'
   } catch (e: any) {
     error.value = e?.data?.message ?? 'Invalid credentials'
   } finally {
