@@ -6,6 +6,6 @@ export default defineEventHandler(async (event) => {
   if (!['clothing', 'furniture'].includes(type!)) throw createError({ statusCode: 400, message: 'Invalid type' })
   const db  = getDb()
   const row = db.select().from(collectionPanels).where(eq(collectionPanels.type, type!)).get()
-  if (!row) throw createError({ statusCode: 404, message: 'Not found' })
+  if (!row) return { type, image: null, headingMain: null, headingItalic: null, buttonLabel: null, href: null }
   return row
 })

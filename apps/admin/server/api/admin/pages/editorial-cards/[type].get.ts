@@ -5,6 +5,6 @@ export default defineEventHandler(async (event) => {
   const type = getRouterParam(event, 'type')!
   const db   = getDb()
   const row  = db.select().from(editorialCards).where(eq(editorialCards.type, type)).get()
-  if (!row) throw createError({ statusCode: 404, message: 'Not found' })
+  if (!row) return { type, image: null, headingPlain: null, headingItalic: null, body: null, cta: null, href: null }
   return row
 })
