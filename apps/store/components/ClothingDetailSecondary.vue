@@ -9,14 +9,12 @@
 
       <!-- LEFT — image -->
       <div class="sec-img">
-        <div style="position:relative;width:100%;height:100%;overflow:hidden;">
-          <NuxtImg
-            :src="editorialImage"
-            :alt="editorialHeading"
-            loading="lazy"
-            class="w-full h-full object-cover transition-all duration-700"
-          />
-        </div>
+        <NuxtImg
+          :src="editorialImage"
+          :alt="editorialHeading"
+          loading="lazy"
+          class="w-full h-full object-cover transition-all duration-700"
+        />
       </div>
 
       <!-- RIGHT — text -->
@@ -68,13 +66,11 @@ onMounted(() => {
 
 <style scoped>
 .secondary-grid { display: flex; flex-direction: column; gap: 48px; padding: 80px 20px; }
-@media (min-width: 768px) {
-  .secondary-grid { flex-direction: row; gap: 0; padding: 0 0 0 60px; height: 680px; }
-}
-.sec-img { width: 100%; height: 480px; }
+@media (min-width: 768px) { .secondary-grid { flex-direction: row; gap: 0; padding: 0 0 0 60px; align-items: center; } }
+.sec-img { width: 100%; aspect-ratio: 1200/680; overflow: hidden; border-radius: 4px; }
 .sec-text { width: 100%; padding: 20px 0; display: flex; flex-direction: column; justify-content: center; }
 @media (min-width: 768px) {
-  .sec-img { width: 54%; height: 100%; border-radius: 4px; flex-shrink: 0; }
+  .sec-img { width: 54%; flex-shrink: 0; }
   .sec-text { width: 46%; padding: 0 60px; display: flex; flex-direction: column; justify-content: flex-start; }
 }
 </style>

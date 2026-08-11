@@ -22,6 +22,7 @@ export default defineNuxtConfig({
   },
 
   app: {
+    buildAssetsDir: '/_admin_nuxt/',
     head: {
       title: 'Oretto Admin',
       meta: [

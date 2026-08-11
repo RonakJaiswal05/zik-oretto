@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionEl" class="w-full bg-white px-5 md:px-[60px]" style="padding-top:80px;padding-bottom:80px;">
+  <section v-if="specs.length" ref="sectionEl" class="w-full bg-white px-5 md:px-[60px]" style="padding-top:80px;padding-bottom:80px;">
 
     <div
       class="specs-grid"
@@ -48,15 +48,8 @@
 <script setup lang="ts">
 const product = inject<any>('clothingProduct', null)
 
-const defaultSpecs = [
-  { label: 'Fabric',       value: '100% Silk Chiffon — lightweight, breathable, with a natural luminous sheen.' },
-  { label: 'Fit',          value: 'Relaxed through the body with a fluid, effortless drape.' },
-  { label: 'Care',         value: 'Dry clean only. Store away from direct sunlight to preserve colour and drape.' },
-  { label: 'Construction', value: 'Hand-finished ruffled trim. Interior seams are French-seamed for clean finishing.' },
-  { label: 'Origin',       value: 'Handcrafted in Italy. Each piece made in limited runs.' },
-]
 const specs = computed(() =>
-  product?.specs?.length ? product.specs : defaultSpecs
+  (product?.specs ?? []).filter((s: any) => s.value?.trim())
 )
 
 const sectionEl = ref<HTMLElement | null>(null)

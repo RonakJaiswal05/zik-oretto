@@ -15,6 +15,27 @@
       "when": 1783598513284,
       "tag": "0001_ancient_havok",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1783935176583,
+      "tag": "0002_slim_yellowjacket",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1752537600000,
+      "tag": "0003_site_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1755129600000,
+      "tag": "0004_listing_images",
+      "breakpoints": true
     }
   ]
 }

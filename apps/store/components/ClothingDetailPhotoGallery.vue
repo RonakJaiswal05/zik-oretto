@@ -1,5 +1,5 @@
 <template>
-  <section class="w-full relative overflow-hidden" style="height:85vh;min-height:520px;">
+  <section class="w-full relative overflow-hidden" style="aspect-ratio:1400/900;max-height:90vh;min-height:360px;">
 
     <div class="absolute inset-0 w-full h-full">
       <NuxtImg
@@ -16,13 +16,14 @@
     <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(135deg,rgba(0,0,0,0.52) 0%,rgba(0,0,0,0.12) 45%,transparent 70%);"/>
 
     <div
+      v-if="product?.galleryHeading || product?.gallerySubheading"
       class="absolute left-5 md:left-[60px]"
       style="top:calc(var(--nav-h) + 20px);opacity:0;transform:translateY(12px);transition:opacity 0.9s ease 0.15s,transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.15s;"
       :style="visible ? {opacity:'1',transform:'translateY(0)'} : {}"
     >
       <h2 style="font-weight:400;color:#fff;letter-spacing:-0.04em;line-height:1.08;font-size:clamp(28px,3.2vw,48px);">
-        <span style="font-family:'Instrument Sans',sans-serif;display:block;">Every angle,</span>
-        <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">intentional.</em>
+        <span v-if="product?.galleryHeading" style="font-family:'Instrument Sans',sans-serif;display:block;">{{ product.galleryHeading }}</span>
+        <em v-if="product?.gallerySubheading" style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">{{ product.gallerySubheading }}</em>
       </h2>
     </div>
 

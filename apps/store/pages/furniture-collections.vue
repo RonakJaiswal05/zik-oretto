@@ -52,11 +52,20 @@
           class="product-card group"
         >
           <div class="card-img overflow-hidden">
+            <!-- Primary listing image -->
             <img
-              :src="p.mainImage || '/Image1.webp'"
+              :src="p.listingImage || p.mainImage || '/Image1.webp'"
               :alt="p.name"
               loading="lazy"
-              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+              class="card-img-primary w-full h-full object-cover transition-all duration-700 group-hover:opacity-0 group-hover:scale-[1.04]"
+            />
+            <!-- Lifestyle hover image (only rendered when available) -->
+            <img
+              v-if="p.listingLifestyleImage"
+              :src="p.listingLifestyleImage"
+              :alt="p.name"
+              loading="lazy"
+              class="card-img-hover absolute inset-0 w-full h-full object-cover opacity-0 scale-[1.04] transition-all duration-700 group-hover:opacity-100 group-hover:scale-100"
             />
           </div>
           <div class="pt-4">
@@ -114,4 +123,6 @@ const { data: products, pending } = await useAsyncData(
 @media (min-width: 1280px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
 .product-card { display: block; text-decoration: none; cursor: pointer; }
 .card-img { aspect-ratio: 4/5; position: relative; overflow: hidden; background: #f5f4f2; }
+.card-img-primary { position: relative; z-index: 1; }
+.card-img-hover   { position: absolute; inset: 0; z-index: 2; }
 </style>

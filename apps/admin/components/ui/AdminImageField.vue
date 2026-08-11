@@ -20,11 +20,11 @@
     </div>
     <p v-if="hint" class="text-xs text-muted">{{ hint }}</p>
 
-    <div v-if="modelValue" class="relative rounded-xl overflow-hidden bg-surface border border-border h-40">
+    <div v-if="modelValue" class="relative rounded-xl overflow-hidden bg-surface border border-border h-48 max-w-xs">
       <img
         :src="modelValue"
         :alt="label"
-        class="w-full h-full object-cover"
+        class="w-full h-full object-contain"
         @error="(e: Event) => ((e.target as HTMLImageElement).style.display = 'none')"
       />
       <button
