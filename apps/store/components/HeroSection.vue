@@ -19,6 +19,7 @@
         muted
         loop
         playsinline
+        preload="none"
         :poster="slide.poster"
         class="slide-media"
       >
@@ -29,6 +30,8 @@
         v-else
         :src="slide.src"
         :alt="slide.alt"
+        :fetchpriority="i === 0 ? 'high' : 'low'"
+        :loading="i === 0 ? 'eager' : 'lazy'"
         class="slide-media"
       />
     </div>

@@ -56,6 +56,8 @@
               :src="p.mainImage || '/Cloth 1.webp'"
               :alt="p.name"
               loading="lazy"
+              width="400"
+              height="500"
               class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
             />
           </div>

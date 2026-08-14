@@ -21,7 +21,12 @@ export default defineNuxtConfig({
     ],
     routeRules: {
       '/_nuxt/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
-      '/_ipx/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/_ipx/**':  { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/api/furniture':    { headers: { 'cache-control': 'public, s-maxage=60, stale-while-revalidate=300' } },
+      '/api/furniture/**': { headers: { 'cache-control': 'public, s-maxage=60, stale-while-revalidate=300' } },
+      '/api/clothing':     { headers: { 'cache-control': 'public, s-maxage=60, stale-while-revalidate=300' } },
+      '/api/clothing/**':  { headers: { 'cache-control': 'public, s-maxage=60, stale-while-revalidate=300' } },
+      '/api/categories':   { headers: { 'cache-control': 'public, s-maxage=300, stale-while-revalidate=600' } },
     }
   },
 
@@ -51,7 +56,9 @@ export default defineNuxtConfig({
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap'
+          href: 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap',
+          media: 'print',
+          onload: "this.media='all'"
         },
         {
           rel: 'stylesheet',
@@ -61,9 +68,8 @@ export default defineNuxtConfig({
         }
       ],
       noscript: [
-        {
-          innerHTML: '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">'
-        }
+        { innerHTML: '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap">' },
+        { innerHTML: '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">' }
       ]
     }
   }

@@ -57,6 +57,8 @@
               :src="p.listingImage || p.mainImage || '/Image1.webp'"
               :alt="p.name"
               loading="lazy"
+              width="400"
+              height="500"
               class="card-img-primary w-full h-full object-cover transition-all duration-700 group-hover:opacity-0 group-hover:scale-[1.04]"
             />
             <!-- Lifestyle hover image (only rendered when available) -->
@@ -65,6 +67,8 @@
               :src="p.listingLifestyleImage"
               :alt="p.name"
               loading="lazy"
+              width="400"
+              height="500"
               class="card-img-hover absolute inset-0 w-full h-full object-cover opacity-0 scale-[1.04] transition-all duration-700 group-hover:opacity-100 group-hover:scale-100"
             />
           </div>
