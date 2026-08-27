@@ -29,7 +29,7 @@
       <!-- LEFT — Form -->
       <div class="contact-left">
 
-        <form @submit.prevent class="contact-form">
+        <form @submit.prevent="submit" class="contact-form">
 
           <!-- Row 1: Type + Title -->
           <div class="field-row">
@@ -122,12 +122,19 @@
               <a href="#" style="text-decoration:underline;text-underline-offset:3px;">Privacy Policy</a>
               and <a href="#" style="text-decoration:underline;text-underline-offset:3px;">all related terms</a>.
             </p>
-            <button type="submit" class="cta-pill-dark" style="align-self:flex-start;">
-              Submit a Request
+            <button type="submit" class="cta-pill-dark" style="align-self:flex-start;" :disabled="sending">
+              {{ sending ? 'Sending…' : 'Submit a Request' }}
               <svg style="width:11px;height:11px;flex-shrink:0;" viewBox="0 0 12 12" fill="none">
                 <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </button>
+
+            <p v-if="status === 'success'" style="font-family:'Instrument Sans',sans-serif;font-size:12px;color:#2f7a3d;">
+              Thanks — your message has been sent. We'll be in touch shortly.
+            </p>
+            <p v-if="status === 'error'" style="font-family:'Instrument Sans',sans-serif;font-size:12px;color:#b3392c;">
+              {{ errorMessage }}
+            </p>
           </div>
 
         </form>
@@ -147,6 +154,23 @@
           <p class="channel-body">Our Customer Service is available Monday through Friday from 9AM to 6PM.</p>
           <a href="https://wa.me/15551234567" target="_blank" class="cta-pill-dark">
             Send Us a Message
+          </a>
+        </div>
+
+        <div class="channel-divider" />
+
+        <!-- Email -->
+        <div class="channel">
+          <div class="channel-head">
+            <svg style="width:14px;height:14px;flex-shrink:0;opacity:0.45;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <path d="M22 6l-10 7L2 6"/>
+            </svg>
+            <p class="label-xs text-oretto-ink/40">Email</p>
+          </div>
+          <p class="channel-body">Prefer to write to us directly? We typically respond within one business day.</p>
+          <a href="mailto:hello@oretto.com" class="cta-pill border border-oretto-ink/20 text-oretto-dark hover:bg-oretto-dark hover:text-white transition-all duration-200 inline-flex">
+            hello@oretto.com
           </a>
         </div>
 
@@ -191,6 +215,29 @@ const form = reactive({
   type: '', title: '', firstName: '', lastName: '',
   email: '', phone: '', language: 'English', message: '',
 })
+
+const sending      = ref(false)
+const status       = ref<'idle' | 'success' | 'error'>('idle')
+const errorMessage = ref('')
+
+async function submit() {
+  if (sending.value) return
+  sending.value = true
+  status.value = 'idle'
+  try {
+    await $fetch('/api/contact', { method: 'POST', body: form })
+    status.value = 'success'
+    Object.assign(form, {
+      type: '', title: '', firstName: '', lastName: '',
+      email: '', phone: '', language: 'English', message: '',
+    })
+  } catch (e: any) {
+    status.value = 'error'
+    errorMessage.value = e?.data?.message ?? 'Something went wrong — please try again.'
+  } finally {
+    sending.value = false
+  }
+}
 
 onMounted(() => {
   const obs = new IntersectionObserver(
@@ -283,5 +330,10 @@ onMounted(() => {
 .channel-divider {
   border-top: 1px solid rgba(17,17,17,0.08);
   margin: 8px 0;
+}
+
+.contact-form button[type="submit"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 </style>

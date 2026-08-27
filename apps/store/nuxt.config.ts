@@ -8,6 +8,16 @@ export default defineNuxtConfig({
     inlineStyles: true,
   },
 
+  runtimeConfig: {
+    brevoApiKey: process.env.BREVO_API_KEY ?? '',
+    toEmail:     process.env.TO_EMAIL ?? 'hello@oretto.com',
+    fromEmail:   process.env.FROM_EMAIL ?? 'noreply@oretto.com',
+    fromName:    process.env.FROM_NAME ?? 'Oretto',
+    public: {
+      siteUrl: process.env.SITE_URL ?? 'https://oretto.com',
+    },
+  },
+
   nitro: {
     compressPublicAssets: { gzip: true, brotli: true },
     rollupConfig: {
