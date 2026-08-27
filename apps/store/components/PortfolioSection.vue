@@ -55,7 +55,16 @@
                 loading="lazy"
                 sizes="sm:70vw md:22vw"
                 width="400" height="533"
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                class="card-img-primary w-full h-full object-cover transition-all duration-700 group-hover:opacity-0 group-hover:scale-105"
+              />
+              <NuxtImg
+                v-if="item.hoverImage"
+                :src="item.hoverImage"
+                :alt="item.title"
+                loading="lazy"
+                sizes="sm:70vw md:22vw"
+                width="400" height="533"
+                class="card-img-hover absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-700 group-hover:opacity-100 group-hover:scale-100"
               />
             </div>
             <!-- Info -->
@@ -93,9 +102,9 @@
 
 <script setup lang="ts">
 const track = ref<HTMLElement | null>(null)
-const activeFilter = ref('All')
+const activeFilter = ref('Clothing')
 
-const filters = ['All', 'Clothing', 'Furniture']
+const filters = ['Clothing', 'Furniture']
 
 const { data: heading } = await useAsyncData('portfolio-heading', () => $fetch('/api/pages/portfolio'), {
   default: () => ({ headingMain: '', headingItalic: '' }),
@@ -111,17 +120,19 @@ const portfolioItems = computed(() => {
     id: p.id,
     category: 'Furniture',
     title: p.name,
-    image: p.listingImage || p.mainImage || p.heroImage || '',
+    image:      p.listingImage || p.mainImage || p.heroImage || '',
+    hoverImage: p.listingLifestyleImage || '',
     href: `/furniture-detail/${p.slug}`,
-    tags: ['All', 'Furniture'],
+    tags: ['Furniture'],
   }))
   const clothing = (clothingItems.value ?? []).slice(0, PER_CATEGORY).map((p: any) => ({
     id: p.id,
     category: 'Clothing',
     title: p.name,
-    image: p.listingImage || p.mainImage || p.heroImage || '',
+    image:      p.listingImage || p.mainImage || p.heroImage || '',
+    hoverImage: p.listingLifestyleImage || '',
     href: `/clothing-detail/${p.slug}`,
-    tags: ['All', 'Clothing'],
+    tags: ['Clothing'],
   }))
   // interleave so the strip isn't all-furniture-then-all-clothing
   const merged: typeof furniture = []
@@ -171,4 +182,6 @@ function scroll(dir: number) {
 <style scoped>
 .scrollbar-hide::-webkit-scrollbar { display: none; }
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.card-img-primary { position: relative; z-index: 1; }
+.card-img-hover   { position: absolute; inset: 0; z-index: 2; }
 </style>

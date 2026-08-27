@@ -4,6 +4,7 @@ export default defineEventHandler(async (event) => {
   const body = await readBody(event) as {
     type?:      string
     title?:     string
+    name?:      string
     firstName?: string
     lastName?:  string
     email?:     string
@@ -14,11 +15,13 @@ export default defineEventHandler(async (event) => {
 
   const firstName = (body.firstName ?? '').trim()
   const lastName  = (body.lastName  ?? '').trim()
+  const name      = (body.name      ?? '').trim()
   const email     = (body.email     ?? '').trim()
   const message   = (body.message   ?? '').trim()
+  const fullName  = name || `${firstName} ${lastName}`.trim()
 
-  if (!firstName || !lastName || !email) {
-    throw createError({ statusCode: 400, message: 'First name, last name, and email are required' })
+  if (!fullName || !email) {
+    throw createError({ statusCode: 400, message: 'Name and email are required' })
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     throw createError({ statusCode: 400, message: 'Please provide a valid email address' })
@@ -26,8 +29,6 @@ export default defineEventHandler(async (event) => {
   if (!config.brevoApiKey) {
     throw createError({ statusCode: 503, message: 'Email sending is not configured. Set BREVO_API_KEY.' })
   }
-
-  const fullName = `${firstName} ${lastName}`.trim()
   const rows = [
     ['Type of request', body.type ?? '—'],
     ['Title',           body.title ?? '—'],

@@ -24,9 +24,9 @@
       >Only to recognize it.</p>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a href="#" class="cta-pill border border-oretto-ink/25 text-oretto-ink hover:bg-oretto-dark hover:text-white hover:border-oretto-dark transition-all duration-200">
+        <button type="button" class="cta-pill border border-oretto-ink/25 text-oretto-ink hover:bg-oretto-dark hover:text-white hover:border-oretto-dark transition-all duration-200" @click="openModal">
           Book Consultation
-        </a>
+        </button>
         <a href="#" class="cta-pill border border-oretto-ink/25 text-oretto-ink hover:bg-oretto-dark hover:text-white hover:border-oretto-dark transition-all duration-200">
           Explore Oretto Living
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none" style="flex-shrink:0;">
@@ -42,6 +42,9 @@
 <script setup lang="ts">
 const sectionEl = ref<HTMLElement | null>(null)
 const visible   = ref(false)
+
+const { open } = useConsultationModal()
+function openModal() { open('Furniture Consultation') }
 
 onMounted(() => {
   const obs = new IntersectionObserver(

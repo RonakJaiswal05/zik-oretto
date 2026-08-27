@@ -55,12 +55,19 @@
               :src="item.image"
               :alt="item.name"
               loading="lazy"
-              class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+              class="card-img-primary w-full h-full object-cover object-top transition-all duration-700 group-hover:opacity-0 group-hover:scale-105"
+            />
+            <NuxtImg
+              v-if="item.hoverImage"
+              :src="item.hoverImage"
+              :alt="item.name"
+              loading="lazy"
+              class="card-img-hover absolute inset-0 w-full h-full object-cover object-top opacity-0 scale-105 transition-all duration-700 group-hover:opacity-100 group-hover:scale-100"
             />
             <!-- Hover overlay -->
-            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/06 transition-colors duration-500" />
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/06 transition-colors duration-500" style="z-index:3;" />
             <!-- Quick view -->
-            <div class="absolute bottom-0 inset-x-0 flex justify-center pb-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-0 inset-x-0 flex justify-center pb-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="z-index:3;">
               <span class="cta-pill bg-white text-oretto-dark text-xs">Quick View</span>
             </div>
           </div>
@@ -109,7 +116,8 @@ const pieces = computed(() =>
     slug:  p.slug,
     type:  p.categoryName || 'Clothing',
     name:  p.name,
-    image: p.listingImage || p.mainImage || p.heroImage || '',
+    image:      p.listingImage || p.mainImage || p.heroImage || '',
+    hoverImage: p.listingLifestyleImage || '',
   }))
 )
 
@@ -139,4 +147,6 @@ onMounted(() => {
 <style scoped>
 .scrollbar-hide::-webkit-scrollbar { display: none; }
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.card-img-primary { position: relative; z-index: 1; }
+.card-img-hover   { position: absolute; inset: 0; z-index: 2; }
 </style>
