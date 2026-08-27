@@ -49,10 +49,9 @@ first time (see "Corrections" below):
 | `1920x1080.png` | Hero image (poster for the hero video, play-button thumbnail) | 1920×1080, 16:9, "dramatic cinematic" full-product shot |
 | `1400 × 900 px.png` + `(2)` + `(3)` | Photo Gallery (3 slots) | 1400×900 landscape — Front / Side·Angle / Detail·Styled views |
 | `700 × 1000 px.png` + `(2)(3)(4)(5)` | Material Gallery (5 slots) | 700×1000 portrait — fabric texture, stitching, surface/hardware detail |
-| `1200 × 680 px.png` | Editorial/Lifestyle image | 1200×680 landscape — styled lifestyle shot |
-| `1200 × 680 px (2).png` | Craft background image | *(not in the spec doc — craftImage/mainImage aren't covered by it; this is a reasonable leftover, not a client requirement)* |
-| `2.png` | Main product image | *(same — leftover, not spec'd)* |
-| `1.png` | *(not used — tiny icon/swatch file, not a real product photo)* |
+| `1200 × 680 px.png` | Editorial/Lifestyle image **and** Main product image (same file, reused) | 1200×680 landscape — styled lifestyle shot. `mainImage` isn't in the spec doc, but the client confirmed it should be this same image too, not a leftover. |
+| `1200 × 680 px (2).png` | Craft background image | *(not in the spec doc — craftImage isn't covered by it; this is a reasonable leftover, not a client requirement)* |
+| `1.png`, `2.png`, `3.png` | *(not used — `1.png` is a tiny icon/swatch, not a real photo; `2.png`/`3.png` are used for the collection-page listing images instead, see below)* |
 
 If a future batch names files differently, edit the `slots()` function in the script
 rather than the product data.
@@ -66,6 +65,25 @@ Fixed via `scripts/fix-clothing-image-mapping.mjs`, which re-pointed each produc
 fields at the already-uploaded B2 URLs (no re-upload needed — only the field assignment
 was wrong, not the files themselves). If you're setting up a fresh batch, the table above
 is already correct — you shouldn't need that fix script again.
+
+Separately, `mainImage` was fixed after-the-fact via `scripts/fix-main-image-clothing.mjs`
+to reuse the same `1200 × 680 px.png` already uploaded for `editorialImage`, once the
+client confirmed that's what it should be too (rather than the `2.png` leftover it started
+on). The `slots()` mapping above already reflects this for future batches.
+
+## Collection-page listing images (hover swap)
+
+`listingImage` / `listingLifestyleImage` are a separate pair of fields, shown only on the
+`/clothing-collections` grid — not the product detail page. Hovering a card crossfades
+from `listingImage` to `listingLifestyleImage`. This mirrors furniture's identical feature
+(same field names, same CSS classes on the card). For this batch:
+- `listingImage` reuses the already-uploaded `2.png` (same file as no other field, see
+  table above — it's only used here now)
+- `listingLifestyleImage` uses `3.png`, uploaded specifically for this (it wasn't part of
+  the original 12-file `slots()` mapping, so `upload-clothing-oretto-editions.mjs` doesn't
+  upload it automatically — set it manually per product, e.g. via
+  `set-listing-images.mjs`-style script, or through Admin → Clothing → [product] → Images
+  tab → "Listing lifestyle image").
 
 ## Running it
 
