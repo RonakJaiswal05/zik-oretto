@@ -193,6 +193,30 @@
       </div>
     </div>
 
+    <!-- ── PORTFOLIO TAB ── -->
+    <template v-else-if="activeTab === 'portfolio' && portfolioForm">
+      <div class="max-w-2xl space-y-4">
+        <p class="text-xs text-muted">
+          Heading shown above the homepage Portfolio strip. That section always pulls the
+          latest published furniture and clothing products automatically — nothing else to
+          configure here.
+        </p>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <AdminInput v-model="portfolioForm.headingMain" label="Heading — Instrument Sans" placeholder="e.g. Selected" />
+            <p class="text-[10px] text-muted mt-1">Regular weight, displayed first</p>
+          </div>
+          <div>
+            <AdminInput v-model="portfolioForm.headingItalic" label="Heading — Playfair Display" placeholder="e.g. Pieces." />
+            <p class="text-[10px] text-muted mt-1">Italic serif, displayed after</p>
+          </div>
+        </div>
+        <p class="text-lg" style="font-family:'Instrument Sans',sans-serif;">
+          {{ portfolioForm.headingMain }} <em style="font-family:'Playfair Display',serif;font-style:italic;">{{ portfolioForm.headingItalic }}</em>
+        </p>
+      </div>
+    </template>
+
     <!-- ── PANEL TABS (furniture / clothing) ── -->
     <div v-else-if="(activeTab === 'furniture' || activeTab === 'clothing') && panelForm" class="max-w-2xl space-y-5">
 
@@ -222,6 +246,11 @@
         <AdminInput v-model="panelForm.buttonLabel" label="Button label" placeholder="e.g. View Lookbook" />
         <AdminInput v-model="panelForm.href" label="Link URL" placeholder="e.g. /furniture-collections" />
       </div>
+
+      <div class="border-t border-border pt-5 space-y-3">
+        <p class="text-[10px] uppercase tracking-wider text-muted font-medium">Collection page banner</p>
+        <AdminImageField v-model="panelForm.bannerImage" label="Banner image" hint="Full-width banner at the top of the /furniture-collections or /clothing-collections listing page" />
+      </div>
     </div>
 
   </NuxtLayout>
@@ -246,7 +275,8 @@ interface Slide {
   ctaCategory?:  string
 }
 interface HeroForm  { slides: Slide[] }
-interface PanelForm { image: string; headingMain: string; headingItalic: string; buttonLabel: string; href: string }
+interface PanelForm { image: string; headingMain: string; headingItalic: string; buttonLabel: string; href: string; bannerImage: string }
+interface PortfolioForm { headingMain: string; headingItalic: string }
 interface CardForm  { image: string; headingPlain: string; headingItalic: string; body: string; cta: string; href: string }
 
 const { success, error: toastError } = useToast()
@@ -254,6 +284,7 @@ const headers = useRequestHeaders(['cookie'])
 
 const tabs = [
   { key: 'hero',              label: 'Hero slider'      },
+  { key: 'portfolio',         label: 'Portfolio'        },
   { key: 'furniture',         label: 'Furniture panel'  },
   { key: 'clothing',          label: 'Clothing panel'   },
   { key: 'card-clothing',     label: 'Clothing Collection Card'  },
@@ -263,6 +294,7 @@ const activeTab  = ref('hero')
 const saving     = ref(false)
 const heroForm   = ref<HeroForm | null>(null)
 const panelForm  = ref<PanelForm | null>(null)
+const portfolioForm = ref<PortfolioForm | null>(null)
 const cardForm   = ref<CardForm | null>(null)
 const pending    = ref(true)
 const allCategories = ref<Category[]>([])
@@ -281,7 +313,13 @@ function resolveHref(slide: Slide) {
 async function loadTab(tab: string) {
   pending.value = true
   try {
-    if (tab === 'hero') {
+    if (tab === 'portfolio') {
+      const d = await $fetch<any>('/api/admin/pages/portfolio', { headers })
+      portfolioForm.value = {
+        headingMain:   d.headingMain   ?? '',
+        headingItalic: d.headingItalic ?? '',
+      }
+    } else if (tab === 'hero') {
       const [heroData, cats] = await Promise.all([
         $fetch<any>('/api/admin/pages/hero', { headers }),
         $fetch<Category[]>('/api/admin/categories', { headers }),
@@ -310,6 +348,7 @@ async function loadTab(tab: string) {
         headingItalic: d.headingItalic ?? '',
         buttonLabel:   d.buttonLabel   ?? '',
         href:          d.href          ?? '',
+        bannerImage:   d.bannerImage   ?? '',
       }
     } else {
       // card-clothing or card-furniture
@@ -349,6 +388,8 @@ async function save() {
   try {
     if (activeTab.value === 'hero' && heroForm.value) {
       await $fetch('/api/admin/pages/hero', { method: 'PUT', body: heroForm.value })
+    } else if (activeTab.value === 'portfolio' && portfolioForm.value) {
+      await $fetch('/api/admin/pages/portfolio', { method: 'PUT', body: portfolioForm.value })
     } else if ((activeTab.value === 'furniture' || activeTab.value === 'clothing') && panelForm.value) {
       await $fetch(`/api/admin/pages/collection-panels/${activeTab.value}`, { method: 'PUT', body: panelForm.value })
     } else if (activeTab.value.startsWith('card-') && cardForm.value) {

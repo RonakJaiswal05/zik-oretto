@@ -1,0 +1,1 @@
+ALTER TABLE `collection_panels` ADD `banner_image` text;

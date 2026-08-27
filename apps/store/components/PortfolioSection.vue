@@ -4,13 +4,15 @@
 
       <!-- Header row -->
       <div class="flex items-center justify-between mb-6 md:mb-8">
-        <h2 v-rise style="font-family:'Instrument Sans',sans-serif;font-size:52px;font-weight:400;letter-spacing:-0.04em;line-height:1.08;color:#111111;">Portfolio</h2>
-        <a href="#" class="flex items-center gap-2 text-[10px] uppercase text-oretto-ink/70 hover:text-oretto-ink transition-colors duration-200" style="font-family:'Instrument Sans',sans-serif;letter-spacing:0.14em;">
+        <h2 v-rise style="font-family:'Instrument Sans',sans-serif;font-size:52px;font-weight:400;letter-spacing:-0.04em;line-height:1.08;color:#111111;">
+          {{ heading.headingMain || 'Selected' }} <em style="font-family:'Playfair Display',serif;font-style:italic;">{{ heading.headingItalic || 'Pieces.' }}</em>
+        </h2>
+        <NuxtLink :to="viewAllHref" class="flex items-center gap-2 text-[10px] uppercase text-oretto-ink/70 hover:text-oretto-ink transition-colors duration-200" style="font-family:'Instrument Sans',sans-serif;letter-spacing:0.14em;">
           View All
           <svg class="w-3.5 h-3.5" viewBox="0 0 12 12" fill="none">
             <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-        </a>
+        </NuxtLink>
       </div>
 
       <!-- Filter tabs — scrollable on mobile -->
@@ -37,15 +39,17 @@
           ref="track"
           class="flex gap-3 md:gap-5 overflow-x-auto scrollbar-hide scroll-smooth"
         >
-          <div
+          <NuxtLink
             v-for="item in filteredItems"
-            :key="item.id"
-            class="group cursor-pointer flex-none"
+            :key="`${item.category}-${item.id}`"
+            :to="item.href"
+            class="group cursor-pointer flex-none block"
             :style="cardWidth"
           >
             <!-- Image -->
-            <div class="relative w-full overflow-hidden mb-3" style="aspect-ratio:3/4;">
+            <div class="relative w-full overflow-hidden mb-3 bg-oretto-ink/[0.03]" style="aspect-ratio:3/4;">
               <NuxtImg
+                v-if="item.image"
                 :src="item.image"
                 :alt="item.title"
                 loading="lazy"
@@ -57,7 +61,7 @@
             <!-- Info -->
             <p class="text-[9px] uppercase text-oretto-muted mb-1" style="font-family:'Instrument Sans',sans-serif;letter-spacing:0.14em;line-height:1;">{{ item.category }}</p>
             <h3 class="text-[12px] md:text-[13px] text-oretto-ink" style="font-family:'Instrument Sans',sans-serif;line-height:1.3;">{{ item.title }}</h3>
-          </div>
+          </NuxtLink>
         </div>
 
         <!-- Prev arrow — desktop only -->
@@ -93,24 +97,51 @@ const activeFilter = ref('All')
 
 const filters = ['All', 'Clothing', 'Furniture']
 
-const portfolioItems = [
-  { id: 1, category: 'Accessories', title: 'Lawns Mini Tote — Blue',  image: '/Lawns mini tote-blue.webp', tags: ['All', 'Accessories'] },
-  { id: 2, category: 'Accessories', title: 'Pine Bag — Brown',         image: '/Pine bag BRWN.webp',         tags: ['All', 'Accessories'] },
-  { id: 3, category: 'Accessories', title: 'Pine Bag — Taupe',         image: '/Pine bag taupe.webp',        tags: ['All', 'Accessories'] },
-  { id: 4, category: 'Accessories', title: 'Pine Bag — White',         image: '/Pine bag WHT.webp',          tags: ['All', 'Accessories'] },
-  { id: 5, category: 'Clothing',    title: 'Lace Ruffle Blouse',       image: '/Cloth 1.webp',              tags: ['All', 'Clothing'] },
-  { id: 6, category: 'Clothing',    title: 'Paisley Jacquard Jacket',  image: '/cloth 2.webp',              tags: ['All', 'Clothing'] },
-  { id: 7, category: 'Clothing',    title: 'Belted Wool Coat',         image: '/cloth 3.webp',              tags: ['All', 'Clothing'] },
-  { id: 8, category: 'Clothing',    title: 'Silk Drawstring Dress',    image: '/cloth 4.webp',              tags: ['All', 'Clothing'] },
-  { id: 9,  category: 'Furniture', title: 'Lounge Chair — Teal Velvet',  image: '/Image1.webp',  tags: ['All', 'Furniture'] },
-  { id: 10, category: 'Furniture', title: 'Dining Table — Glass & Teal', image: '/Image10.webp', tags: ['All', 'Furniture'] },
-  { id: 11, category: 'Furniture', title: 'Walnut Sideboard',            image: '/Image9.webp',  tags: ['All', 'Furniture'] },
-  { id: 12, category: 'Furniture', title: 'Living & Dining Suite',       image: '/Image8.webp',  tags: ['All', 'Furniture'] },
-]
+const { data: heading } = await useAsyncData('portfolio-heading', () => $fetch('/api/pages/portfolio'), {
+  default: () => ({ headingMain: '', headingItalic: '' }),
+})
+
+const { data: furnitureItems } = await useAsyncData('portfolio-furniture', () => $fetch<any[]>('/api/furniture'), { default: () => [] })
+const { data: clothingItems }  = await useAsyncData('portfolio-clothing',  () => $fetch<any[]>('/api/clothing'),  { default: () => [] })
+
+const PER_CATEGORY = 6
+
+const portfolioItems = computed(() => {
+  const furniture = (furnitureItems.value ?? []).slice(0, PER_CATEGORY).map((p: any) => ({
+    id: p.id,
+    category: 'Furniture',
+    title: p.name,
+    image: p.listingImage || p.mainImage || p.heroImage || '',
+    href: `/furniture-detail/${p.slug}`,
+    tags: ['All', 'Furniture'],
+  }))
+  const clothing = (clothingItems.value ?? []).slice(0, PER_CATEGORY).map((p: any) => ({
+    id: p.id,
+    category: 'Clothing',
+    title: p.name,
+    image: p.listingImage || p.mainImage || p.heroImage || '',
+    href: `/clothing-detail/${p.slug}`,
+    tags: ['All', 'Clothing'],
+  }))
+  // interleave so the strip isn't all-furniture-then-all-clothing
+  const merged: typeof furniture = []
+  const max = Math.max(furniture.length, clothing.length)
+  for (let i = 0; i < max; i++) {
+    if (furniture[i]) merged.push(furniture[i])
+    if (clothing[i])  merged.push(clothing[i])
+  }
+  return merged
+})
 
 const filteredItems = computed(() =>
-  portfolioItems.filter(p => p.tags.includes(activeFilter.value))
+  portfolioItems.value.filter(p => p.tags.includes(activeFilter.value))
 )
+
+const viewAllHref = computed(() => {
+  if (activeFilter.value === 'Furniture') return '/furniture-collections'
+  if (activeFilter.value === 'Clothing') return '/clothing-collections'
+  return '/furniture-collections'
+})
 
 // Responsive card width — set client-side only to avoid SSR mismatch
 const cardWidth = ref('width:calc((100% - 60px)/4)')

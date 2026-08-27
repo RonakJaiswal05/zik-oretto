@@ -29,6 +29,13 @@ export const collectionPanels = sqliteTable('collection_panels', {
   headingItalic: text('heading_italic'),
   buttonLabel:   text('button_label'),
   href:          text('href'),
+  bannerImage:   text('banner_image'), // full-width banner at the top of /furniture-collections or /clothing-collections
+})
+
+export const portfolioSection = sqliteTable('portfolio_section', {
+  id:            integer('id').primaryKey({ autoIncrement: true }),
+  headingMain:   text('heading_main').notNull().default(''),
+  headingItalic: text('heading_italic').notNull().default(''),
 })
 
 export const siteSettings = sqliteTable('site_settings', {

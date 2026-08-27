@@ -12,6 +12,7 @@ export default defineEventHandler(async (event) => {
     headingItalic: b.headingItalic ?? null,
     buttonLabel:   b.buttonLabel   ?? null,
     href:          b.href          ?? null,
+    bannerImage:   b.bannerImage   ?? null,
   }
   db.insert(collectionPanels)
     .values({ type: type!, ...payload })
