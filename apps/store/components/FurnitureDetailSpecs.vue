@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionEl" class="w-full bg-white px-5 md:px-[60px]" style="padding-top:80px;padding-bottom:80px;">
+  <section v-if="specs.length" ref="sectionEl" class="w-full bg-white px-5 md:px-[60px]" style="padding-top:80px;padding-bottom:80px;">
 
     <div
       class="specs-grid"
@@ -48,15 +48,8 @@
 <script setup lang="ts">
 const product = inject<any>('furnitureProduct', null)
 
-const defaultSpecs = [
-  { label: 'Material',   value: 'Bouclé Upholstery, Solid Walnut Frame' },
-  { label: 'Finish',     value: 'Natural, Matte Lacquer' },
-  { label: 'Dimensions', value: 'W 82 cm × D 88 cm × H 74 cm' },
-  { label: 'Weight',     value: '32 kg' },
-  { label: 'Build',      value: 'Handcrafted in Italy' },
-]
 const specs = computed(() =>
-  product?.specs?.length ? product.specs : defaultSpecs
+  (product?.specs ?? []).filter((s: any) => s.value?.trim())
 )
 
 const sectionEl = ref<HTMLElement | null>(null)

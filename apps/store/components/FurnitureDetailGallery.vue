@@ -38,7 +38,7 @@
         :style="{ transform: `translateX(-${offset * 20}%)`, transition: sliding ? 'transform 0.65s cubic-bezier(0.16,1,0.3,1)' : 'none' }"
       >
         <div v-for="item in gallery" :key="item.title || item.src" class="gallery-card group">
-          <img :src="item.src" :alt="item.title" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+          <img :src="item.src" :alt="item.title" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
           <div class="card-overlay">
             <h4 class="card-title">{{ item.title }}</h4>
             <p class="card-desc">{{ item.desc }}</p>

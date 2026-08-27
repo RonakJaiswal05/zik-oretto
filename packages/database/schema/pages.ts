@@ -30,3 +30,12 @@ export const collectionPanels = sqliteTable('collection_panels', {
   buttonLabel:   text('button_label'),
   href:          text('href'),
 })
+
+export const siteSettings = sqliteTable('site_settings', {
+  id:           integer('id').primaryKey({ autoIncrement: true }),
+  email:        text('email').notNull().default(''),
+  phone:        text('phone').notNull().default(''),
+  whatsapp:     text('whatsapp').notNull().default(''),
+  address:      text('address').notNull().default(''),
+  addressHours: text('address_hours').notNull().default(''),
+})

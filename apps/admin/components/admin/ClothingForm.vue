@@ -15,7 +15,7 @@
           </option>
         </AdminSelect>
       </div>
-      <AdminInput v-model="form.name" label="Product name" id="name" placeholder="e.g. Lace Ruffle Blouse" required @input="onNameInput" />
+      <AdminInput v-model="form.name" label="Product name" id="name" placeholder="e.g. Lace Ruffle Blouse" required />
       <AdminInput v-model="form.slug" label="Slug" id="slug" placeholder="lace-ruffle-blouse" required hint="URL identifier — auto-generated from name" @input="slugTouched = true" />
       <AdminInput v-model="form.collectionLabel" label="Collection label" id="collection" placeholder="e.g. SS25 · The Quiet Season" />
       <AdminInput v-model="form.description" label="Description" id="desc" placeholder="Describe the piece…" multiline :rows="4" />
@@ -67,6 +67,10 @@
     <!-- TAB: Photo Gallery -->
     <div v-show="activeTab === 'gallery'" class="space-y-5">
       <p class="text-xs text-muted">Three images shown in the scrollable photo gallery section.</p>
+      <div class="grid grid-cols-2 gap-4">
+        <AdminInput v-model="form.galleryHeading" label="Heading (plain)" placeholder="e.g. Every angle," />
+        <AdminInput v-model="form.gallerySubheading" label="Subheading (italic)" placeholder="e.g. intentional." />
+      </div>
       <div v-for="(img, i) in form.photoGallery" :key="i" class="p-4 border border-border rounded-xl space-y-3">
         <p class="text-xs font-semibold text-ink uppercase tracking-wider">Photo {{ i + 1 }}</p>
         <AdminImageField v-model="img.src" label="Image URL" />
@@ -212,7 +216,9 @@ const form = reactive({
   heroImage:        '',
   heroVideo:        '',
   mainImage:        '',
-  photoGallery:     [{ src: '', label: '' }, { src: '', label: '' }, { src: '', label: '' }] as { src: string; label: string }[],
+  photoGallery:      [{ src: '', label: '' }, { src: '', label: '' }, { src: '', label: '' }] as { src: string; label: string }[],
+  galleryHeading:    '',
+  gallerySubheading: '',
   materialGallery:  Array.from({ length: 5 }, () => ({ src: '', title: '', desc: '' })) as { src: string; title: string; desc: string }[],
   specs:            [] as { label: string; value: string }[],
   editorialImage:   '',
@@ -244,9 +250,11 @@ watch(() => props.initialData, (d) => {
     heroImage:        d.heroImage        ?? '',
     heroVideo:        d.heroVideo        ?? '',
     mainImage:        d.mainImage        ?? '',
-    photoGallery:     d.photoGallery?.length
+    photoGallery:      d.photoGallery?.length
       ? d.photoGallery
       : [{ src: '', label: '' }, { src: '', label: '' }, { src: '', label: '' }],
+    galleryHeading:    d.galleryHeading    ?? '',
+    gallerySubheading: d.gallerySubheading ?? '',
     materialGallery:  d.materialGallery?.length
       ? d.materialGallery
       : Array.from({ length: 5 }, () => ({ src: '', title: '', desc: '' })),
@@ -269,9 +277,7 @@ function slugify(s: string) {
   return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
 }
 
-function onNameInput() {
-  if (!slugTouched.value) form.slug = slugify(form.name)
-}
+watch(() => form.name, (val) => { if (!slugTouched.value) form.slug = slugify(val) })
 
 function addColour() { form.colours.push({ name: '', hex: '#000000' }) }
 function addSpec()   { form.specs.push({ label: '', value: '' }) }
@@ -291,8 +297,10 @@ function getData() {
     heroImage:        form.heroImage.trim() || null,
     heroVideo:        form.heroVideo.trim() || null,
     mainImage:        form.mainImage.trim() || null,
-    photoGallery:     form.photoGallery,
-    materialGallery:  form.materialGallery,
+    photoGallery:      form.photoGallery,
+    galleryHeading:    form.galleryHeading.trim(),
+    gallerySubheading: form.gallerySubheading.trim(),
+    materialGallery:   form.materialGallery,
     specs:            form.specs.filter(s => s.label),
     editorialImage:   form.editorialImage.trim()   || null,
     editorialHeading: form.editorialHeading.trim(),

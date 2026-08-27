@@ -10,6 +10,7 @@
       muted
       loop
       playsinline
+      preload="none"
       class="absolute inset-0 w-full h-full object-cover"
       style="object-position:center 20%;"
     />
@@ -18,6 +19,8 @@
       v-else
       :src="heroImage"
       :alt="productName"
+      fetchpriority="high"
+      loading="eager"
       class="absolute inset-0 w-full h-full object-cover"
       style="object-position:center 20%;"
     />

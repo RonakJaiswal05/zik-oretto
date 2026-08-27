@@ -44,14 +44,12 @@
 
       <!-- RIGHT — main image -->
       <div class="product-right">
-        <div style="position:relative;width:100%;height:100%;overflow:hidden;">
-          <NuxtImg
-            :src="mainImage"
-            :alt="productName"
-            loading="lazy"
-            class="w-full h-full object-cover transition-all duration-700"
-          />
-        </div>
+        <NuxtImg
+          :src="mainImage"
+          :alt="productName"
+          loading="lazy"
+          class="w-full h-full object-cover transition-all duration-700"
+        />
       </div>
 
     </div>
@@ -83,11 +81,11 @@ onMounted(() => {
 
 <style scoped>
 .product-grid { display: flex; flex-direction: column; gap: 48px; padding: 80px 20px 80px; }
-@media (min-width: 768px) { .product-grid { flex-direction: row; gap: 0; padding: 0 60px 0 0; height: 680px; } }
+@media (min-width: 768px) { .product-grid { flex-direction: row; gap: 0; padding: 0 60px 0 0; align-items: center; } }
 .product-left { width: 100%; padding: 20px 0; }
-.product-right { width: 100%; min-height: 420px; }
+.product-right { width: 100%; aspect-ratio: 1200/680; overflow: hidden; border-radius: 4px; }
 @media (min-width: 768px) {
-  .product-left { width: 46%; padding: 0 60px 0 60px; display: flex; flex-direction: column; justify-content: flex-start; overflow-y: auto; }
-  .product-right { width: 54%; height: 100%; border-radius: 4px; overflow: hidden; }
+  .product-left { width: 46%; padding: 0 60px 0 60px; display: flex; flex-direction: column; justify-content: flex-start; }
+  .product-right { width: 54%; flex-shrink: 0; }
 }
 </style>
