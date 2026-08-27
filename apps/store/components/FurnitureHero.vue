@@ -7,8 +7,11 @@
       :style="{ top: '-15%', bottom: '-15%', height: '130%', transform: `translateY(${offset}px)` }"
     >
       <video autoplay muted loop playsinline poster="/table-poster.webp" class="w-full h-full object-cover object-center">
-        <source src="/table.webm" type="video/webm" />
-        <source src="/table.mp4" type="video/mp4" />
+        <source v-if="heroVideo" :src="heroVideo" type="video/mp4" />
+        <template v-else>
+          <source src="/table.webm" type="video/webm" />
+          <source src="/table.mp4" type="video/mp4" />
+        </template>
       </video>
     </div>
 
@@ -53,6 +56,9 @@
 const sectionEl = ref<HTMLElement | null>(null)
 const offset    = ref(0)
 let rafId: number
+
+const { data: panels } = await useAsyncData('collection-panels', () => $fetch('/api/pages/collection-panels'))
+const heroVideo = computed(() => (panels.value as any)?.furniture?.heroVideo || null)
 
 function onScroll() {
   rafId = requestAnimationFrame(() => {

@@ -30,6 +30,7 @@ export const collectionPanels = sqliteTable('collection_panels', {
   buttonLabel:   text('button_label'),
   href:          text('href'),
   bannerImage:   text('banner_image'), // full-width banner at the top of /furniture-collections or /clothing-collections
+  heroVideo:     text('hero_video'), // background video on the /furniture or /clothing landing page hero
 })
 
 export const portfolioSection = sqliteTable('portfolio_section', {

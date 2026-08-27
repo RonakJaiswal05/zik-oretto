@@ -251,6 +251,11 @@
         <p class="text-[10px] uppercase tracking-wider text-muted font-medium">Collection page banner</p>
         <AdminImageField v-model="panelForm.bannerImage" label="Banner image" hint="Full-width banner at the top of the /furniture-collections or /clothing-collections listing page" />
       </div>
+
+      <div class="border-t border-border pt-5 space-y-3">
+        <p class="text-[10px] uppercase tracking-wider text-muted font-medium">Landing page hero video</p>
+        <AdminVideoField v-model="panelForm.heroVideo" label="Hero video" hint="Background video on the /furniture or /clothing landing page hero (falls back to the default static video if empty)" />
+      </div>
     </div>
 
   </NuxtLayout>
@@ -275,7 +280,7 @@ interface Slide {
   ctaCategory?:  string
 }
 interface HeroForm  { slides: Slide[] }
-interface PanelForm { image: string; headingMain: string; headingItalic: string; buttonLabel: string; href: string; bannerImage: string }
+interface PanelForm { image: string; headingMain: string; headingItalic: string; buttonLabel: string; href: string; bannerImage: string; heroVideo: string }
 interface PortfolioForm { headingMain: string; headingItalic: string }
 interface CardForm  { image: string; headingPlain: string; headingItalic: string; body: string; cta: string; href: string }
 
@@ -349,6 +354,7 @@ async function loadTab(tab: string) {
         buttonLabel:   d.buttonLabel   ?? '',
         href:          d.href          ?? '',
         bannerImage:   d.bannerImage   ?? '',
+        heroVideo:     d.heroVideo     ?? '',
       }
     } else {
       // card-clothing or card-furniture

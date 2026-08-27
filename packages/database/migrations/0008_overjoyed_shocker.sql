@@ -1,0 +1,1 @@
+ALTER TABLE `collection_panels` ADD `hero_video` text;
