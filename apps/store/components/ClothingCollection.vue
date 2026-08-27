@@ -14,8 +14,8 @@
           <em style="font-family:'Playfair Display',serif;font-style:italic;display:block;">Portfolio</em>
         </h2>
       </div>
-      <a
-        href="#"
+      <NuxtLink
+        to="/clothing-collections"
         class="flex items-center gap-2 text-[10px] uppercase text-oretto-ink/70 hover:text-oretto-ink transition-colors duration-200"
         style="font-family:'Instrument Sans',sans-serif;letter-spacing:0.14em;"
       >
@@ -23,7 +23,7 @@
         <svg class="w-3.5 h-3.5" viewBox="0 0 12 12" fill="none">
           <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-      </a>
+      </NuxtLink>
     </div>
 
     <!-- Divider -->
@@ -41,15 +41,17 @@
         style="opacity:0;transform:translateY(20px);transition:opacity 0.8s ease 0.2s,transform 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s;"
         :style="visible ? { opacity:'1', transform:'translateY(0)' } : {}"
       >
-        <div
+        <NuxtLink
           v-for="item in pieces"
           :key="item.id"
-          class="group cursor-pointer flex-none"
+          :to="`/clothing-detail/${item.slug}`"
+          class="group cursor-pointer flex-none block"
           :style="cardWidth"
         >
           <!-- Portrait image -->
-          <div class="relative w-full overflow-hidden mb-3" style="aspect-ratio:3/4;">
+          <div class="relative w-full overflow-hidden mb-3 bg-oretto-ink/[0.03]" style="aspect-ratio:3/4;">
             <NuxtImg
+              v-if="item.image"
               :src="item.image"
               :alt="item.name"
               loading="lazy"
@@ -59,13 +61,13 @@
             <div class="absolute inset-0 bg-black/0 group-hover:bg-black/06 transition-colors duration-500" />
             <!-- Quick view -->
             <div class="absolute bottom-0 inset-x-0 flex justify-center pb-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <a href="#" class="cta-pill bg-white text-oretto-dark text-xs">Quick View</a>
+              <span class="cta-pill bg-white text-oretto-dark text-xs">Quick View</span>
             </div>
           </div>
           <!-- Info -->
           <p class="text-[9px] uppercase text-oretto-muted mb-1" style="font-family:'Instrument Sans',sans-serif;letter-spacing:0.14em;line-height:1;">{{ item.type }}</p>
           <h3 class="text-[12px] md:text-[13px] text-oretto-ink" style="font-family:'Instrument Sans',sans-serif;line-height:1.3;">{{ item.name }}</h3>
-        </div>
+        </NuxtLink>
       </div>
 
       <!-- Prev arrow -->
@@ -99,12 +101,17 @@ const sectionEl = ref<HTMLElement | null>(null)
 const track     = ref<HTMLElement | null>(null)
 const visible   = ref(false)
 
-const pieces = [
-  { id: 1, type: 'Clothing', name: 'Lace Ruffle Blouse',      image: '/Cloth 1.webp' },
-  { id: 2, type: 'Clothing', name: 'Paisley Jacquard Jacket', image: '/cloth 2.webp' },
-  { id: 3, type: 'Clothing', name: 'Belted Wool Coat',        image: '/cloth 3.webp' },
-  { id: 4, type: 'Clothing', name: 'Silk Drawstring Dress',   image: '/cloth 4.webp' },
-]
+const { data: clothingItems } = await useAsyncData('clothing-page-collection', () => $fetch<any[]>('/api/clothing'), { default: () => [] })
+
+const pieces = computed(() =>
+  (clothingItems.value ?? []).slice(0, 8).map((p: any) => ({
+    id:    p.id,
+    slug:  p.slug,
+    type:  p.categoryName || 'Clothing',
+    name:  p.name,
+    image: p.listingImage || p.mainImage || p.heroImage || '',
+  }))
+)
 
 const cardWidth = computed(() => {
   if (typeof window === 'undefined') return 'width:calc((100% - 60px)/4)'
