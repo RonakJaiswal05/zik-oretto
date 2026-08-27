@@ -45,13 +45,12 @@ const only = onlyArg ? onlyArg.split('=')[1].split(',') : null;
 //   Material Gallery (5)           -> 700x1000, 3:4 portrait, fabric/stitching/detail close-ups
 //   Editorial/Lifestyle image      -> 1200x680, landscape, styled lifestyle shot
 // mainImage isn't covered by that spec doc either, but the client confirmed it should also be
-// 1200x680 (same file reused as editorialImage) rather than a leftover file.
-// craftImage still isn't spec'd — 1200x680 (2) is a reasonable leftover, not a confirmed requirement.
+// 1200x680 — specifically the (2) variant, same file reused as craftImage — not a leftover file.
 function slots(folder) {
   return {
     heroImage:      `${folder}/1920x1080.png`,
     editorialImage: `${folder}/1200 × 680 px.png`,
-    mainImage:      `${folder}/1200 × 680 px.png`,
+    mainImage:      `${folder}/1200 × 680 px (2).png`,
     craftImage:     `${folder}/1200 × 680 px (2).png`,
     gallery: [
       `${folder}/1400 × 900 px.png`,

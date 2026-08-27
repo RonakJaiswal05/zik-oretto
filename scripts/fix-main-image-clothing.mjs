@@ -1,4 +1,5 @@
-// Sets mainImage to the same 1200x680 px.png already used for editorialImage (reuse, no re-upload).
+// Sets mainImage to the "1200 x 680 px (2).png" file — same URL already used for craftImage
+// on each product (reuse, no re-upload needed).
 
 const BASE = process.env.ADMIN_BASE_URL ?? 'https://oretto.testingmcs.com';
 const EMAIL = process.env.ADMIN_EMAIL ?? 'admin@oretto.com';
@@ -26,13 +27,13 @@ async function run() {
 
   for (const stub of all) {
     const current = await api(`/api/admin/clothing/${stub.id}`);
-    if (!current.editorialImage) { console.log(`SKIP ${stub.slug}: no editorialImage`); continue; }
-    if (current.mainImage === current.editorialImage) { console.log(`OK ${stub.slug}: already matches`); continue; }
+    if (!current.craftImage) { console.log(`SKIP ${stub.slug}: no craftImage`); continue; }
+    if (current.mainImage === current.craftImage) { console.log(`OK ${stub.slug}: already matches`); continue; }
 
-    const body = { ...current, mainImage: current.editorialImage };
+    const body = { ...current, mainImage: current.craftImage };
     delete body.id; delete body.createdAt; delete body.updatedAt;
     await api(`/api/admin/clothing/${stub.id}`, { method: 'PUT', body: JSON.stringify(body) });
-    console.log(`Fixed mainImage for ${stub.slug} (id ${stub.id}) -> ${current.editorialImage}`);
+    console.log(`Fixed mainImage for ${stub.slug} (id ${stub.id}) -> ${current.craftImage}`);
   }
   console.log('\nDone.');
 }
