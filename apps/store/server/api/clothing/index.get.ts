@@ -10,15 +10,17 @@ export default defineEventHandler(async (event) => {
 
   const rows = db
     .select({
-      id:              clothingProducts.id,
-      slug:            clothingProducts.slug,
-      name:            clothingProducts.name,
-      collectionLabel: clothingProducts.collectionLabel,
-      mainImage:       clothingProducts.mainImage,
-      heroImage:       clothingProducts.heroImage,
-      categoryId:      clothingProducts.categoryId,
-      categoryName:    categories.name,
-      updatedAt:       clothingProducts.updatedAt,
+      id:                   clothingProducts.id,
+      slug:                 clothingProducts.slug,
+      name:                 clothingProducts.name,
+      collectionLabel:      clothingProducts.collectionLabel,
+      listingImage:         clothingProducts.listingImage,
+      listingLifestyleImage: clothingProducts.listingLifestyleImage,
+      mainImage:            clothingProducts.mainImage,
+      heroImage:            clothingProducts.heroImage,
+      categoryId:           clothingProducts.categoryId,
+      categoryName:         categories.name,
+      updatedAt:            clothingProducts.updatedAt,
     })
     .from(clothingProducts)
     .leftJoin(categories, eq(clothingProducts.categoryId, categories.id))

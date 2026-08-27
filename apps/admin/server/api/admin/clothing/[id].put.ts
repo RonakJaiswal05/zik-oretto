@@ -29,6 +29,8 @@ export default defineEventHandler(async (event) => {
       fabric:           str(b.fabric),
       origin:           str(b.origin),
       colours:          json(b.colours),
+      listingImage:          nullable(b.listingImage),
+      listingLifestyleImage: nullable(b.listingLifestyleImage),
       heroImage:        nullable(b.heroImage),
       heroVideo:        nullable(b.heroVideo),
       mainImage:        nullable(b.mainImage),

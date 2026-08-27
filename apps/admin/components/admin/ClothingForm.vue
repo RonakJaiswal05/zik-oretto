@@ -54,6 +54,10 @@
 
     <!-- TAB: Images -->
     <div v-show="activeTab === 'images'" class="space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <AdminImageField v-model="form.listingImage" label="Product listing image" hint="Clean product shot used on collection/listing pages (recommended: 800×1000px)" />
+        <AdminImageField v-model="form.listingLifestyleImage" label="Listing lifestyle image" hint="Lifestyle shot shown on hover on collection pages (recommended: 800×1000px)" />
+      </div>
       <AdminImageField v-model="form.heroImage" label="Hero image" hint="Full-screen hero — use a tall portrait image (recommended: 1440×900px)" />
       <AdminVideoField
         v-model="form.heroVideo"
@@ -213,6 +217,8 @@ const form = reactive({
   fabric:           '',
   origin:           '',
   colours:          [] as { name: string; hex: string }[],
+  listingImage:          '',
+  listingLifestyleImage: '',
   heroImage:        '',
   heroVideo:        '',
   mainImage:        '',
@@ -247,6 +253,8 @@ watch(() => props.initialData, (d) => {
     fabric:           d.fabric          ?? '',
     origin:           d.origin          ?? '',
     colours:          Array.isArray(d.colours) ? d.colours : [],
+    listingImage:          d.listingImage          ?? '',
+    listingLifestyleImage: d.listingLifestyleImage ?? '',
     heroImage:        d.heroImage        ?? '',
     heroVideo:        d.heroVideo        ?? '',
     mainImage:        d.mainImage        ?? '',
@@ -294,6 +302,8 @@ function getData() {
     fabric:           form.fabric.trim(),
     origin:           form.origin.trim(),
     colours:          form.colours.filter(c => c.name || c.hex),
+    listingImage:          form.listingImage.trim()          || null,
+    listingLifestyleImage: form.listingLifestyleImage.trim() || null,
     heroImage:        form.heroImage.trim() || null,
     heroVideo:        form.heroVideo.trim() || null,
     mainImage:        form.mainImage.trim() || null,

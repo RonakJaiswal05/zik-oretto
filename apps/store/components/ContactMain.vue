@@ -159,23 +159,6 @@
 
         <div v-if="settings.whatsapp" class="channel-divider" />
 
-        <!-- Email -->
-        <div class="channel">
-          <div class="channel-head">
-            <svg style="width:14px;height:14px;flex-shrink:0;opacity:0.45;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-              <path d="M22 6l-10 7L2 6"/>
-            </svg>
-            <p class="label-xs text-oretto-ink/40">Email</p>
-          </div>
-          <p class="channel-body">Prefer to write to us directly? We typically respond within one business day.</p>
-          <a href="mailto:hello@oretto.com" class="cta-pill border border-oretto-ink/20 text-oretto-dark hover:bg-oretto-dark hover:text-white transition-all duration-200 inline-flex">
-            hello@oretto.com
-          </a>
-        </div>
-
-        <div class="channel-divider" />
-
         <!-- Phone -->
         <div v-if="settings.phone" class="channel">
           <div class="channel-head">
