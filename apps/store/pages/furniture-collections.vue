@@ -9,7 +9,7 @@
         style="opacity:0;transition:opacity 1.2s ease;"
         :style="mounted ? {opacity:'1'} : {}"
       >
-        <img :src="panel?.bannerImage || '/Image1.webp'" alt="Furniture collection" class="w-full h-full object-cover" style="object-position:center 40%;opacity:0.55;" />
+        <img :src="panel?.bannerImage || '/Image1.webp'" alt="Furniture collection" class="w-full h-full object-cover" style="object-position:center 78%;opacity:0.55;" />
       </div>
       <div class="relative z-10 px-5 md:px-[60px] pb-12 w-full">
         <p class="label-xs mb-3" style="color:rgba(255,255,255,0.45);">{ Maison }</p>

@@ -136,11 +136,11 @@ function animateCursor() {
 onUnmounted(() => { cancelAnimationFrame(rafId) })
 
 const projects = [
-  { id: 1, category: 'Living',   title: 'We don\'t create, we discover', image: '/Image1.webp' },
-  { id: 2, category: 'Dining',   title: 'Warmth in every grain',         image: '/Image8.webp' },
-  { id: 3, category: 'Bedroom',  title: 'Rest as ritual',                image: '/Image5.webp' },
-  { id: 4, category: 'Spaces',   title: 'Form that breathes',            image: '/Image1.webp' },
-  { id: 5, category: 'Objects',  title: 'Details that last',             image: '/Image8.webp' },
+  { id: 1, category: 'Living',  title: 'Where days slow down',      image: 'https://f005.backblazeb2.com/file/oretto-media/uploads/2026/08/d000f64a8569-featured-project-1.webp' },
+  { id: 2, category: 'Storage', title: 'Objects worth keeping',     image: 'https://f005.backblazeb2.com/file/oretto-media/uploads/2026/08/b54a76cd05a1-featured-project-2.webp' },
+  { id: 3, category: 'Details', title: 'Made to be touched',        image: 'https://f005.backblazeb2.com/file/oretto-media/uploads/2026/08/d951cf75293d-featured-project-3.webp' },
+  { id: 4, category: 'Dining',  title: 'Gathered around the table', image: 'https://f005.backblazeb2.com/file/oretto-media/uploads/2026/08/b8d80fb5ba6b-featured-project-4.webp' },
+  { id: 5, category: 'Terrace', title: 'Shade, stillness, quiet',   image: 'https://f005.backblazeb2.com/file/oretto-media/uploads/2026/08/a13fb26db31e-featured-project-5.webp' },
 ]
 
 // 2 full cards + ~30% of next card peeking
