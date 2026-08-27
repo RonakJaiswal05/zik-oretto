@@ -14,7 +14,7 @@
           :style="{ transform: `scale(${imgScale})`, opacity: imgOpacity }"
         >
           <img
-            src="/Image9.webp" alt="Oretto"
+            src="https://f005.backblazeb2.com/file/oretto-media/uploads/2026/08/4660b7ca0c0a-furniture-tagline.webp" alt="Oretto"
             :style="{ width: imgW + 'px', height: imgH + 'px', objectFit:'cover', display:'block' }"
           />
         </div>
