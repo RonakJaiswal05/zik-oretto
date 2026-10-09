@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionEl" class="relative w-full h-screen overflow-hidden">
+  <section ref="sectionEl" class="relative w-full h-[100svh] overflow-hidden">
 
     <!-- Parallax video -->
     <div
@@ -22,7 +22,7 @@
     <!-- Copy — bottom left -->
     <div class="absolute bottom-20 md:bottom-16 left-5 md:left-[27px] right-5 md:right-auto max-w-lg">
       <p class="label-xs text-white/60 mb-4 md:mb-5">Furniture — Spring 2026</p>
-      <h1 v-rise class="text-white mb-6 md:mb-7" style="font-size:52px;line-height:1.08;letter-spacing:-0.04em;">
+      <h1 v-rise class="text-white mb-6 md:mb-7" style="font-size:clamp(36px,10.5vw,52px);line-height:1.08;letter-spacing:-0.04em;">
         <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;display:block;">Not furniture.</span>
         <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">A way of thinking.</span>
       </h1>

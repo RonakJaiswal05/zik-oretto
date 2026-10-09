@@ -17,7 +17,7 @@
       <p class="label-xs text-oretto-ink/40 mb-8 md:mb-10">Our Philosophy</p>
 
       <!-- Heading -->
-      <div class="mb-4 md:mb-6" style="font-size:52px;line-height:1.15;letter-spacing:-0.04em;">
+      <div class="mb-4 md:mb-6" style="font-size:clamp(26px,7.4vw,52px);line-height:1.15;letter-spacing:-0.04em;">
         <div class="flex flex-wrap justify-center gap-x-[0.28em]">
           <span v-for="(word, i) in headingWords" :key="'h'+i" :style="wordStyle(word, i)">{{ word.text }}</span>
         </div>
@@ -27,7 +27,7 @@
       </div>
 
       <!-- Body -->
-      <div style="font-size:52px;line-height:1.15;letter-spacing:-0.04em;">
+      <div style="font-size:clamp(26px,7.4vw,52px);line-height:1.15;letter-spacing:-0.04em;">
         <div class="flex flex-wrap justify-center gap-x-[0.28em]">
           <span v-for="(word, i) in bodyWords1" :key="'b1'+i" :style="wordStyle(word, totalHeadingWords + i)">{{ word.text }}</span>
         </div>

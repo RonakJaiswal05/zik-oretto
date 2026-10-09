@@ -21,7 +21,7 @@
       <p style="font-family:'Instrument Sans',sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:0.2em;color:rgba(255,255,255,0.5);margin-bottom:18px;">
         The Oretto Experience
       </p>
-      <h2 class="text-white" style="font-size:clamp(38px,5vw,68px);line-height:1.06;letter-spacing:-0.04em;margin-bottom:6px;">
+      <h2 class="text-white" style="font-size:clamp(32px,5vw,68px);line-height:1.06;letter-spacing:-0.04em;margin-bottom:6px;">
         <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;display:block;">Where Space</span>
         <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">Becomes Still</span>
       </h2>

@@ -12,7 +12,7 @@
     <ClothingDetailRelated />
     <TheFooter />
   </div>
-  <div v-else-if="status === 'error'" class="min-h-screen flex items-center justify-center">
+  <div v-else-if="status === 'error'" class="min-h-[100svh] flex items-center justify-center">
     <div class="text-center">
       <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:rgba(17,17,17,0.4);margin-bottom:20px;">
         This piece could not be found.

@@ -19,7 +19,7 @@
 
   <section
     ref="sectionEl"
-    class="w-full h-screen bg-white flex flex-col justify-center overflow-hidden"
+    class="w-full min-h-[100svh] md:h-screen bg-white flex flex-col justify-center overflow-hidden py-16 md:py-0"
     @mousemove="onMouseMove"
   >
 
@@ -66,7 +66,7 @@
         class="group flex-none"
         style="cursor:none;"
         :style="cardStyle"
-        @mouseenter="cursorVisible = true"
+        @mouseenter="cursorVisible = canHover"
         @mouseleave="cursorVisible = false"
       >
         <!-- Image -->
@@ -110,6 +110,7 @@ const cursorEl   = ref<HTMLElement | null>(null)
 const cursorX    = ref(0)
 const cursorY    = ref(0)
 const cursorVisible = ref(false)
+const canHover      = ref(true)
 
 let rafId = 0
 let targetX = 0
@@ -133,6 +134,7 @@ function animateCursor() {
   }
 }
 
+onMounted(() => { canHover.value = window.matchMedia('(hover: hover)').matches })
 onUnmounted(() => { cancelAnimationFrame(rafId) })
 
 const projects = [
@@ -143,11 +145,16 @@ const projects = [
   { id: 5, category: 'Terrace', title: 'Shade, stillness, quiet',   image: 'https://f005.backblazeb2.com/file/oretto-media/uploads/2026/08/a13fb26db31e-featured-project-5.webp' },
 ]
 
-// 2 full cards + ~30% of next card peeking
+// Responsive card width: ~1.25 cards on phones, ~1.7 on tablets, 2 + a peek on desktop
+const vw = ref(1280)
+function syncVw() { vw.value = window.innerWidth }
+onMounted(() => { syncVw(); window.addEventListener('resize', syncVw, { passive: true }) })
+onUnmounted(() => window.removeEventListener('resize', syncVw))
+
 const cardStyle = computed(() => {
-  if (typeof window === 'undefined') return 'width:calc((100% - 20px) / 2.3)'
-  const gap = window.innerWidth < 768 ? 16 : 20
-  return `width:calc((100% - ${gap * 2}px) / 2.3)`
+  if (vw.value < 640)  return 'width:calc((100% - 16px) / 1.25)'
+  if (vw.value < 1024) return 'width:calc((100% - 20px) / 1.7)'
+  return 'width:calc((100% - 40px) / 2.3)'
 })
 
 function scroll(dir: number) {

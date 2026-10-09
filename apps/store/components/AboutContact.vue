@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionEl" class="w-full bg-white px-5 md:px-[60px]" style="padding-top:120px;padding-bottom:120px;">
+  <section ref="sectionEl" class="w-full bg-white px-5 md:px-[60px] py-16 md:py-[120px]">
     <div
       style="opacity:0;transform:translateY(16px);transition:opacity 0.9s ease 0.1s,transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.1s;"
       :style="visible ? {opacity:'1',transform:'translateY(0)'} : {}"

@@ -36,7 +36,7 @@
       </nav>
 
       <!-- Hamburger mobile -->
-      <button class="md:hidden flex flex-col justify-center gap-[5px] w-6 h-6"
+      <button class="md:hidden flex flex-col justify-center gap-[5px] w-6 h-6 p-3 -m-3 box-content"
         :class="(scrolled || darkTop || activeMenu) ? 'text-oretto-dark' : 'text-white'"
         aria-label="Menu" @click="mobileOpen = !mobileOpen">
         <span class="block h-px w-full bg-current transition-all duration-300 origin-center"
@@ -78,7 +78,7 @@
 
       <!-- Mobile icons -->
       <div class="flex md:hidden items-center gap-4">
-        <button class="icon-btn"
+        <button class="icon-btn p-3 -m-3 box-content"
           :class="(scrolled || darkTop || activeMenu) ? 'text-oretto-dark' : 'text-white'"
           aria-label="Search">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -195,14 +195,14 @@
 
     <!-- Mobile drawer -->
     <div class="md:hidden overflow-hidden transition-all duration-500"
-      :style="mobileOpen ? 'max-height:320px;opacity:1' : 'max-height:0;opacity:0'"
+      :style="mobileOpen ? 'max-height:360px;opacity:1' : 'max-height:0;opacity:0'"
       :class="(scrolled || darkTop) ? 'bg-white' : 'bg-black/90'"
       style="backdrop-filter:blur(12px);">
-      <nav class="flex flex-col px-5 py-6 gap-5 border-t"
+      <nav class="flex flex-col px-5 py-3 gap-0 border-t"
         :style="scrolled ? 'border-color:rgba(0,0,0,0.06)' : 'border-color:rgba(255,255,255,0.08)'">
         <NuxtLink v-for="item in [...leftNav, { label:'Contact Us', href:'/contact', mega:null }]"
           :key="item.label" :to="item.href"
-          class="text-[11px] uppercase tracking-[0.14em]"
+          class="text-[12px] uppercase tracking-[0.14em] py-[14px] block"
           :style="(scrolled || darkTop) ? 'color:#111111;' : 'color:rgba(255,255,255,0.85);'"
           @click="mobileOpen = false">{{ item.label }}</NuxtLink>
       </nav>

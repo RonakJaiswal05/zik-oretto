@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionEl" class="relative w-full h-screen overflow-hidden">
+  <section ref="sectionEl" class="relative w-full h-[100svh] overflow-hidden">
 
     <!-- Parallax background -->
     <div

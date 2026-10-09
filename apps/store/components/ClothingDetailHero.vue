@@ -1,5 +1,5 @@
 <template>
-  <section class="relative w-full overflow-hidden" style="height:100vh;min-height:640px;">
+  <section class="relative w-full overflow-hidden" style="height:100vh;height:100svh;min-height:640px;">
 
     <!-- Video background (autoplays muted) — hero image is the poster/thumbnail -->
     <video

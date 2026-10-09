@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionEl" class="w-full bg-white" style="padding-top:80px;padding-bottom:88px;">
+  <section ref="sectionEl" class="w-full bg-white pt-14 pb-16 md:pt-20 md:pb-[88px]">
 
     <!-- Heading -->
     <div

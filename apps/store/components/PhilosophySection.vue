@@ -1,5 +1,5 @@
 <template>
-  <section class="w-full h-screen relative overflow-hidden flex items-center">
+  <section class="w-full h-[100svh] relative overflow-hidden flex items-center">
     <!-- Actual Figma background image -->
     <div class="absolute inset-0">
       <NuxtImg

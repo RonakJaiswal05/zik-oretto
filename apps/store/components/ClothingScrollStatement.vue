@@ -3,7 +3,7 @@
   <div ref="wrapperEl" style="height:600vh;position:relative;">
 
     <section
-      style="position:sticky;top:0;height:100vh;overflow:hidden;background:#fff;"
+      style="position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#fff;"
       class="relative"
     >
 
@@ -33,13 +33,13 @@
       <!-- "One form. / Across every body." — splits apart during zoom -->
       <div ref="leftEl" class="absolute whitespace-nowrap select-none pointer-events-none z-10"
            style="left:50%;top:50%;will-change:transform;"
-           :style="{ transform:`translate(${leftX}px,-50%)`, opacity: textOpacity }">
+           :style="{ transform: leftTransform, opacity: textOpacity }">
         <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;color:#111;letter-spacing:-0.04em;line-height:1.2;"
               :style="{ fontSize: fs + 'px' }">It ain't fashion.</span>
       </div>
       <div ref="rightEl" class="absolute whitespace-nowrap select-none pointer-events-none z-10"
            style="left:50%;top:50%;will-change:transform;"
-           :style="{ transform:`translate(${rightX}px,-50%)`, opacity: textOpacity }">
+           :style="{ transform: rightTransform, opacity: textOpacity }">
         <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;color:#111;letter-spacing:-0.04em;line-height:1.2;"
             :style="{ fontSize: fs + 'px' }">This is clarity.</em>
       </div>
@@ -49,22 +49,21 @@
            :style="{ opacity: slidesOpacity }">
 
         <!-- Gradient -->
-        <div class="absolute inset-0"
-             style="background:linear-gradient(to right,rgba(0,0,0,0.72) 0%,rgba(0,0,0,0.45) 50%,rgba(0,0,0,0.18) 100%);" />
+        <div class="absolute inset-0 ss-grad" />
 
         <!-- LEFT — static heading -->
-        <div class="absolute" style="left:5%;top:50%;transform:translateY(-50%);">
-          <h2 style="font-weight:400;letter-spacing:-0.04em;line-height:1.05;color:#fff;font-size:52px;">
+        <div class="ss-left">
+          <h2 style="font-weight:400;letter-spacing:-0.04em;line-height:1.05;color:#fff;font-size:clamp(28px,8.2vw,52px);">
             <span style="display:block;font-family:'Instrument Sans',sans-serif;">This is not fashion.</span>
             <em style="display:block;font-family:'Playfair Display',serif;font-style:italic;">This is clarity.</em>
           </h2>
         </div>
 
         <!-- RIGHT — vertical line + rolling circle + slide content -->
-        <div class="absolute" style="left:54%;top:0;bottom:0;display:flex;align-items:stretch;">
+        <div class="ss-right">
 
           <!-- Full-height vertical line -->
-          <div class="relative flex-shrink-0" style="width:1px;background:rgba(255,255,255,0.3);">
+          <div class="relative flex-shrink-0 ss-line" style="width:1px;background:rgba(255,255,255,0.3);">
 
             <!-- Fixed-position circle slot — circles roll UP through here -->
             <div style="position:absolute;top:50%;transform:translateY(-50%);left:-6px;width:13px;height:13px;">
@@ -79,7 +78,7 @@
           </div>
 
           <!-- Slide text content -->
-          <div style="position:relative;width:clamp(200px,24vw,340px);margin-left:32px;">
+          <div class="ss-content">
             <div style="position:absolute;top:50%;transform:translateY(-50%);width:100%;">
               <div style="position:relative;min-height:120px;">
                 <div
@@ -88,7 +87,7 @@
                   class="absolute top-0 left-0 w-full"
                   :style="getSlideStyle(i)"
                 >
-                  <p style="font-family:'Instrument Sans',sans-serif;font-weight:400;color:#fff;letter-spacing:-0.02em;line-height:1.25;margin-bottom:12px;font-size:clamp(16px,1.5vw,24px);">
+                  <p style="font-family:'Instrument Sans',sans-serif;font-weight:400;color:#fff;letter-spacing:-0.02em;line-height:1.25;margin-bottom:12px;font-size:clamp(19px,1.5vw,24px);">
                     {{ slide.content }}
                   </p>
                   <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:rgba(255,255,255,0.52);letter-spacing:-0.01em;line-height:1.8;white-space:pre-line;">
@@ -112,6 +111,9 @@ const wrapperEl = ref<HTMLElement | null>(null)
 const leftEl    = ref<HTMLElement | null>(null)
 const rightEl   = ref<HTMLElement | null>(null)
 
+const isMobile       = ref(false)
+const leftY          = ref(0)
+const rightY         = ref(0)
 const leftX         = ref(0)
 const rightX        = ref(0)
 const imgScale      = ref(0)
@@ -122,6 +124,13 @@ const imgW          = ref(320)
 const imgH          = ref(200)
 const slidesOpacity = ref(0)
 const slideOverallP = ref(0)
+
+const leftTransform  = computed(() => isMobile.value
+  ? `translate(-50%, calc(-50% + ${leftY.value}px))`
+  : `translate(${leftX.value}px,-50%)`)
+const rightTransform = computed(() => isMobile.value
+  ? `translate(-50%, calc(-50% + ${rightY.value}px))`
+  : `translate(${rightX.value}px,-50%)`)
 
 let leftW = 0
 const INIT_GAP = 8
@@ -244,11 +253,31 @@ function update() {
   leftX.value  = -(gap + leftW)
   rightX.value =  gap
 
+  // Phones: split the two lines vertically (above / below the growing image) instead of left / right
+  isMobile.value = vw < 768
+  if (isMobile.value) {
+    const halfH = (vh * scale) / 2
+    const gapY  = 6 + Math.max(0, halfH + 28 - 6) * imgOp
+    const lineH = fs.value * 0.62
+    leftY.value  = -(gapY + lineH)
+    rightY.value =  gapY + lineH
+  }
+
   textOpacity.value = Math.max(0, 1 - Math.max(0, (p_zoom - 0.62) / 0.22))
 
   // ── Slides phase (p: 0.5 → 1.0) ──
   slidesOpacity.value = smoothstep(Math.min(1, Math.max(0, (p - 0.47) / 0.07)))
   slideOverallP.value = Math.min((Math.max(0, Math.min(1, (p - 0.5) / 0.5))) * 4, slides.length - 1 + 0.32)
+}
+
+function calcFs(vw: number) {
+  return vw < 768
+    ? Math.round(Math.min(44, Math.max(30, vw * 0.095)))
+    : Math.round(Math.min(56, Math.max(28, vw * 0.038)))
+}
+function onResize() {
+  fs.value = calcFs(window.innerWidth)
+  nextTick(() => { leftW = leftEl.value?.offsetWidth ?? leftW; update() })
 }
 
 let raf = 0
@@ -257,17 +286,19 @@ function onScroll() { cancelAnimationFrame(raf); raf = requestAnimationFrame(upd
 onMounted(() => {
   nextTick(() => {
     const vw = window.innerWidth
-    fs.value = Math.round(Math.min(56, Math.max(28, vw * 0.038)))
+    fs.value = calcFs(vw)
     nextTick(() => {
       leftW = leftEl.value?.offsetWidth ?? 240
       update()
     })
     window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize, { passive: true })
   })
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onResize)
   cancelAnimationFrame(raf)
 })
 </script>

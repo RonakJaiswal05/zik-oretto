@@ -129,12 +129,12 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 .learn-heading {
   font-family: 'Instrument Sans', sans-serif;
   font-weight: 400;
-  font-size: 52px;
+  font-size: clamp(28px, 8vw, 52px);
   line-height: 1.12;
   letter-spacing: -0.04em;
   color: #111;
   margin: 0 0 clamp(48px, 7vw, 90px);
-  white-space: nowrap;
+  white-space: normal;
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.9s ease 0.1s, transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.1s;

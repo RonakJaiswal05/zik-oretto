@@ -57,7 +57,7 @@ onMounted(() => {
 .final-banner {
   position: relative;
   width: 100%;
-  height: 100vh;
+  height:100vh;height:100svh;
   overflow: hidden;
 }
 
@@ -92,7 +92,7 @@ onMounted(() => {
   flex-direction: column;
   justify-content: center;
   height: 100%;
-  min-height: 100vh;
+  min-height:100vh;min-height:100svh;
   padding: 0 clamp(24px, 4vw, 60px);
   opacity: 0;
   transform: translateY(16px);

@@ -1,5 +1,5 @@
 <template>
-  <section class="w-full h-screen bg-white flex flex-col justify-center px-4 md:px-[27px]">
+  <section class="w-full h-[100svh] bg-white flex flex-col justify-center px-4 md:px-[27px]">
 
     <!-- Section label -->
     <p

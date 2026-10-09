@@ -1,5 +1,5 @@
 <template>
-  <section v-if="specs.length" ref="sectionEl" class="w-full bg-white px-5 md:px-[60px]" style="padding-top:80px;padding-bottom:80px;">
+  <section v-if="specs.length" ref="sectionEl" class="w-full bg-white px-5 md:px-[60px] py-14 md:py-20">
 
     <div
       class="specs-grid"
@@ -79,6 +79,6 @@ onMounted(() => {
 .spec-row.open .spec-body { grid-template-rows: 1fr; }
 .spec-body-inner { overflow: hidden; padding-bottom: 0; transition: padding-bottom 0.4s cubic-bezier(0.16,1,0.3,1); }
 .spec-row.open .spec-body-inner { padding-bottom: 20px; }
-.spec-label { font-family: 'Instrument Sans', sans-serif; font-size: 28px; color: #111; letter-spacing: -0.02em; }
+.spec-label { font-family: 'Instrument Sans', sans-serif; font-size: clamp(20px, 6vw, 28px); color: #111; letter-spacing: -0.02em; }
 .spec-value { font-family: 'Instrument Sans', sans-serif; font-size: 13px; color: rgba(17,17,17,0.45); letter-spacing: -0.01em; line-height: 1.7; }
 </style>

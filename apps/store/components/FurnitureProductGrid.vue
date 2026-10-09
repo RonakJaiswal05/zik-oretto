@@ -1,11 +1,11 @@
 <template>
-  <section class="w-full h-screen bg-white flex flex-col justify-center px-4 md:px-[27px] overflow-y-auto">
+  <section class="w-full h-[100svh] bg-white flex flex-col justify-center px-4 md:px-[27px] overflow-y-auto">
 
     <!-- Header -->
     <div class="flex items-end justify-between mb-6 md:mb-8">
       <div>
         <p class="label-xs text-oretto-ink/35 mb-2">The Edit</p>
-        <h2 v-rise style="font-size:52px;line-height:1.08;letter-spacing:-0.04em;font-weight:400;">
+        <h2 v-rise style="font-size:clamp(28px,8.2vw,52px);line-height:1.08;letter-spacing:-0.04em;font-weight:400;">
           <span style="font-family:'Instrument Sans',sans-serif;display:block;">Selected</span>
           <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">Pieces.</em>
         </h2>

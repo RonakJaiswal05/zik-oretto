@@ -1,9 +1,9 @@
 <template>
-  <section ref="sectionEl" class="w-full flex" style="height:100vh;">
+  <section ref="sectionEl" class="w-full flex flex-col md:flex-row md:h-screen">
 
     <!-- ── Left — Men ── -->
     <div
-      class="relative overflow-hidden flex-1 group cursor-pointer"
+      class="relative overflow-hidden flex-1 group cursor-pointer min-h-[58svh] md:min-h-0"
       @mouseenter="hover = 'men'"
       @mouseleave="hover = null"
     >
@@ -48,7 +48,7 @@
 
     <!-- ── Right — Women ── -->
     <div
-      class="relative overflow-hidden flex-1 group cursor-pointer"
+      class="relative overflow-hidden flex-1 group cursor-pointer min-h-[58svh] md:min-h-0"
       @mouseenter="hover = 'women'"
       @mouseleave="hover = null"
     >

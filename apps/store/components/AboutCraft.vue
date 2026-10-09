@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionEl" class="w-full bg-white" style="padding-top:0;padding-bottom:100px;">
+  <section ref="sectionEl" class="w-full bg-white pb-16 md:pb-[100px]">
     <div
       class="craft-grid"
       style="opacity:0;transform:translateY(18px);transition:opacity 0.9s ease 0.1s,transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.1s;"

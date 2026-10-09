@@ -19,7 +19,7 @@
       />
       <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
       <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
-        <h3 v-rise class="text-white mb-4" style="font-size:52px;line-height:1.08;letter-spacing:-0.04em;">
+        <h3 v-rise class="text-white mb-4" style="font-size:clamp(28px,8.2vw,52px);line-height:1.08;letter-spacing:-0.04em;">
           <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;">{{ panel.headingMain }}</span>
           <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;">{{ panel.headingItalic }}</span>
         </h3>

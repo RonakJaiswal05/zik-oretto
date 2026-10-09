@@ -1,5 +1,5 @@
 <template>
-  <section class="relative w-full h-screen overflow-hidden">
+  <section class="relative w-full h-[100svh] overflow-hidden">
 
     <!-- Full-width parallax video -->
     <div

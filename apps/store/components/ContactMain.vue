@@ -17,7 +17,7 @@
     </div>
 
     <!-- Full-width divider -->
-    <div style="border-top:1px solid rgba(17,17,17,0.08);margin:0 60px;" />
+    <div class="mx-5 md:mx-[60px]" style="border-top:1px solid rgba(17,17,17,0.08);" />
 
     <!-- ── Two columns ── -->
     <div
@@ -256,11 +256,11 @@ onMounted(() => {
 .two-col {
   display: flex;
   flex-direction: column;
-  gap: 64px;
-  padding: 64px 60px 96px;
+  gap: 56px;
+  padding: 40px 20px 72px;
 }
 @media (min-width: 768px) {
-  .two-col { flex-direction: row; gap: 80px; }
+  .two-col { flex-direction: row; gap: 80px; padding: 64px 60px 96px; }
 }
 
 .contact-left  { flex: none; width: 100%; }

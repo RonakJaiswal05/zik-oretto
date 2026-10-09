@@ -4,7 +4,7 @@
 
       <!-- Header row -->
       <div class="flex items-center justify-between mb-6 md:mb-8">
-        <h2 v-rise style="font-family:'Instrument Sans',sans-serif;font-size:52px;font-weight:400;letter-spacing:-0.04em;line-height:1.08;color:#111111;">
+        <h2 v-rise style="font-family:'Instrument Sans',sans-serif;font-size:clamp(28px,8.2vw,52px);font-weight:400;letter-spacing:-0.04em;line-height:1.08;color:#111111;">
           {{ heading.headingMain || 'Selected' }} <em style="font-family:'Playfair Display',serif;font-style:italic;">{{ heading.headingItalic || 'Pieces.' }}</em>
         </h2>
         <NuxtLink :to="viewAllHref" class="flex items-center gap-2 text-[10px] uppercase text-oretto-ink/70 hover:text-oretto-ink transition-colors duration-200" style="font-family:'Instrument Sans',sans-serif;letter-spacing:0.14em;">

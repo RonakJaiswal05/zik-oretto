@@ -1,6 +1,6 @@
 <template>
   <section ref="sectionEl" class="w-full bg-white overflow-hidden">
-    <div class="flex flex-col md:flex-row min-h-screen">
+    <div class="flex flex-col md:flex-row min-h-[100svh]">
 
       <!-- Left — editorial copy -->
       <div

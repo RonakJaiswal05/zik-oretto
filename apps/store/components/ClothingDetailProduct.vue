@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionEl" class="w-full bg-white" style="padding-top:80px;padding-bottom:80px;">
+  <section ref="sectionEl" class="w-full bg-white md:py-20">
 
     <div
       class="product-grid"
@@ -117,7 +117,7 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 48px;
-  padding: 80px 20px 80px;
+  padding: 28px 20px 56px;
 }
 @media (min-width: 768px) {
   .product-grid { flex-direction: row; gap: 0; padding: 0 60px 0 0; align-items: center; }

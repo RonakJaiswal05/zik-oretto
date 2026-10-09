@@ -4,6 +4,8 @@
     class="hero-slider"
     @mousemove="onMouseMove"
     @mouseleave="onMouseLeave"
+    @touchstart.passive="onTouchStart"
+    @touchend.passive="onTouchEnd"
     @click="onClick"
   >
     <!-- Slides -->
@@ -47,7 +49,7 @@
         class="absolute bottom-20 md:bottom-16 left-5 md:left-[27px] right-5 md:right-auto max-w-lg"
       >
         <p v-if="currentSlide.label" class="label-xs text-white/60 mb-4 md:mb-5">{{ currentSlide.label }}</p>
-        <h1 class="text-white mb-6 md:mb-7" style="font-size:52px;line-height:1.08;letter-spacing:-0.04em;">
+        <h1 class="text-white mb-6 md:mb-7" style="font-size:clamp(36px,10.5vw,52px);line-height:1.08;letter-spacing:-0.04em;">
           <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;display:block;">{{ currentSlide.headingMain || 'Quiet luxury,' }}</span>
           <span v-if="currentSlide.headingItalic" style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">{{ currentSlide.headingItalic }}</span>
         </h1>
@@ -160,8 +162,33 @@ function onMouseLeave() {
   cursorVisible.value = false
 }
 
-function onClick() {
-  cursorSide.value === 'left' ? prev() : next()
+// Touch: swipe left/right to change slide
+let touchX = 0
+let touchY = 0
+let swiped = false
+function onTouchStart(e: TouchEvent) {
+  touchX = e.touches[0].clientX
+  touchY = e.touches[0].clientY
+  swiped = false
+}
+function onTouchEnd(e: TouchEvent) {
+  const t  = e.changedTouches[0]
+  const dx = t.clientX - touchX
+  const dy = t.clientY - touchY
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    dx < 0 ? next() : prev()
+    swiped = true
+  }
+}
+
+function onClick(e: MouseEvent) {
+  if (swiped) { swiped = false; return }
+  // Don't flip the slide when the tap/click was on the CTA link
+  if ((e.target as HTMLElement | null)?.closest('a')) return
+  const el = sectionEl.value
+  if (!el) return
+  const rect = el.getBoundingClientRect()
+  e.clientX - rect.left < rect.width / 2 ? prev() : next()
 }
 </script>
 
@@ -169,7 +196,8 @@ function onClick() {
 .hero-slider {
   position: relative;
   width: 100%;
-  height: 100vh;
+  height:100vh;height:100svh;
+  height: 100svh;
   overflow: hidden;
   cursor: none;
 }
@@ -257,6 +285,9 @@ function onClick() {
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   box-shadow: 0 0 0 1px rgba(255,255,255,0.12) inset;
+}
+@media (hover: none) {
+  .hero-cursor { display: none; }
 }
 .hero-cursor--visible {
   opacity: 1;

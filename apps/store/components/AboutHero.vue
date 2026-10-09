@@ -227,9 +227,9 @@ onUnmounted(() => {
 .body-lead {
   font-family: 'Instrument Sans', sans-serif;
   font-weight: 400;
-  font-size: 50px;
-  letter-spacing: -3px;
-  line-height: 51px;
+  font-size: clamp(28px, 8.6vw, 50px);
+  letter-spacing: -0.06em;
+  line-height: 1.05;
   color: #111;
   margin: 0 0 20px;
 }
@@ -237,9 +237,9 @@ onUnmounted(() => {
 .body-sub {
   font-family: 'Instrument Sans', sans-serif;
   font-weight: 400;
-  font-size: 28px;
+  font-size: clamp(18px, 5.2vw, 28px);
   line-height: 1.25;
-  letter-spacing: -2px;
+  letter-spacing: -0.07em;
   color: #555;
   margin: 0;
 }

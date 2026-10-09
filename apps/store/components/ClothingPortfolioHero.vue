@@ -21,7 +21,7 @@
     </div>
 
     <!-- Divider -->
-    <div style="border-top:1px solid rgba(17,17,17,0.08);margin:0 60px;" />
+    <div class="mx-5 md:mx-[60px]" style="border-top:1px solid rgba(17,17,17,0.08);" />
 
     <!-- ── Card Grid ── -->
     <div

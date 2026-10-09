@@ -13,7 +13,7 @@
             <span style="font-family:'Instrument Sans',sans-serif;">Fabric </span><em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;">as it is.</em>
           </h3>
         </div>
-        <div style="display:flex;gap:8px;">
+        <div class="gallery-arrows" style="display:flex;gap:8px;">
           <button class="nav-arrow" :class="{ disabled: offset === 0 }" aria-label="Previous" @click="prev">
             <svg width="16" height="16" viewBox="0 0 12 12" fill="none">
               <path d="M8 2L4 6l4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -93,5 +93,17 @@ onMounted(() => {
 .gallery-card:hover .card-overlay { opacity: 1; }
 .card-title { font-family: 'Instrument Sans', sans-serif; font-size: 18px; font-weight: 400; color: #fff; letter-spacing: -0.02em; margin-bottom: 8px; }
 .card-desc { font-family: 'Instrument Sans', sans-serif; font-size: 12.5px; color: rgba(255,255,255,0.72); line-height: 1.65; letter-spacing: -0.01em; white-space: pre-line; }
-@media (max-width: 639px) { .track { width: 500%; } .gallery-card { flex: 0 0 20%; aspect-ratio: 4 / 3; } }
+/* Touch devices: no hover, so always show the caption */
+@media (hover: none) { .card-overlay { opacity: 1; } }
+/* Phones: native swipeable strip (scroll-snap) instead of the arrow carousel,
+   so every card is reachable and the section sizes to its content */
+@media (max-width: 639px) {
+  section { height: auto !important; min-height: 0 !important; padding-bottom: 28px; }
+  .gallery-arrows { display: none !important; }
+  .track-wrap { flex: none; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .track-wrap::-webkit-scrollbar { display: none; }
+  .track { width: max-content; height: auto; gap: 12px; padding: 0 20px; transform: none !important; transition: none !important; }
+  .gallery-card { flex: 0 0 78vw; aspect-ratio: 7 / 10; scroll-snap-align: center; border-radius: 4px; }
+  .card-overlay { padding: 22px 18px; }
+}
 </style>

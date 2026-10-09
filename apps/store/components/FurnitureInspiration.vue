@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionEl" class="w-full h-screen relative overflow-hidden">
+  <section ref="sectionEl" class="w-full h-[100svh] relative overflow-hidden">
 
     <!-- Parallax background -->
     <div
@@ -23,7 +23,7 @@
         <h2
           v-rise
           class="text-white"
-          style="font-size:52px;line-height:1.1;letter-spacing:-0.04em;max-width:520px;"
+          style="font-size:clamp(28px,8.2vw,52px);line-height:1.1;letter-spacing:-0.04em;max-width:520px;"
         >
           <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;display:block;">A space that</span>
           <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">speaks for itself.</span>

@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionEl" class="w-full bg-white" style="padding-top:80px;padding-bottom:80px;">
+  <section ref="sectionEl" class="w-full bg-white md:py-20">
 
     <div
       class="secondary-grid"
@@ -65,7 +65,7 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.secondary-grid { display: flex; flex-direction: column; gap: 48px; padding: 80px 20px; }
+.secondary-grid { display: flex; flex-direction: column; gap: 36px; padding: 28px 20px 56px; }
 @media (min-width: 768px) { .secondary-grid { flex-direction: row; gap: 0; padding: 0 0 0 60px; align-items: center; } }
 .sec-img { width: 100%; aspect-ratio: 1200/680; overflow: hidden; border-radius: 4px; }
 .sec-text { width: 100%; padding: 20px 0; display: flex; flex-direction: column; justify-content: center; }

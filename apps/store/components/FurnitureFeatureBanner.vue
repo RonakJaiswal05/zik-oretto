@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionEl" class="w-full h-screen relative overflow-hidden">
+  <section ref="sectionEl" class="w-full h-[100svh] relative overflow-hidden">
 
     <!-- Parallax image -->
     <div
@@ -20,7 +20,7 @@
         <h2
           v-rise
           class="text-white"
-          style="font-size:52px;line-height:1.08;letter-spacing:-0.04em;"
+          style="font-size:clamp(28px,8.2vw,52px);line-height:1.08;letter-spacing:-0.04em;"
         >
           <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;display:block;">Not furniture.</span>
           <span style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">A way of thinking.</span>

@@ -90,7 +90,7 @@ onMounted(() => {
   setTimeout(() => { phase.value = 1 }, 80)
   setTimeout(() => { phase.value = 2 }, 900)
 
-  const duration = 2600
+  const duration = window.innerWidth < 768 ? 1700 : 2600
   const start    = performance.now()
 
   const tick = (now: number) => {

@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionEl" class="w-full bg-white" style="padding-top:100px;padding-bottom:100px;">
+  <section ref="sectionEl" class="w-full bg-white py-16 md:py-[100px]">
     <div
       class="mission-grid px-5 md:px-[60px]"
       style="opacity:0;transform:translateY(18px);transition:opacity 0.9s ease 0.1s,transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.1s;"

@@ -79,4 +79,8 @@ onMounted(() => {
 }
 .thumb-btn:hover { transform: translateY(-3px); }
 .thumb-btn.active { border-color: #fff; }
+@media (max-width: 639px) {
+  section { aspect-ratio: auto !important; min-height: 66svh !important; max-height: none !important; }
+  .thumb-btn { width: 60px; height: 42px; }
+}
 </style>

@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionEl" class="w-full bg-white px-5 md:px-[60px]" style="padding-top:80px;padding-bottom:88px;">
+  <section ref="sectionEl" class="w-full bg-white px-5 md:px-[60px] pt-14 pb-16 md:pt-20 md:pb-[88px]">
 
     <div
       style="opacity:0;transform:translateY(16px);transition:opacity 0.9s ease 0.1s,transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.1s;"

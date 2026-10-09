@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionEl" class="w-full relative overflow-hidden" style="height:100vh;">
+  <section ref="sectionEl" class="w-full relative overflow-hidden" style="height:100vh;height:100svh;">
 
     <div
       class="absolute inset-x-0 will-change-transform"

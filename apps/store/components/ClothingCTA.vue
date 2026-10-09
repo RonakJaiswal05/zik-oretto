@@ -1,8 +1,8 @@
 <template>
   <section
     ref="sectionEl"
-    class="w-full bg-white flex flex-col items-center justify-center text-center px-5 md:px-[27px]"
-    style="min-height:60vh;padding-top:80px;padding-bottom:80px;"
+    class="w-full bg-white flex flex-col items-center justify-center text-center px-5 md:px-[27px] py-16 md:py-20"
+    style="min-height:60vh;"
   >
     <div
       style="opacity:0;transform:translateY(20px);transition:opacity 0.9s ease 0.1s,transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.1s;"

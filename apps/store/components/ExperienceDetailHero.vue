@@ -17,7 +17,7 @@
     <!-- ── Full-width hero image ── -->
     <div
       class="relative w-full overflow-hidden"
-      style="height:100vh;min-height:480px;opacity:0;transition:opacity 0.9s ease 0.2s;"
+      style="height:100vh;height:100svh;min-height:480px;opacity:0;transition:opacity 0.9s ease 0.2s;"
       :style="visible ? { opacity:'1' } : {}"
       @click.self="activeSpot = null"
     >

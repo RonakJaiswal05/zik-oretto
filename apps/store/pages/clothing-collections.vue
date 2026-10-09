@@ -33,7 +33,7 @@
     </div>
 
     <!-- Grid -->
-    <section class="px-5 md:px-[60px]" style="padding-top:56px;padding-bottom:100px;">
+    <section class="px-5 md:px-[60px] pt-10 pb-16 md:pt-14 md:pb-[100px]">
       <div v-if="pending" class="product-grid">
         <div v-for="i in 8" :key="i" class="animate-pulse bg-neutral-100 rounded" style="aspect-ratio:3/4;" />
       </div>

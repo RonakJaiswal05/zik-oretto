@@ -1,5 +1,5 @@
 <template>
-  <section id="furniture-collection" ref="sectionEl" class="w-full h-screen bg-white px-5 md:px-[27px] pt-20 md:pt-24 pb-12 flex flex-col gap-8 overflow-hidden">
+  <section id="furniture-collection" ref="sectionEl" class="w-full min-h-[100svh] md:h-screen bg-white px-5 md:px-[27px] pt-20 md:pt-24 pb-12 flex flex-col gap-8 md:overflow-hidden">
 
     <!-- Header row -->
     <div
@@ -9,7 +9,7 @@
     >
       <div>
         <p class="label-xs text-oretto-ink/35 mb-3" style="font-family:'Instrument Sans',sans-serif;">The Collection — Spring 2026</p>
-        <h2 style="font-size:52px;line-height:1.08;letter-spacing:-0.04em;color:#111;">
+        <h2 style="font-size:clamp(28px,8.2vw,52px);line-height:1.08;letter-spacing:-0.04em;color:#111;">
           <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;display:block;">Pieces that</span>
           <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">hold the room.</em>
         </h2>

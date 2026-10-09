@@ -1,7 +1,7 @@
 <template>
   <section
     ref="sectionEl"
-    class="w-full h-screen bg-white flex flex-col items-center justify-center text-center px-5 md:px-[27px]"
+    class="w-full min-h-[100svh] md:h-screen bg-white flex flex-col items-center justify-center text-center px-5 md:px-[27px] py-16 md:py-0"
   >
 
     <div
@@ -10,7 +10,7 @@
     >
       <h2
         v-rise
-        style="font-size:52px;line-height:1.08;letter-spacing:-0.04em;margin-bottom:16px;"
+        style="font-size:clamp(28px,8.2vw,52px);line-height:1.08;letter-spacing:-0.04em;margin-bottom:16px;"
       >
         <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;color:#111111;display:block;">If it feels right,</span>
         <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;color:#111111;display:block;">it is.</em>

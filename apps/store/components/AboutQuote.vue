@@ -1,5 +1,5 @@
 <template>
-  <section ref="sectionEl" class="w-full relative overflow-hidden" style="background:#111;padding-top:120px;padding-bottom:120px;">
+  <section ref="sectionEl" class="w-full relative overflow-hidden py-16 md:py-[120px]" style="background:#111;">
 
     <!-- Subtle background image -->
     <div class="absolute inset-0" style="opacity:0.08;">
