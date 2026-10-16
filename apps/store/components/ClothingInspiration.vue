@@ -60,6 +60,7 @@ const inView    = ref(false)
 let rafId: number
 
 function onScroll() {
+  if (window.innerWidth < 768) return
   rafId = requestAnimationFrame(() => {
     if (!sectionEl.value) return
     const rect  = sectionEl.value.getBoundingClientRect()

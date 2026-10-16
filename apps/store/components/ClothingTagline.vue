@@ -55,6 +55,7 @@ const lightVisible= ref(false)
 let rafId: number
 
 function onScroll() {
+  if (window.innerWidth < 768) return
   rafId = requestAnimationFrame(() => {
     if (darkEl.value) {
       const rect  = darkEl.value.getBoundingClientRect()

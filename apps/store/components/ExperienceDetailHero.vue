@@ -258,4 +258,9 @@ onMounted(() => {
   background: rgba(255,255,255,0.22);
   border-color: rgba(255,255,255,0.75);
 }
+
+/* mobile-type */
+@media (max-width: 767px) {
+  .card-enquire { font-size: 12px; }
+}
 </style>

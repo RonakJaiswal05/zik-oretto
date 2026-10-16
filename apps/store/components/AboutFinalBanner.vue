@@ -184,4 +184,9 @@ onMounted(() => {
   color: rgba(255,255,255,0.65);
   margin: 0;
 }
+
+/* mobile-type */
+@media (max-width: 767px) {
+  .final-btn { font-size: 12px; }
+}
 </style>

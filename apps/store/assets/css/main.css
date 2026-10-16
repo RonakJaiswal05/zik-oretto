@@ -167,3 +167,26 @@ html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%;
   .footer-link { padding: 6px 0; }
   .legal-link  { display: inline-block; padding: 8px 0; }
 }
+
+/* ── Mobile typography, tap targets, motion (phones) ── */
+@media (max-width: 767px) {
+  .label-xs, .nav-link, .filter-btn, [class*="text-[9px]"], [class*="text-[10px]"], [class*="text-[11px]"] { font-size: 11px !important; }
+  .cta-pill, .cta-pill-dark { font-size: 11px; padding: 14px 24px; min-height: 44px; }
+  .filter-btn { padding: 11px 18px; min-height: 40px; }
+
+  [style*="font-size:9px"],  [style*="font-size: 9px"]  { font-size: 11px !important; }
+  [style*="font-size:10px"], [style*="font-size: 10px"] { font-size: 11px !important; }
+  [style*="font-size:11px"], [style*="font-size: 11px"] { font-size: 12px !important; }
+  [style*="font-size:12px"], [style*="font-size: 12px"] { font-size: 13px !important; }
+  [style*="font-size:13px"], [style*="font-size: 13px"] { font-size: 14px !important; }
+
+  /* Scroll parallax is disabled on phones: steadier scrolling, no image-edge reveal */
+  .will-change-transform { transform: none !important; top: 0 !important; bottom: 0 !important; height: 100% !important; will-change: auto; }
+
+  /* Heavy blur filters are expensive on mobile GPUs */
+  [style*="blur("] { filter: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

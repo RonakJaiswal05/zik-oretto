@@ -152,4 +152,9 @@ onMounted(() => {
     height: 260px !important;
   }
 }
+
+/* mobile-type */
+@media (max-width: 767px) {
+  .view-link { font-size: 11px; }
+}
 </style>

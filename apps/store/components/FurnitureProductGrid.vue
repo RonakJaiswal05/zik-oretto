@@ -1,5 +1,5 @@
 <template>
-  <section class="w-full h-[100svh] bg-white flex flex-col justify-center px-4 md:px-[27px] overflow-y-auto">
+  <section class="w-full min-h-[100svh] md:h-[100svh] bg-white flex flex-col justify-center px-4 md:px-[27px] py-16 md:py-0 md:overflow-y-auto">
 
     <!-- Header -->
     <div class="flex items-end justify-between mb-6 md:mb-8">
@@ -47,7 +47,7 @@
         <p class="label-xs text-oretto-muted mb-1">{{ item.category }}</p>
         <h3
           class="text-oretto-ink"
-          style="font-family:'Instrument Sans',sans-serif;font-size:12px;md:font-size:13px;line-height:1.35;letter-spacing:-0.01em;"
+          style="font-family:'Instrument Sans',sans-serif;font-size:13px;line-height:1.35;letter-spacing:-0.01em;"
         >{{ item.name }}</h3>
       </div>
     </div>

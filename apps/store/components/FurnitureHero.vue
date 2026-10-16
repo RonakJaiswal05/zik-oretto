@@ -61,6 +61,7 @@ const { data: panels } = await useAsyncData('collection-panels', () => $fetch('/
 const heroVideo = computed(() => (panels.value as any)?.furniture?.heroVideo || null)
 
 function onScroll() {
+  if (window.innerWidth < 768) return
   rafId = requestAnimationFrame(() => {
     offset.value = window.scrollY * 0.4
   })

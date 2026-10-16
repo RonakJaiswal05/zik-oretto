@@ -176,4 +176,10 @@ onMounted(() => {
   0%   { clip-path: inset(0 0 0%   0); }
   100% { clip-path: inset(0 0 100% 0); }
 }
+
+/* mobile-type */
+@media (max-width: 767px) {
+  /* ── Counter ── */
+.counter { font-size: 11px; }
+}
 </style>

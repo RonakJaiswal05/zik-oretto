@@ -339,4 +339,10 @@ onMounted(() => {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* mobile-type */
+@media (max-width: 767px) {
+  /* Label */
+.fl { font-size: 11px; }
+}
 </style>

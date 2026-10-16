@@ -243,4 +243,12 @@ onUnmounted(() => {
   color: #555;
   margin: 0;
 }
+
+@media (max-width: 767px) {
+  .body-lead { letter-spacing: -0.045em; line-height: 1.12; }
+  .body-sub  { letter-spacing: -0.03em; line-height: 1.4; font-size: clamp(16px, 4.6vw, 22px); }
+  .word      { filter: none; transition: color 0.35s ease; }
+  .statement-text { filter: none; }
+  .hero-statement { height: 72svh; }
+}
 </style>

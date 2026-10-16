@@ -41,6 +41,7 @@ const ready  = ref(false)
 let rafId: number
 
 function onScroll() {
+  if (window.innerWidth < 768) return
   rafId = requestAnimationFrame(() => { offset.value = window.scrollY })
 }
 

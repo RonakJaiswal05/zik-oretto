@@ -512,4 +512,14 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 .mega-enter-from { opacity: 0; transform: translateY(-8px); }
 .mega-leave-to   { opacity: 0; transform: translateY(-4px); }
+
+/* mobile-type */
+@media (max-width: 767px) {
+  /* ─── Nav links ─── */
+.nav-link { font-size: 12px; }
+  .m-eyebrow { font-size: 11px; }
+  .m-desc { font-size: 12px; }
+  .m-cta { font-size: 11px; }
+  .m-col-head { font-size: 11px; }
+}
 </style>

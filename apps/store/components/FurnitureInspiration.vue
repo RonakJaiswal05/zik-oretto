@@ -151,6 +151,7 @@ function cardPosition(pin: Pin): Record<string, string> {
 }
 
 function onScroll() {
+  if (window.innerWidth < 768) return
   rafId = requestAnimationFrame(() => {
     if (!sectionEl.value) return
     const rect  = sectionEl.value.getBoundingClientRect()
@@ -273,5 +274,10 @@ onUnmounted(() => {
 .card-leave-to {
   opacity: 0;
   transform: translateY(8px) scale(0.97);
+}
+
+/* mobile-type */
+@media (max-width: 767px) {
+  .card-cat { font-size: 11px; }
 }
 </style>

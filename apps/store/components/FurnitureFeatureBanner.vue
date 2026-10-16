@@ -59,6 +59,7 @@ const inView    = ref(false)
 let rafId: number
 
 function onScroll() {
+  if (window.innerWidth < 768) return
   rafId = requestAnimationFrame(() => {
     if (!sectionEl.value) return
     const rect  = sectionEl.value.getBoundingClientRect()
@@ -66,7 +67,8 @@ function onScroll() {
     if (rect.bottom < 0 || rect.top > viewH) return
     const sectionCentre = rect.top + rect.height / 2
     const viewCentre    = viewH / 2
-    offset.value = (sectionCentre - viewCentre) * 0.35
+    const lim = rect.height * 0.14
+    offset.value = Math.max(-lim, Math.min(lim, (sectionCentre - viewCentre) * 0.35))
   })
 }
 

@@ -200,4 +200,9 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
     height: 300px;
   }
 }
+
+/* mobile-type */
+@media (max-width: 767px) {
+  .learn-label { font-size: 12px; }
+}
 </style>

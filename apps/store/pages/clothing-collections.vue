@@ -130,4 +130,9 @@ const { data: products, pending } = await useAsyncData(
 .card-img { aspect-ratio: 3/4; position: relative; overflow: hidden; background: #f5f4f2; }
 .card-img-primary { position: relative; z-index: 1; }
 .card-img-hover   { position: absolute; inset: 0; z-index: 2; }
+
+/* mobile-type */
+@media (max-width: 767px) {
+  .filter-tab { font-size: 12px; }
+}
 </style>

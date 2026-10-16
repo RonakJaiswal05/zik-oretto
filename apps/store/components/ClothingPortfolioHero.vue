@@ -177,4 +177,10 @@ onMounted(() => {
     gap: 14px;
   }
 }
+
+/* mobile-type */
+@media (max-width: 767px) {
+  .quick-view-pill { font-size: 11px; }
+  .view-link { font-size: 11px; }
+}
 </style>

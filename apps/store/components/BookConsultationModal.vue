@@ -149,4 +149,9 @@ function handleClose() {
 
 .modal-fade-enter-active, .modal-fade-leave-active { transition: opacity 0.25s ease; }
 .modal-fade-enter-from, .modal-fade-leave-to { opacity: 0; }
+
+/* mobile-type */
+@media (max-width: 767px) {
+  .modal-label { font-size: 11px; }
+}
 </style>

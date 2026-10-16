@@ -204,4 +204,10 @@ onMounted(() => {
   transition: color 0.2s;
 }
 .legal-link:hover { color: rgba(17,17,17,0.65); }
+
+/* mobile-type */
+@media (max-width: 767px) {
+  .col-label { font-size: 11px; }
+  .legal-link { font-size: 11px; }
+}
 </style>

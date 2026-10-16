@@ -202,4 +202,9 @@ onMounted(() => {
   .persp-copy  { grid-template-columns: 1fr; }
   .persp-grid  { grid-template-columns: 1fr; }
 }
+
+/* mobile-type */
+@media (max-width: 767px) {
+  .persp-card-sub { font-size: 11px; }
+}
 </style>
