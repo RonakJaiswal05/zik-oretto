@@ -16,7 +16,7 @@
         class="hero-portrait"
         :style="{ transform: `translateX(-50%) translateY(calc(-50% + ${portraitY}px))` }"
       >
-        <NuxtImg src="https://f005.backblazeb2.com/file/oretto-media/uploads/2026/08/88b165eb038c-about-hero.webp" alt="Oretto portrait" loading="eager" sizes="sm:50vw md:30vw" width="500" height="700" />
+        <NuxtImg src="https://oretto.com/media/uploads/2026/08/88b165eb038c-about-hero.webp" alt="Oretto portrait" loading="eager" sizes="sm:50vw md:30vw" width="500" height="700" />
       </div>
       <img src="/Orettobottom.svg" class="hero-svg" alt="Oretto" />
     </div>

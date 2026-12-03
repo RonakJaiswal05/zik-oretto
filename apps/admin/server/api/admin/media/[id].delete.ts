@@ -40,8 +40,8 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 409, message: `File is used in: ${names}` })
   }
 
-  // Delete from B2 then DB
-  await b2Delete(row.b2Key)
+  // Delete the file (server disk or B2) then the DB row
+  await deleteMediaFile(row.b2Key)
   db.delete(media).where(eq(media.id, id)).run()
 
   return { ok: true }

@@ -15,9 +15,11 @@
       class="slide"
       :class="{ 'slide--active': i === current }"
     >
+      <!-- Only the visible slide autoplays; hidden slides don't download until shown -->
       <video
         v-if="slide.type === 'video'"
-        autoplay
+        :ref="el => { videoEls[i] = el as HTMLVideoElement | null }"
+        :autoplay="i === current"
         muted
         loop
         playsinline
@@ -143,6 +145,15 @@ const cursorVisible = ref(false)
 const currentSlide = computed(() => slides.value[current.value] ?? slides.value[0])
 
 function pad(n: number) { return String(n).padStart(2, '0') }
+
+const videoEls: (HTMLVideoElement | null)[] = []
+watch(current, (active) => {
+  videoEls.forEach((v, i) => {
+    if (!v) return
+    if (i === active) v.play().catch(() => {})
+    else v.pause()
+  })
+})
 
 function next() { current.value = (current.value + 1) % slides.value.length }
 function prev() { current.value = (current.value - 1 + slides.value.length) % slides.value.length }

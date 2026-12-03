@@ -82,7 +82,7 @@ const cards = [
   },
   {
     id: 4,
-    image: 'https://f005.backblazeb2.com/file/oretto-media/uploads/2026/08/db66bc9288d3-clothing-fit-identity.webp',
+    image: 'https://oretto.com/media/uploads/2026/08/db66bc9288d3-clothing-fit-identity.webp',
     heading: 'Fit & Identity',
     body: [
       'Clothing should not change you. It should reveal you.',

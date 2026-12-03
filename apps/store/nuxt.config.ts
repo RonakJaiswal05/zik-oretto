@@ -41,6 +41,9 @@ export default defineNuxtConfig({
   },
 
   image: {
+    // The production VPS's virtual CPU lacks SSE4, so sharp (used by ipx) can't run there.
+    // Its apps/store/.env sets IMAGE_PROVIDER=none to serve images as-is.
+    provider: process.env.IMAGE_PROVIDER || 'ipx',
     quality: 80,
     format: ['webp'],
     screens: {

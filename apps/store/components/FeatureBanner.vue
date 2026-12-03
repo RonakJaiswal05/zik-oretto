@@ -7,7 +7,8 @@
       style="top:-20%;height:140%;"
       :style="{ transform: `translateY(${offset}px)` }"
     >
-      <video autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover">
+      <!-- Starts downloading only when scrolled near, and pauses when out of view -->
+      <video ref="videoEl" muted loop playsinline preload="none" class="w-full h-full object-cover">
         <source :src="`/${video.replace(/\.mp4$/i, '.webm')}`" type="video/webm" />
         <source :src="`/${video}`" type="video/mp4" />
       </video>
@@ -60,9 +61,23 @@ function onScroll() {
   })
 }
 
-onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
+const videoEl = ref<HTMLVideoElement | null>(null)
+let observer: IntersectionObserver | null = null
+
+onMounted(() => {
+  window.addEventListener('scroll', onScroll, { passive: true })
+  const v = videoEl.value
+  if (!v) return
+  if (!('IntersectionObserver' in window)) { v.play().catch(() => {}); return }
+  observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) v.play().catch(() => {})
+    else v.pause()
+  }, { rootMargin: '300px 0px' })
+  observer.observe(v)
+})
 onUnmounted(() => {
   window.removeEventListener('scroll', onScroll)
   cancelAnimationFrame(rafId)
+  observer?.disconnect()
 })
 </script>

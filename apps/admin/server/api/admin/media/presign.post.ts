@@ -13,6 +13,7 @@ export default defineEventHandler(async (event) => {
   if (!filename || !mimeType || !size) {
     throw createError({ statusCode: 400, message: 'filename, mimeType, and size are required' })
   }
+  assertAllowedType(mimeType)
 
   const ext       = extname(filename).toLowerCase() || '.bin'
   const safe      = filename.replace(/[^a-z0-9.\-_]/gi, '_').toLowerCase()
@@ -21,9 +22,11 @@ export default defineEventHandler(async (event) => {
   const yyyy      = now.getUTCFullYear()
   const mm        = String(now.getUTCMonth() + 1).padStart(2, '0')
   const key       = `uploads/${yyyy}/${mm}/${rand}-${safe}`
-  const publicUrl = b2PublicUrl(key)
+  const publicUrl = mediaPublicUrl(key)
 
-  const presignedUrl = await b2PresignPut(key, mimeType, size)
+  const presignedUrl = localMedia()
+    ? signedUploadUrl(key, size, mimeType)
+    : await b2PresignPut(key, mimeType, size)
 
   return { presignedUrl, key, publicUrl }
 })

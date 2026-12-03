@@ -53,7 +53,7 @@
       @mouseleave="hover = null"
     >
       <NuxtImg
-        src="https://f005.backblazeb2.com/file/oretto-media/uploads/2026/08/85ca406d7732-clothing-women-panel.webp"
+        src="https://oretto.com/media/uploads/2026/08/85ca406d7732-clothing-women-panel.webp"
         alt="Women"
         loading="lazy"
         class="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 ease-out"

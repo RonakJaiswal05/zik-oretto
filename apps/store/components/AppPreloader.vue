@@ -82,11 +82,27 @@ const phase         = ref(0)
 const progress      = ref(0)
 const preloaderDone = useState('preloaderDone', () => false)
 
+// The intro plays once per visit (browser tab session). On later full page loads the
+// inline head script marks <html> before first paint, so the server-rendered overlay never flashes.
+const SEEN_KEY = 'oretto-intro-seen'
+useHead({
+  script: [{ key: 'oretto-intro-seen', innerHTML: `try{if(sessionStorage.getItem('${SEEN_KEY}'))document.documentElement.classList.add('intro-seen')}catch(e){}` }],
+  style:  [{ key: 'oretto-intro-seen', innerHTML: 'html.intro-seen .preloader{display:none!important}' }],
+})
+
 function easeOutExpo(t: number) {
   return t === 1 ? 1 : 1 - Math.pow(2, -10 * t)
 }
 
 onMounted(() => {
+  let seen = false
+  try { seen = sessionStorage.getItem(SEEN_KEY) === '1' } catch {}
+  if (seen) {
+    visible.value = false
+    preloaderDone.value = true
+    return
+  }
+
   setTimeout(() => { phase.value = 1 }, 80)
   setTimeout(() => { phase.value = 2 }, 900)
 
@@ -103,6 +119,7 @@ onMounted(() => {
       setTimeout(() => {
         exiting.value = true
         preloaderDone.value = true          // signal fired as wipe starts
+        try { sessionStorage.setItem(SEEN_KEY, '1') } catch {}
         setTimeout(() => { visible.value = false }, 1000)
       }, 450)
     }
