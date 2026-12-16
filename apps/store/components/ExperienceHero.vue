@@ -26,13 +26,13 @@
       style="opacity:0;transform:translateY(18px);transition:opacity 0.9s ease 0.22s,transform 0.9s cubic-bezier(0.16,1,0.3,1) 0.22s;"
       :style="visible ? { opacity:'1', transform:'translateY(0)' } : {}"
     >
-      <a
+      <NuxtLink
         v-for="item in items"
         :key="item.id"
-        :href="`/experience/${item.slug}`"
+        :to="`/experience/${item.slug}`"
         class="portfolio-card group"
       >
-        <div class="card-img" :style="{ height: item.height }">
+        <div class="card-img">
           <img
             :src="item.image"
             :alt="item.title"
@@ -55,7 +55,7 @@
             </span>
           </div>
         </div>
-      </a>
+      </NuxtLink>
     </div>
 
   </section>
@@ -104,6 +104,8 @@ onMounted(() => {
   position: relative;
   overflow: hidden;
   width: 100%;
+  /* Admin entries carry no height of their own; every card shares this one */
+  height: 340px;
 }
 
 .card-meta {
