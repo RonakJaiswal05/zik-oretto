@@ -1,10 +1,13 @@
 export interface Hotspot {
   x: string
   y: string
+  productType?: 'clothing' | 'furniture'
+  productId?:   number
   product: {
     image: string
     name: string
-    price: string
+    price?: string
+    slug?: string
   }
 }
 

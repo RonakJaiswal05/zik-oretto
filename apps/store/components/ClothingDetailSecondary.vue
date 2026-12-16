@@ -30,6 +30,7 @@
         </p>
 
         <a
+          v-if="editorialLink"
           :href="editorialLink"
           class="inline-flex items-center gap-2"
           style="font-family:'Instrument Sans',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:#111;"
@@ -50,7 +51,8 @@ const product        = inject<any>('clothingProduct', null)
 const editorialImage   = computed(() => product?.editorialImage   || '/ImageCloth3.webp')
 const editorialHeading = computed(() => product?.editorialHeading || 'The Silk Drawstring.')
 const editorialBody    = computed(() => product?.editorialBody    || 'Conceived for evenings that resist definition. The Silk Drawstring Dress carries ease as its structure — fluid where others are rigid, present where others disappear.')
-const editorialLink    = computed(() => product?.editorialLink    || '#')
+// Empty unless a link is set in the admin; the View Piece link is hidden then
+const editorialLink    = computed(() => product?.editorialLink    || '')
 
 const sectionEl = ref<HTMLElement | null>(null)
 const visible   = ref(false)

@@ -31,12 +31,12 @@
       </p>
 
       <div>
-        <a href="#" class="cta-pill border border-white/35 text-white hover:bg-white hover:text-oretto-dark transition-all duration-200">
+        <NuxtLink to="/about" class="cta-pill border border-white/35 text-white hover:bg-white hover:text-oretto-dark transition-all duration-200">
           Our Process
           <svg style="width:11px;height:11px;flex-shrink:0;" viewBox="0 0 12 12" fill="none">
             <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-        </a>
+        </NuxtLink>
       </div>
 
     </div>

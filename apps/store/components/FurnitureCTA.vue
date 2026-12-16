@@ -27,12 +27,12 @@
         <button type="button" class="cta-pill border border-oretto-ink/25 text-oretto-ink hover:bg-oretto-dark hover:text-white hover:border-oretto-dark transition-all duration-200" @click="openModal">
           Book Consultation
         </button>
-        <a href="#" class="cta-pill border border-oretto-ink/25 text-oretto-ink hover:bg-oretto-dark hover:text-white hover:border-oretto-dark transition-all duration-200">
+        <NuxtLink to="/oretto-living" class="cta-pill border border-oretto-ink/25 text-oretto-ink hover:bg-oretto-dark hover:text-white hover:border-oretto-dark transition-all duration-200">
           Explore Oretto Living
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none" style="flex-shrink:0;">
             <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-        </a>
+        </NuxtLink>
       </div>
     </div>
 

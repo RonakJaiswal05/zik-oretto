@@ -118,9 +118,8 @@
           <!-- Privacy + Submit -->
           <div style="display:flex;flex-direction:column;gap:20px;padding-top:8px;">
             <p style="font-family:'Instrument Sans',sans-serif;font-size:11px;color:rgba(17,17,17,0.35);line-height:1.7;">
-              By submitting you agree to our
-              <a href="#" style="text-decoration:underline;text-underline-offset:3px;">Privacy Policy</a>
-              and <a href="#" style="text-decoration:underline;text-underline-offset:3px;">all related terms</a>.
+              <!-- Plain text until the policy pages exist; link them here once they do -->
+              By submitting you agree to our Privacy Policy and all related terms.
             </p>
             <button type="submit" class="cta-pill-dark" style="align-self:flex-start;" :disabled="sending">
               {{ sending ? 'Sending…' : 'Submit a Request' }}

@@ -17,15 +17,15 @@ export async function resolveHotspots(raw: RawHotspot[]) {
       return { x: spot.x, y: spot.y, product: spot.product ?? {} }
     }
 
-    let product: { image: string; name: string } | null = null
+    let product: { image: string; name: string; slug: string } | null = null
     if (spot.productType === 'clothing') {
-      const p = db.select({ name: clothingProducts.name, image: clothingProducts.mainImage })
+      const p = db.select({ name: clothingProducts.name, image: clothingProducts.mainImage, slug: clothingProducts.slug })
         .from(clothingProducts).where(eq(clothingProducts.id, spot.productId)).get()
-      if (p) product = { name: p.name, image: p.image ?? '' }
+      if (p) product = { name: p.name, image: p.image ?? '', slug: p.slug }
     } else {
-      const p = db.select({ name: furnitureProducts.name, image: furnitureProducts.mainImage })
+      const p = db.select({ name: furnitureProducts.name, image: furnitureProducts.mainImage, slug: furnitureProducts.slug })
         .from(furnitureProducts).where(eq(furnitureProducts.id, spot.productId)).get()
-      if (p) product = { name: p.name, image: p.image ?? '' }
+      if (p) product = { name: p.name, image: p.image ?? '', slug: p.slug }
     }
 
     return { x: spot.x, y: spot.y, productType: spot.productType, productId: spot.productId, product: product ?? {} }

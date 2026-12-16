@@ -142,20 +142,19 @@
           </div>
         </template>
 
-        <!-- FURNITURE -->
-        <template v-if="activeMenu === 'furniture'">
+        <!-- ORETTO LIVING (interior design + furniture) -->
+        <template v-if="activeMenu === 'living'">
           <div class="mega-inner">
 
             <!-- Editorial -->
             <div class="m-editorial">
-              <p class="m-eyebrow">{ Furniture }</p>
               <h2 class="m-title">
-                Built for<br>
-                <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;">every space.</em>
+                Every room,<br>
+                <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;">considered.</em>
               </h2>
-              <p class="m-desc">Each piece considered — designed to endure.</p>
-              <NuxtLink to="/furniture-collections" class="m-cta" @click="closeMenu">
-                Browse all
+              <p class="m-desc">Interior design and furniture, designed as one.</p>
+              <NuxtLink to="/oretto-living" class="m-cta" @click="closeMenu">
+                Explore Oretto Living
                 <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
                   <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
@@ -167,6 +166,14 @@
 
             <!-- Columns -->
             <div class="m-cols">
+              <div class="m-col">
+                <p class="m-col-head">Oretto Living</p>
+                <ul class="m-links">
+                  <li v-for="item in livingLinks" :key="item.href">
+                    <NuxtLink :to="item.href" @click="closeMenu">{{ item.label }}</NuxtLink>
+                  </li>
+                </ul>
+              </div>
               <div v-for="section in furnitureNav?.sections" :key="section.label" class="m-col">
                 <p class="m-col-head">{{ section.label }}</p>
                 <ul class="m-links">
@@ -178,12 +185,12 @@
             </div>
 
             <!-- Feature image -->
-            <NuxtLink v-if="furnitureNav?.featuredImage" :to="furnitureNav.featuredHref || '/furniture-collections'" class="m-feature group" @click="closeMenu">
-              <NuxtImg :src="furnitureNav.featuredImage" :alt="furnitureNav.featuredTitle || ''" loading="lazy"
+            <NuxtLink to="/interior-design" class="m-feature group" @click="closeMenu">
+              <img src="/living/garden-villa-1-800.webp" alt="" loading="lazy" decoding="async"
                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"/>
               <div class="m-feature-overlay">
-                <p v-if="furnitureNav.featuredTag" class="m-feature-tag">{{ furnitureNav.featuredTag }}</p>
-                <p v-if="furnitureNav.featuredTitle" class="m-feature-title">{{ furnitureNav.featuredTitle }}</p>
+                <p class="m-feature-tag">Interior Design</p>
+                <p class="m-feature-title">A garden villa</p>
               </div>
             </NuxtLink>
 
@@ -217,9 +224,17 @@ const { darkTop = false } = toRefs(props)
 
 const leftNav = [
   { label: 'Clothing',   href: '/clothing',   mega: 'clothing'  },
-  { label: 'Furniture',  href: '/furniture',  mega: 'furniture' },
+  { label: 'Oretto Living', href: '/oretto-living', mega: 'living' },
   { label: 'Experience', href: '/experience', mega: null        },
   { label: 'About',      href: '/about',      mega: null        },
+]
+
+// First column of the Oretto Living menu; furniture sections from the admin follow it
+const livingLinks = [
+  { label: 'Overview',        href: '/oretto-living' },
+  { label: 'Interior Design', href: '/interior-design' },
+  { label: 'Furniture',       href: '/furniture' },
+  { label: 'All Pieces',      href: '/furniture-collections' },
 ]
 
 interface NavItem    { label: string; href: string }

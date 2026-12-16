@@ -33,16 +33,16 @@
           <span style="font-family:'Instrument Sans',sans-serif;display:block;">Crafted For</span>
           <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">Everyday Grace</em>
         </h2>
-        <a
-          href="#"
-          class="flex items-center gap-2 text-white/70 hover:text-white transition-colors duration-200"
+        <NuxtLink
+          to="/clothing-collections"
+          class="panel-link flex items-center gap-2 text-white/70 hover:text-white transition-colors duration-200"
           style="font-family:'Instrument Sans',sans-serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;"
         >
           View Lookbook
           <svg width="14" height="1" viewBox="0 0 14 1" fill="none">
             <line x1="0" y1="0.5" x2="14" y2="0.5" stroke="currentColor" stroke-width="0.8"/>
           </svg>
-        </a>
+        </NuxtLink>
       </div>
     </div>
 
@@ -75,16 +75,16 @@
           <span style="font-family:'Instrument Sans',sans-serif;display:block;">Sculpted Living,</span>
           <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">Quiet Luxury</em>
         </h2>
-        <a
-          href="#"
-          class="flex items-center gap-2 text-white/70 hover:text-white transition-colors duration-200"
+        <NuxtLink
+          to="/clothing-collections"
+          class="panel-link flex items-center gap-2 text-white/70 hover:text-white transition-colors duration-200"
           style="font-family:'Instrument Sans',sans-serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;"
         >
           View Lookbook
           <svg width="14" height="1" viewBox="0 0 14 1" fill="none">
             <line x1="0" y1="0.5" x2="14" y2="0.5" stroke="currentColor" stroke-width="0.8"/>
           </svg>
-        </a>
+        </NuxtLink>
       </div>
     </div>
 
@@ -104,3 +104,13 @@ onMounted(() => {
   if (sectionEl.value) obs.observe(sectionEl.value)
 })
 </script>
+
+<style scoped>
+/* The whole panel is the click target: the link's ::after stretches over the
+   positioned content layer, so a tap anywhere on Men or Women opens the collection. */
+.panel-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+</style>

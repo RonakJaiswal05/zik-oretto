@@ -1,12 +1,13 @@
 <template>
   <section ref="sectionEl" class="w-full h-[100svh] relative overflow-hidden">
 
-    <!-- Parallax background -->
-    <div
-      class="absolute inset-x-0 will-change-transform"
-      :style="{ top:'-10%', bottom:'-10%', height:'120%', transform:`translateY(${offset}px)` }"
-    >
-      <NuxtImg src="/Image10.webp" alt="Oretto inspiration" loading="lazy" class="w-full h-full object-cover" />
+    <!-- Parallax background. The image sits in a box with its exact aspect ratio
+         that covers the layer, so hotspots placed in % of that box stay on the
+         piece at every screen size and scroll position. -->
+    <div class="parallax-layer absolute inset-x-0 will-change-transform" :style="layerStyle">
+      <div class="cover-box">
+        <NuxtImg src="/Image10.webp" alt="The Allegra Console in a sunlit stone courtyard" loading="lazy" class="w-full h-full object-cover" />
+      </div>
     </div>
 
     <!-- Gradient -->
@@ -32,8 +33,8 @@
           class="text-white/55 mt-5 mb-8"
           style="font-size:13px;line-height:1.75;letter-spacing:-0.01em;max-width:340px;font-family:'Instrument Sans',sans-serif;"
         >Every piece selected for how it changes a room — not fills it. This is the Oretto edit.</p>
-        <a
-          href="#"
+        <NuxtLink
+          to="/furniture-collections"
           class="cta-pill border border-white/35 text-white hover:bg-white hover:text-oretto-dark transition-all duration-200"
           style="opacity:0;transform:translateY(12px);transition:opacity 0.7s ease 0.45s,transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.45s;"
           :style="inView ? { opacity:'1', transform:'translateY(0)' } : {}"
@@ -42,51 +43,61 @@
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none" style="flex-shrink:0;">
             <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-        </a>
+        </NuxtLink>
       </div>
     </div>
 
-    <!-- ── Hotspot pins ── -->
-    <div
-      v-for="(pin, i) in pins"
-      :key="i"
-      class="pin-wrapper absolute"
-      :style="{ left: pin.x + '%', top: pin.y + '%' }"
-      @mouseenter="onPinEnter(i)"
-      @mouseleave="onPinLeave"
-    >
-      <!-- Pulse rings (centered on dot) -->
-      <span class="pin-ring pin-ring--1 absolute rounded-full pointer-events-none"
-            :style="{ animationDelay: (i * 0.55) + 's' }" />
-      <span class="pin-ring pin-ring--2 absolute rounded-full pointer-events-none"
-            :style="{ animationDelay: (i * 0.55 + 0.6) + 's' }" />
-
-      <!-- Dot -->
-      <button
-        class="pin-dot relative rounded-full transition-all duration-300 cursor-pointer"
-        :class="activePin === i ? 'pin-dot--active' : 'pin-dot--idle'"
-      />
-
-      <!-- Card -->
-      <Transition name="card">
+    <!-- ── Hotspot pins ── same geometry and parallax as the image layer, above the text -->
+    <div class="parallax-layer absolute inset-x-0 pointer-events-none" style="z-index:30;" :style="layerStyle">
+      <div class="cover-box">
         <div
-          v-if="activePin === i"
-          class="pin-card absolute"
-          :style="cardPosition(pin)"
-          @mouseenter="onCardEnter"
-          @mouseleave="onCardLeave"
+          v-for="(pin, i) in livePins"
+          :key="pin.slug"
+          class="pin-wrapper absolute pointer-events-auto"
+          :style="{ '--x': pin.x + '%', '--y': pin.y + '%', '--mx': pin.mx + '%', '--my': pin.my + '%' }"
+          @mouseenter="onPinEnter(i)"
+          @mouseleave="onPinLeave"
         >
-          <div class="card-inner">
-            <div class="card-img">
-              <NuxtImg :src="pin.image" :alt="pin.title" loading="lazy" class="w-full h-full object-cover" />
-            </div>
-            <div class="card-body">
-              <p class="card-cat">{{ pin.category }}</p>
-              <p class="card-name">{{ pin.title }}</p>
-            </div>
-          </div>
+          <!-- Pulse rings (centered on dot) -->
+          <span class="pin-ring pin-ring--1 absolute rounded-full pointer-events-none"
+                :style="{ animationDelay: (i * 0.55) + 's' }" />
+          <span class="pin-ring pin-ring--2 absolute rounded-full pointer-events-none"
+                :style="{ animationDelay: (i * 0.55 + 0.6) + 's' }" />
+
+          <!-- Dot: opens the piece -->
+          <NuxtLink
+            :to="`/furniture-detail/${pin.slug}`"
+            class="pin-dot rounded-full transition-all duration-300"
+            :class="activePin === i ? 'pin-dot--active' : 'pin-dot--idle'"
+            :aria-label="`View ${pin.title}`"
+            @focus="onPinEnter(i)"
+            @blur="onPinLeave"
+          />
+
+          <!-- Card -->
+          <Transition name="card">
+            <NuxtLink
+              v-if="activePin === i"
+              :to="`/furniture-detail/${pin.slug}`"
+              class="pin-card absolute"
+              :style="cardPosition(pin)"
+              tabindex="-1"
+              @mouseenter="onCardEnter"
+              @mouseleave="onCardLeave"
+            >
+              <div class="card-inner">
+                <div class="card-img">
+                  <NuxtImg :src="pin.image" :alt="pin.title" loading="lazy" class="w-full h-full object-cover" />
+                </div>
+                <div class="card-body">
+                  <p v-if="pin.category" class="card-cat">{{ pin.category }}</p>
+                  <p class="card-name">{{ pin.title }}</p>
+                </div>
+              </div>
+            </NuxtLink>
+          </Transition>
         </div>
-      </Transition>
+      </div>
     </div>
 
     <!-- Dot indicators -->
@@ -102,13 +113,16 @@
 </template>
 
 <script setup lang="ts">
-interface Pin {
-  x: number
-  y: number
-  image: string
-  category: string
-  title: string
-}
+// A hotspot sits on a piece in the photo, in % of the photo itself
+// (x, y on tablet and desktop; mx, my on phones, where the sides are cropped).
+// Name, image and collection come from the live product, so they follow admin edits.
+interface Hotspot { slug: string; x: number; y: number; mx: number; my: number }
+interface Pin extends Hotspot { image: string; category: string; title: string }
+
+const hotspots: Hotspot[] = [
+  // Image10.webp shows the Allegra Console: dot on the right cone, or on the glass top on phones
+  { slug: 'allegra-console', x: 62.2, y: 64, mx: 50, my: 44.8 },
+]
 
 const sectionEl = ref<HTMLElement | null>(null)
 const offset    = ref(0)
@@ -117,11 +131,24 @@ const activePin = ref<number | null>(null)
 let leaveTimer: ReturnType<typeof setTimeout> | null = null
 let rafId: number
 
-const pins: Pin[] = [
-  { x: 38, y: 42, image: '/Image1.webp', category: 'Living',  title: 'Drum Pedestal Table' },
-  { x: 58, y: 28, image: '/Image2.webp', category: 'Dining',  title: 'Arc Dining Chair'    },
-  { x: 74, y: 55, image: '/Image3.webp', category: 'Bedroom', title: 'Slab Side Table'     },
-]
+const { data: hotspotProducts } = await useAsyncData('inspiration-hotspots', () =>
+  Promise.all(hotspots.map(h => $fetch<any>(`/api/furniture/${h.slug}`).catch(() => null))),
+  { default: () => [] },
+)
+
+// A hotspot whose product is missing (renamed or unpublished) is simply not shown
+const livePins = computed<Pin[]>(() => hotspots.flatMap((h, i) => {
+  const p = hotspotProducts.value?.[i]
+  if (!p?.name) return []
+  return [{
+    ...h,
+    title: p.name,
+    category: p.collectionLabel || p.categoryName || '',
+    image: p.listingImage || p.mainImage || p.heroImage || '/Image10.webp',
+  }]
+}))
+
+const layerStyle = computed(() => ({ top: '-10%', bottom: '-10%', height: '120%', transform: `translateY(${offset.value}px)` }))
 
 function clearLeave() {
   if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null }
@@ -177,12 +204,33 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+/* ── Cover box: exact image ratio (1920×1038), always covering the layer ── */
+.parallax-layer { container-type: size; }
+.cover-box {
+  position: absolute;
+  inset: 0;
+}
+@supports (width: 1cqw) {
+  .cover-box {
+    inset: auto;
+    left: 50%;
+    top: 50%;
+    width: max(100cqw, 100cqh * 1920 / 1038);
+    height: max(100cqh, 100cqw * 1038 / 1920);
+    transform: translate(-50%, -50%);
+  }
+}
+
 /* ── Pin wrapper — centred anchor point ── */
 .pin-wrapper {
+  left: var(--mx);
+  top: var(--my);
   width: 0;
   height: 0;
-  transform: translate(0, 0);
   z-index: 30;
+}
+@media (min-width: 768px) {
+  .pin-wrapper { left: var(--x); top: var(--y); }
 }
 
 /* ── Pulse rings — both centred on the dot ── */
@@ -211,24 +259,36 @@ onUnmounted(() => {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  border: none;
-  outline: none;
+  display: block;
+  cursor: pointer;
+}
+/* Larger invisible tap target than the 10px dot */
+.pin-dot::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 9999px;
+}
+.pin-dot:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
 }
 .pin-dot--idle {
   width: 10px;
   height: 10px;
   background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 0 0 2px rgba(255,255,255,0.3);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.3), 0 1px 6px rgba(0,0,0,0.35);
 }
 .pin-dot--active {
   width: 14px;
   height: 14px;
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(255,255,255,0.22);
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.22), 0 1px 8px rgba(0,0,0,0.35);
 }
 
 /* ── Card ── */
 .pin-card {
+  display: block;
   width: 180px;
   z-index: 40;
 }
@@ -279,5 +339,7 @@ onUnmounted(() => {
 /* mobile-type */
 @media (max-width: 767px) {
   .card-cat { font-size: 11px; }
+  /* Phones: a tap on the dot opens the piece directly, no hover card */
+  .pin-card { display: none; }
 }
 </style>

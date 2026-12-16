@@ -30,6 +30,7 @@
         </p>
 
         <a
+          v-if="editorialLink"
           :href="editorialLink"
           class="inline-flex items-center gap-2"
           style="font-family:'Instrument Sans',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:#111;"
@@ -50,7 +51,8 @@ const product          = inject<any>('furnitureProduct', null)
 const editorialImage   = computed(() => product?.editorialImage   || '/fb2.webp')
 const editorialHeading = computed(() => product?.editorialHeading || 'The Hearth Schmitt.')
 const editorialBody    = computed(() => product?.editorialBody    || 'Conceived for rooms that refuse to be ordinary. The Hearth Schmitt carries its weight in silence — its silhouette a quiet statement, its construction a long conversation between craft and restraint.')
-const editorialLink    = computed(() => product?.editorialLink    || '#')
+// Empty unless a link is set in the admin; the View Piece link is hidden then
+const editorialLink    = computed(() => product?.editorialLink    || '')
 
 const sectionEl = ref<HTMLElement | null>(null)
 const visible   = ref(false)

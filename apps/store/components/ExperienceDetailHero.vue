@@ -14,59 +14,71 @@
       </h1>
     </div>
 
-    <!-- ── Full-width hero image ── -->
+    <!-- ── Full scene: the image at the admin's 16:9 framing, never taller than the screen ── -->
     <div
-      class="relative w-full overflow-hidden"
-      style="height:100vh;height:100svh;min-height:480px;opacity:0;transition:opacity 0.9s ease 0.2s;"
+      class="exp-stage relative w-full overflow-hidden bg-oretto-dark"
+      style="opacity:0;transition:opacity 0.9s ease 0.2s;"
       :style="visible ? { opacity:'1' } : {}"
-      @click.self="activeSpot = null"
     >
-      <NuxtImg
-        :src="experience.image"
-        :alt="experience.title"
-        loading="eager"
-        class="w-full h-full object-cover"
-      />
+      <!-- Cover box: the image's own aspect, scaled to cover the stage like object-cover -->
+      <div class="cover-box" :style="{ '--ar': imageRatio }">
+        <img
+          ref="imgEl"
+          :src="experience.image"
+          :alt="experience.title"
+          fetchpriority="high"
+          class="absolute inset-0 w-full h-full"
+          @load="readRatio"
+        />
+
+        <!-- Frame: the centred 16:9 crop the admin editor shows, where hotspots were placed -->
+        <div class="frame">
+          <div
+            v-for="(spot, i) in experience.hotspots"
+            :key="i"
+            class="hotspot-anchor"
+            :style="{ left: spot.x, top: spot.y }"
+            @mouseenter="activeSpot = i"
+            @mouseleave="activeSpot = null"
+          >
+            <component
+              :is="productHref(spot) ? NuxtLink : 'button'"
+              :to="productHref(spot) || undefined"
+              :type="productHref(spot) ? undefined : 'button'"
+              class="hotspot-btn"
+              :class="{ active: activeSpot === i }"
+              :aria-label="productHref(spot) ? `View ${spot.product?.name}` : `Enquire about ${spot.product?.name || 'this piece'}`"
+              @focus="activeSpot = i"
+              @blur="activeSpot = null"
+              @click="!productHref(spot) && open(spot.product?.name || 'Experience')"
+            >
+              <span class="pulse" />
+              <span class="dot" />
+            </component>
+
+            <!-- Floating product card (hover and keyboard focus; touch goes straight to the product) -->
+            <Transition name="card">
+              <div
+                v-if="activeSpot === i && spot.product?.name"
+                class="hotspot-card"
+                :class="[parseFloat(spot.x) > 58 ? 'card-left' : 'card-right', cardRow(spot)]"
+              >
+                <div v-if="spot.product?.image" class="card-img-wrap">
+                  <img :src="spot.product.image" :alt="spot.product.name" loading="lazy" class="w-full h-full object-cover" />
+                </div>
+                <div class="card-body">
+                  <p class="card-name">{{ spot.product.name }}</p>
+                  <NuxtLink v-if="productHref(spot)" :to="productHref(spot)" class="card-enquire" tabindex="-1">View piece<svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true" style="display:inline-block;vertical-align:-1px;margin-left:4px;"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></NuxtLink>
+                  <button v-else type="button" class="card-enquire" tabindex="-1" @click="open(spot.product.name)">Enquire about this piece<svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true" style="display:inline-block;vertical-align:-1px;margin-left:4px;"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                </div>
+              </div>
+            </Transition>
+          </div>
+        </div>
+      </div>
 
       <!-- Bottom gradient for label legibility -->
       <div class="absolute inset-x-0 bottom-0" style="height:160px;background:linear-gradient(to top,rgba(0,0,0,0.55) 0%,transparent 100%);pointer-events:none;" />
-
-      <!-- ── Hotspot dots ── -->
-      <div
-        v-for="(spot, i) in experience.hotspots"
-        :key="i"
-        class="hotspot-anchor"
-        :style="{ left: spot.x, top: spot.y }"
-        @mouseenter="activeSpot = i"
-        @mouseleave="activeSpot = null"
-      >
-        <!-- Dot -->
-        <div
-          class="hotspot-btn"
-          :class="{ active: activeSpot === i }"
-          :aria-label="`View ${spot.product?.name}`"
-        >
-          <span class="pulse" />
-          <span class="dot" />
-        </div>
-
-        <!-- Floating product card -->
-        <Transition name="card">
-          <div
-            v-if="activeSpot === i"
-            class="hotspot-card"
-            :class="parseFloat(spot.x) > 58 ? 'card-left' : 'card-right'"
-          >
-            <div class="card-img-wrap">
-              <NuxtImg :src="spot.product?.image" :alt="spot.product?.name" loading="lazy" class="w-full h-full object-cover" />
-            </div>
-            <div class="card-body">
-              <p class="card-name">{{ spot.product?.name }}</p>
-              <a href="/contact" class="card-enquire">Enquire about this product →</a>
-            </div>
-          </div>
-        </Transition>
-      </div>
 
       <!-- ── Project Tour label (bottom-left) ── -->
       <div class="absolute bottom-5 left-5 md:left-[60px] flex items-center gap-2" style="pointer-events:none;">
@@ -90,13 +102,35 @@
 </template>
 
 <script setup lang="ts">
-import type { Experience } from '~/composables/useExperienceData'
+import { NuxtLink } from '#components'
+import type { Experience, Hotspot } from '~/composables/useExperienceData'
 
 defineProps<{ experience: Experience }>()
 
+const { open }   = useConsultationModal()
 const sectionEl  = ref<HTMLElement | null>(null)
+const imgEl      = ref<HTMLImageElement | null>(null)
 const visible    = ref(false)
 const activeSpot = ref<number | null>(null)
+const imageRatio = ref(16 / 9)
+
+function readRatio() {
+  const img = imgEl.value
+  if (img?.naturalWidth && img.naturalHeight) imageRatio.value = img.naturalWidth / img.naturalHeight
+}
+
+/** A hotspot linked to a product in the admin opens that product's page */
+function productHref(spot: Hotspot) {
+  const slug = spot.product?.slug
+  if (!slug) return ''
+  return spot.productType === 'clothing' ? `/clothing-detail/${slug}` : `/furniture-detail/${slug}`
+}
+
+/** Keep the card on screen near the top and bottom edges */
+function cardRow(spot: Hotspot) {
+  const y = parseFloat(spot.y)
+  return y < 35 ? 'card-below' : y > 65 ? 'card-above' : ''
+}
 
 onMounted(() => {
   const obs = new IntersectionObserver(
@@ -105,10 +139,33 @@ onMounted(() => {
   )
   if (sectionEl.value) obs.observe(sectionEl.value)
   setTimeout(() => { visible.value = true }, 600)
+  if (imgEl.value?.complete) readRatio()
 })
 </script>
 
 <style scoped>
+/* ── Stage: the whole scene, at the admin's 16:9 framing ── */
+.exp-stage {
+  aspect-ratio: 16 / 9;
+  max-height: 100svh;
+  container-type: size;
+}
+.cover-box {
+  position: absolute;
+  left: 50%; top: 50%;
+  width:  max(100cqw, calc(100cqh * var(--ar)));
+  height: max(100cqh, calc(100cqw / var(--ar)));
+  transform: translate(-50%, -50%);
+  container-type: size;
+}
+.frame {
+  position: absolute;
+  left: 50%; top: 50%;
+  width:  min(100cqw, calc(100cqh * 16 / 9));
+  height: min(100cqh, calc(100cqw * 9 / 16));
+  transform: translate(-50%, -50%);
+}
+
 /* ── Hotspot ── */
 .hotspot-anchor {
   position: absolute;
@@ -179,6 +236,8 @@ onMounted(() => {
 
 .card-right { left: 26px; }
 .card-left  { right: 26px; }
+.card-below { top: -14px; transform: none; }
+.card-above { top: auto; bottom: -14px; transform: none; }
 
 .card-close {
   position: absolute;
@@ -236,6 +295,17 @@ onMounted(() => {
 .card-leave-active { transition: opacity 0.18s ease, transform 0.2s ease; }
 .card-enter-from  { opacity: 0; transform: translateY(calc(-50% + 8px)); }
 .card-leave-to    { opacity: 0; transform: translateY(calc(-50% + 6px)); }
+.card-below.card-enter-from, .card-above.card-enter-from { transform: translateY(8px); }
+.card-below.card-leave-to,   .card-above.card-leave-to   { transform: translateY(6px); }
+
+.hotspot-btn:focus-visible { outline: 1px solid #fff; outline-offset: 2px; border-radius: 50%; }
+button.card-enquire { background: none; border-top: 0; border-left: 0; border-right: 0; cursor: pointer; padding-left: 0; padding-right: 0; }
+
+/* Phones: a bigger tap target, and no hover card; a tap opens the product */
+@media (hover: none) {
+  .hotspot-btn { width: 40px; height: 40px; }
+  .hotspot-card { display: none; }
+}
 
 /* ── 3D View button ── */
 .btn-3d {

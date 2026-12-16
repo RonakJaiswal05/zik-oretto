@@ -40,8 +40,8 @@
         <span style="font-family:'Instrument Sans',sans-serif;font-weight:400;display:block;">with fabric.</span>
         <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;display:block;">It begins with clarity.</em>
       </h1>
-      <a
-        href="#"
+      <NuxtLink
+        to="/clothing-collections"
         class="cta-pill border border-white/35 text-white hover:bg-white hover:text-oretto-dark transition-all duration-200 mt-7 inline-flex"
         style="opacity:0;transform:translateY(10px);transition:opacity 0.7s ease 0.45s,transform 0.7s cubic-bezier(0.16,1,0.3,1) 0.45s;"
         :style="ready ? { opacity:'1', transform:'translateY(0)' } : {}"
@@ -50,7 +50,7 @@
         <svg width="11" height="11" viewBox="0 0 12 12" fill="none" style="flex-shrink:0;">
           <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-      </a>
+      </NuxtLink>
     </div>
 
     <!-- Scroll indicator -->

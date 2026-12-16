@@ -29,15 +29,15 @@
         <p style="font-family:'Instrument Sans',sans-serif;font-size:13px;color:rgba(255,255,255,0.52);letter-spacing:-0.01em;line-height:1.75;max-width:320px;margin-bottom:32px;">
           Clothing that doesn't shout. Pieces that stay — that age alongside you and never leave the room.
         </p>
-        <a
-          href="#"
+        <NuxtLink
+          to="/clothing-collections"
           class="cta-pill border border-white/35 text-white hover:bg-white hover:text-oretto-dark transition-all duration-200"
         >
           Shop All Collection
           <svg width="11" height="11" viewBox="0 0 12 12" fill="none" style="flex-shrink:0;">
             <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-        </a>
+        </NuxtLink>
       </div>
 
     </section>
