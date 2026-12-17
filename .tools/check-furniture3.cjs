@@ -1,0 +1,10 @@
+const Database = require('D:/Oretto/node_modules/.pnpm/better-sqlite3@11.10.0/node_modules/better-sqlite3');
+const db = new Database('D:/Oretto/oretto.db');
+db.pragma('journal_mode = WAL');
+const count = db.prepare("SELECT COUNT(*) as c FROM furniture_products").get();
+console.log('furniture count:', JSON.stringify(count));
+const count2 = db.prepare("SELECT COUNT(*) as c FROM clothing_products").get();
+console.log('clothing count:', JSON.stringify(count2));
+const count3 = db.prepare("SELECT COUNT(*) as c FROM categories").get();
+console.log('categories count:', JSON.stringify(count3));
+db.close();

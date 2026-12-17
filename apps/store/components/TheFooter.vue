@@ -111,8 +111,8 @@ const studioLinks: FooterLink[] = [
   { label: 'FAQs',           to: '' },
 ]
 const legalLinks: FooterLink[] = [
-  { label: 'Privacy',            to: '' },
-  { label: 'Terms & Conditions', to: '' },
+  { label: 'Privacy',            to: '/privacy' },
+  { label: 'Terms & Conditions', to: '/terms' },
 ]
 const live = (links: FooterLink[]) => links.filter(l => l.to)
 
